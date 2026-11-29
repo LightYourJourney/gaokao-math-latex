@@ -1,0 +1,41 @@
+% 2013 四川卷（理科）第 3 题 三视图与四个直观图选项
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% 三视图
+\begin{scope}[shift={(0,0)}]
+  \draw (-20,0)--(20,0)--(11,16)--(-11,16)--cycle;
+  \draw (-11,16)--(-11,24)--(11,24)--(11,16);
+  \node at (0,32){正视图};
+\end{scope}
+\begin{scope}[shift={(60,0)}]
+  \draw (-20,0)--(20,0)--(11,16)--(-11,16)--cycle;
+  \draw (-11,16)--(-11,24)--(11,24)--(11,16);
+  \node at (0,32){侧视图};
+\end{scope}
+\begin{scope}[shift={(30,52)}]
+  \draw (0,0) circle(14); \draw[dashed] (0,0) circle(7);
+  \node at (0,24){俯视图};
+\end{scope}
+% 选项 (A)-(D)，2×2
+\begin{scope}[shift={(-45,100)}]
+  \draw (-18,0)--(18,0)--(10,7)--(-10,7)--cycle;
+  \draw (-10,7)--(-15,14)--(15,14)--(10,7);
+  \draw (-18,0)--(-15,14); \draw (18,0)--(15,14);
+  \node at (0,22){(A)};
+\end{scope}
+\begin{scope}[shift={(35,100)}]
+  \draw (-12,0)--(12,0)--(12,9)--(-12,9)--cycle;
+  \draw (-12,9)--(-20,15)--(20,15)--(12,9);
+  \node at (0,22){(B)};
+\end{scope}
+\begin{scope}[shift={(-45,145)}]
+  \draw (-10,0)--(10,0)--(10,7)--(-10,7)--cycle;
+  \draw (-10,7)--(-16,12)--(16,12)--(10,7);
+  \draw (-16,12)--(-16,17)--(16,17)--(16,12);
+  \node at (0,22){(C)};
+\end{scope}
+\begin{scope}[shift={(35,145)}]
+  \draw (-16,0)--(16,0)--(16,7)--(-16,7)--cycle;
+  \draw (-16,7)--(-22,12)--(22,12)--(16,7);
+  \node at (0,22){(D)};
+\end{scope}
+\end{tikzpicture}

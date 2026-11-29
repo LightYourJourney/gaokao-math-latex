@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{10pt}{12pt}\selectfont}]
+\draw[->](-70,0)--(70,0) node[right]{$x$}; \draw[->](0,45)--(0,-45) node[above]{$y$};
+\draw[line width=0.8bp,domain=-70:70,samples=120] plot ({\x},{25*sin(2*\x+60)});
+\draw[dashed] (0,25)--(30,25); \draw[dashed] (30,25)--(30,0);
+\node[above] at (0,36){$2$}; \node[below] at (0,48){$-2$};
+\node[below] at (-60,0){$-\frac{\pi}{3}$}; \node[below] at (30,0){$\frac{5\pi}{12}$};
+\node[below right] at (0,0){$O$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,trapezium] (i) at (0,28){输入 $x$};
+\node[draw,diamond,aspect=2] (d1) at (0,60){$x$ 为偶数?};
+\node[draw] (y1) at (55,85){$y=1$};
+\node[draw,diamond,aspect=2] (d2) at (0,95){$x$ 能被 3 整除?};
+\node[draw] (y2) at (-55,95){$y=2$};
+\node[draw] (y3) at (0,125){$y=3$};
+\node[draw,trapezium] (o) at (0,155){输出 $y$};
+\node[draw,rounded corners=3bp] (e) at (0,180){结束};
+\draw[->](s)--(i); \draw[->](i)--(d1);
+\draw[->](d1)--node[above]{否}(y1);
+\draw[->](d1)--node[right]{是}(d2);
+\draw[->](d2)--node[above]{否}(y2);
+\draw[->](d2)--node[right]{是}(y3);
+\draw[->](y1)|-(o); \draw[->](y2)|-(o); \draw[->](y3)--(o);
+\draw[->](o)--(e);
+\end{tikzpicture}

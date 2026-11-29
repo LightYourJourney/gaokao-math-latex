@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont}]
+\foreach \sx/\sy/\lab in {0/0/(A),90/0/(B),0/80/(C),90/80/(D)}{
+\begin{scope}[shift={(\sx,\sy)}]
+\draw[->](-40,0)--(40,0) node[right]{$x$}; \draw[->](0,30)--(0,-30) node[above]{$y$};
+\ifnum\sx=0
+ \ifnum\sy=0
+  \draw[line width=0.7bp,domain=-38:-2,samples=40] plot ({\x},{12-0.02*\x*\x});
+  \draw[line width=0.7bp,domain=2:38,samples=40] plot ({\x},{-8+0.02*\x*\x});
+ \else
+  \draw[line width=0.7bp,domain=-38:38,samples=60] plot ({\x},{38.4*(\x/40)*(\x/40)*(\x/40)});
+ \fi
+\else
+ \ifnum\sy=0
+  \draw[line width=0.7bp,domain=-38:38,samples=80] plot ({\x},{5-0.01*\x*\x});
+ \else
+  \draw[line width=0.7bp,domain=-38:38,samples=80] plot ({\x},{-5+0.01*\x*\x});
+ \fi
+\fi
+\node at (0,-40){\lab};
+\end{scope}}
+\end{tikzpicture}
