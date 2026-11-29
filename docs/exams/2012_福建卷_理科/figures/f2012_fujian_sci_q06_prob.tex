@@ -1,0 +1,31 @@
+% ============================================================
+% f2012_fujian_sci_q06_prob.tex
+% 2012 福建卷（理科）第 6 题 边长为 1 的正方形 OABC 中任取一点，求点落在阴影部分的概率（阴影为曲线 y=sqrt(x) 与对角线 OB 之间的区域）
+% 来源 PDF：普通高考/2012/2012福建理.pdf 第 1 页（印面 729）第 1 栏
+% 坐标取自原页矢量层（bp），原点为图区左上角 (180.9,607.8)，y 向下。
+% ============================================================
+\begin{tikzpicture}[x=1bp,y=-1bp,
+  every node/.style={inner sep=0,font=\fontsize{10.5pt}{12.6pt}\selectfont},
+  line cap=butt, line join=miter]
+  \def\u{52.16}
+  % 坐标轴
+  \draw[line width=0.398bp] (-0.25*\u,0) -- (1.73*\u,0);
+  \fill[black] (1.73*\u,0) -- (1.66*\u,-1.45) -- (1.66*\u,1.45) -- cycle;
+  \draw[line width=0.398bp] (0,0.25*\u) -- (0,-1.28*\u);
+  \fill[black] (0,-1.28*\u) -- (-1.45,-1.21*\u) -- (1.45,-1.21*\u) -- cycle;
+  % 正方形 OABC 的上边 BC 与右边 BA
+  \draw[line width=0.398bp] (1*\u,0) -- (1*\u,-1*\u) -- (0,-1*\u);
+  % 阴影：曲线与对角线 OB 之间
+  \fill[black!10] (0,0) -- plot[domain=0:1,samples=90] ({52.16*\x*\x},{-52.16*\x}) -- (1*\u,-1*\u) -- cycle;
+  \draw[line width=0.797bp] plot[domain=0:1.2247,samples=120] ({52.16*\x*\x},{-52.16*\x});
+  \draw[line width=0.398bp] (0,0) -- (1*\u,-1*\u);
+  \node[anchor=base west] at (-9.12,-66.97) {$y$};
+  \node[anchor=base west] at (29.94,-59.01) {$y=\sqrt{x}$};
+  \node[anchor=base west] at (-8.84,-46.57) {$1$};
+  \node[anchor=base west] at (0.91,-51.3) {$C$};
+  \node[anchor=base west] at (54.47,-43.7) {$B$};
+  \node[anchor=base west] at (-11.89,13.08) {$O$};
+  \node[anchor=base west] at (49.64,12.67) {$1$};
+  \node[anchor=base west] at (53.26,0.86) {$A$};
+  \node[anchor=base west] at (90.99,10.43) {$x$};
+\end{tikzpicture}
