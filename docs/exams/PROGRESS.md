@@ -1,3 +1,32 @@
+### 2012 浙江卷（文科）：phase8-b27 转录、独立复算与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2012-regular-zhejiang-arts`，**22 个题号**（选择 1—10、填空 11—17、解答 18—22 全收）；固定来源 `src-ccfa18a8832729ef311f7f37b7dc4f65cc875349ff6bc70a705cba770cd78cc9`，2 页 A3，印面 781、782（781 面为 1—17，782 面为 18—22）。固定源文本层无 ToUnicode，题面按 300 dpi 渲染逐字核对。
+- 答案（等级 D）：1 D；2 D；3 A；4 B；5 C；6 A；7 C；8 B；9 C；10 A；11 $160$；12 $\frac25$；13 $\frac1{120}$；14 $\left[0,\frac72\right]$；15 $-16$；16 $\frac32$；17 $\frac94$；18 (1) $\frac\pi3$、(2) $a=\sqrt3,c=2\sqrt3$；19 (1) $a_n=4n-1,b_n=2^{n-1}$、(2) $T_n=(4n-5)2^n+5$；20 (1) 证明 (2) $\frac{\sqrt{30}}{15}$；21 (1) 单调区间 (2) 证明；22 (1) $p=\frac12,t=1$、(2) $\frac14$。
+- **逐题复算要点**：
+  1. 第 3 题由俯视图得底面直角三角形两直角边 $1$、$2$，正视图高 $3$，$V=\frac13\cdot\frac12\cdot1\cdot2\cdot3=1$（A）。
+  2. 第 4 题：$l\parallel\alpha,l\perp\beta$ 时 $\alpha$ 内存在 $m\parallel l$，故 $m\perp\beta$，$\alpha\perp\beta$（B）；其余三项各给反例（相交、$l\subset\beta$、斜交）。
+  3. 第 5 题平行条件 $a\cdot2=1\cdot2$ 得 $a=1$，且两线不重合，故为充要条件（C）。
+  4. 第 6 题三次变换得 $y=\cos(x+1)$，$y(0)=\cos1>0$ 且首零点 $x=\frac\pi2-1$，只有（A）符合。
+  5. 第 7 题平方得 $\boldsymbol a\cdot\boldsymbol b=-|\boldsymbol a||\boldsymbol b|$，两向量反向，故（C）；(D) 取 $\lambda>0$ 即反例。
+  6. 第 8 题 $M,O,N$ 四等分长轴给出 $a_2=\frac{a_1}2$，故 $e_{\text{双}}/e_{\text{椭}}=a_1/a_2=2$（B）。
+  7. 第 9 题除以 $xy$ 得 $\frac1y+\frac3x=5$，$3x+4y=\frac15(13+\frac{3x}y+\frac{12y}x)\ge5$，等号 $x=1,y=\frac12$（C）。
+  8. 第 10 题 $F(x)=e^x+2x$、$G(x)=e^x+3x$ 均增，若 $a\le b$ 则 $F(a)<G(b)$ 矛盾，故 $a>b$（A）；(C) 取 $b=2$、由 $h(\ln2)<e^2-6<h(2)$ 得解 $a\in(\ln2,2)$，(D) 取 $b=\frac1{10}$、由 $h(0.1)>e^{0.1}-0.3>h(\ln2)$ 且 $h$ 在 $(0,\ln2)$ 递减得解 $a\in(0.1,\ln2)$，两选项均被反例否定。
+  9. 第 11 题抽样比 $\frac{280}{980}=\frac27$，男生 $560\times\frac27=160$。
+ 10. 第 12 题 $\mathrm C_5^2=10$，距离 $\frac{\sqrt2}2$ 仅中心到四个顶点共 $4$ 对，概率 $\frac25$。
+ 11. 第 13 题逐轮 $T=1,\frac12,\frac16,\frac1{24},\frac1{120}$，$i=6>5$ 时输出 $\frac1{120}$。
+ 12. 第 14 题可行域顶点 $(0,0),(2,0),(0,1),(\frac12,\frac32)$，$z$ 取 $0,2,2,\frac72$，范围 $\left[0,\frac72\right]$。
+ 13. 第 15 题 $\overrightarrow{AB}\cdot\overrightarrow{AC}=|\overrightarrow{AM}|^2-|\overrightarrow{MB}|^2=9-25=-16$。
+ 14. 第 16 题周期 2 且偶：$f(\frac32)=f(-\frac12)=f(\frac12)=\frac32$。
+ 15. 第 17 题 $C_2$ 到 $y=x$ 距离 $2\sqrt2-\sqrt2=\sqrt2$；$C_1$ 距离 $\frac{a-1/4}{\sqrt2}$，得 $a=\frac94$。
+ 16. 第 18 题正弦定理得 $\tan B=\sqrt3$，$B=\frac\pi3$；$\sin C=2\sin A$ 给 $c=2a$，余弦定理 $9=3a^2$。
+ 17. 第 19 题 $a_n=4n-1$、$b_n=2^{n-1}$；错位相减得 $T_n=(4n-5)2^n+5$（$n=2$ 回验 $17$）。
+ 18. 第 20 题建系 $A(0,0,0),B(\sqrt2,0,0),D(0,2,0),C(\sqrt2,4,0)$，$E(0,2,1)$；平面 $B_1C_1E$ 法向量 $(-4,0,4\sqrt2)$，$F(0,0,1)$ 为 $AA_1$ 中点，$EF\parallel A_1D_1$，$\overrightarrow{BA_1}\parallel\boldsymbol n$；$\sin\theta=\frac{8\sqrt2}{2\sqrt5\cdot4\sqrt3}=\frac{\sqrt{30}}{15}$。
+ 19. 第 21 题 $f'=12x^2-2a$；$a\le0$ 全增，$a>0$ 在 $\pm\sqrt{a/6}$ 两侧增、中间减。(2) 分 $a\le2$ 与 $a>2$：前者最小值 $2-\frac{4a}3\sqrt{\frac a6}\ge2-\frac83\sqrt{\frac13}>0$；后者 $a\ge6$ 时端点值 $2$，$2<a<6$ 时化归 $27(t-1)^2>2t^3$，$u(t)=27(t-1)^2-2t^3$ 在 $(2,6)$ 递增且 $u(2)=11>0$。
+ 20. 第 22 题准线 $x=-\frac p2$ 给 $1+\frac p2=\frac54$，$p=\frac12$，$M(t,1)$ 在 $y^2=x$ 上给 $t=1$；设 $A(y_1^2,y_1)$、$B(y_2^2,y_2)$，中点条件 $y_1^2+y_2^2=y_1+y_2$，令 $s=y_1+y_2$、$q=\frac{s^2-s}2$，弦 $x-sy+q=0$，$S=\frac14\sqrt{2s-s^2}(s^2-2s+2)=\frac14\sqrt u(2-u)\le\frac14$。
+- 图稿：6 张 TikZ（第 3 题三视图、第 6 题四个函数图象选项、第 8 题双曲线与椭圆、第 13 题程序框图、第 20 题四棱柱、第 22 题抛物线与三角形），全部由原页矢量层坐标复刻；第 6 题四图在原页分处两栏，按 2×2 重排，选项内部坐标未改动。
+- 版式与图稿修复：① 第 6 题四图初版行序为 C/D 在上，改为 A/B 在上以符合题面顺序。② 分式零点标注原用分母基线，改为按分式整体上移 7bp，消除与曲线相交。③ 源 MD 第 14 题 `cases` 跨行导致转换器报“未配对的 $”，改为单行后通过。④ 22 处 `**解析**` 后补空行。
+- 验收：四版 5/25/7/18 页（共 55 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，**无豁免**。review 55 页 **pass 499、0 fail**；`FINALIZED`；`validate-receipts --batch --require-final --require-current-inputs` = `OK：1 卷`；`solution_sources check-batch` 全部通过。
+- 全库：manifest **715 卷 / 775 来源 / 561 批次**，complete 597、blocked 118，未绑定 **61**；revision 12287。
+
 ### 2012 浙江卷（理科）：phase8-b26 转录、独立复算与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2012-regular-zhejiang-sci`，**22 个题号**（选择 1—10、填空 11—17、解答 18—22 全收）；固定来源 `src-44c565b59f9052286bde467fce3eb17b0698553c5088edaacdec07b0718495f1`，2 页 A3，印面 779、780（779 面为 1—12，780 面为 13—22）。
 - 答案（等级 D）：1 B；2 D；3 A；4 A；5 C；6 D；7 C；8 B；9 A；10 B；11 $1$；12 $\frac1{120}$；13 $\frac32$；14 $10$；15 $-16$；16 $\frac94$；17 $\frac32$；18 (1) $\tan C=\sqrt5$、(2) $\frac{\sqrt5}2$；19 (1) $P(3)=\frac5{42},P(4)=\frac{10}{21},P(5)=\frac5{14},P(6)=\frac1{21}$、(2) $E(X)=\frac{13}3$；20 (1) 证明 (2) $\frac{\sqrt{33}}{33}$；21 (1) $\frac{x^2}4+\frac{y^2}3=1$、(2) $3x+2y+2\sqrt7-2=0$；22 (1) 证明 (2) $(-1,3]$。

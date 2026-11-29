@@ -4636,6 +4636,14 @@
         "gk-2012-regular-zhejiang-sci"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b27",
+      "issues": [],
+      "paper_ids": [
+        "gk-2012-regular-zhejiang-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4645,7 +4653,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "3e400b92-f144-4432-a2da-08c94751b3cb",
+  "last_transaction_id": "c4aeebb7-1f25-484a-b9f6-159062d7266f",
   "papers": [
     {
       "blocked_from": null,
@@ -53268,9 +53276,86 @@
       "title": "2012 年·浙江卷·理科",
       "track": "science",
       "year": 2012
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2012_浙江卷_文科/figures/f2012_zhejiang_arts_q03_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_浙江卷_文科/figures/f2012_zhejiang_arts_q06_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_浙江卷_文科/figures/f2012_zhejiang_arts_q08_conics.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_浙江卷_文科/figures/f2012_zhejiang_arts_q13_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_浙江卷_文科/figures/f2012_zhejiang_arts_q20_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_浙江卷_文科/figures/f2012_zhejiang_arts_q22_parabola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2012_gaokao_zhejiang_arts",
+        "id": "gk-2012-regular-zhejiang-arts",
+        "note": "固定源为 2 页 A3 横向排印，印面页码 781、782（781 面为选择 1—10、填空 11—13；782 面为填空 14—17 与解答 18—22）。PDF 无答案页。浙江卷题号：选择 1—10、填空 11—17、解答 18—22，共 22 题。答案由本库独立推导（等级 D，非官方）。原页图：第 3 题三视图、第 6 题四个函数图象选项、第 8 题双曲线与椭圆、第 13 题程序框图、第 20 题四棱柱、第 22 题抛物线与三角形，共 6 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "浙江卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "文科",
+        "variant": "浙江文科"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2012-regular-zhejiang-arts",
+      "production_state": "complete",
+      "project_dir": "2012_浙江卷_文科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2012_数学真题_浙江文_答案要点.md",
+        "combined_rendered": "2012/2012_数学真题_浙江文_含解析.md",
+        "questions": "2012/2012_数学真题_浙江文_试题.md",
+        "solution_body": "2012/2012_数学真题_浙江文_解析正文.md"
+      },
+      "source_ids": [
+        "src-ccfa18a8832729ef311f7f37b7dc4f65cc875349ff6bc70a705cba770cd78cc9"
+      ],
+      "title": "2012 年·浙江卷·文科",
+      "track": "arts",
+      "year": 2012
     }
   ],
-  "revision": 12278,
+  "revision": 12287,
   "schema_version": 1,
   "sources": [
     {
@@ -66179,8 +66264,8 @@
       "exam_type": "regular",
       "git_blob_oid": "f1f85e2697b2cd96adc81d891913f6fcfd210596",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2012-regular-zhejiang-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2012浙江文.pdf",
       "regions": [],
       "source_id": "src-ccfa18a8832729ef311f7f37b7dc4f65cc875349ff6bc70a705cba770cd78cc9",
