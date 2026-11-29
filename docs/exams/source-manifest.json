@@ -4660,6 +4660,14 @@
         "gk-2012-regular-hubei-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b30",
+      "issues": [],
+      "paper_ids": [
+        "gk-2012-regular-chongqing-sci"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4669,7 +4677,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "f357826e-bbe8-443f-b95f-5eee05ae9673",
+  "last_transaction_id": "a28c6fa8-8e79-4367-b695-8018ec596f88",
   "papers": [
     {
       "blocked_from": null,
@@ -53519,9 +53527,74 @@
       "title": "2012 年·湖北卷·文科",
       "track": "arts",
       "year": 2012
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2012_重庆卷_理科/figures/f2012_chongqing_sci_q08_deriv.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_重庆卷_理科/figures/f2012_chongqing_sci_q19_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_重庆卷_理科/figures/f2012_chongqing_sci_q20_ellipse.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2012_gaokao_chongqing_sci",
+        "id": "gk-2012-regular-chongqing-sci",
+        "note": "固定源为 2 页 A3 横向排印，印面页码 721、722（721 面为选择 1—10、填空 11—15 与解答 16—18；722 面为解答 19—21）。PDF 无答案页。重庆卷题号：选择 1—10、填空 11—15、解答 16—21，共 21 题。答案由本库独立推导（等级 D，非官方）。原页图：第 8 题 y=(1−x)f′(x) 图象、第 19 题直三棱柱、第 20 题椭圆，共 3 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "重庆卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "理科",
+        "variant": "重庆理科"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2012-regular-chongqing-sci",
+      "production_state": "complete",
+      "project_dir": "2012_重庆卷_理科",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2012_数学真题_重庆理_答案要点.md",
+        "combined_rendered": "2012/2012_数学真题_重庆理_含解析.md",
+        "questions": "2012/2012_数学真题_重庆理_试题.md",
+        "solution_body": "2012/2012_数学真题_重庆理_解析正文.md"
+      },
+      "source_ids": [
+        "src-653f4ef6eb7a1080e7067085a41d983bdaa1921451991298520a8c90ee09747d"
+      ],
+      "title": "2012 年·重庆卷·理科",
+      "track": "science",
+      "year": 2012
     }
   ],
-  "revision": 12309,
+  "revision": 12316,
   "schema_version": 1,
   "sources": [
     {
@@ -66694,8 +66767,8 @@
       "exam_type": "regular",
       "git_blob_oid": "1a8fa97b6ac3e407d187c9ed20a75edbd6e3334f",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2012-regular-chongqing-sci",
+      "paper_relation": "canonical",
       "raw_paper_name": "2012重庆理.pdf",
       "regions": [],
       "source_id": "src-653f4ef6eb7a1080e7067085a41d983bdaa1921451991298520a8c90ee09747d",
