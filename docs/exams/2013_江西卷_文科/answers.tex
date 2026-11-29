@@ -1,0 +1,776 @@
+% answers.tex —— 2013 年·江西卷·文科 · 参考答案与详细解析片段
+% 由 tools/generate_projects.py 依来源总账自 2012/2013_数学真题_江西文_试题.md + 2012/2013_数学真题_江西文_解析正文.md + 2012/2013_数学真题_江西文_答案要点.md 生成，勿手改（改源 MD 后重跑）
+
+\begin{answer}
+\gksolhead{1}{}
+
+\textbf{题目}：
+
+复数 $z=\mathrm i(-2-\mathrm i)$（$\mathrm i$ 为虚数单位）在复平面内所对应的点在\mbox{（　　）}
+（A）第一象限；（B）第二象限；（C）第三象限；（D）第四象限。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\nopagebreak[4]
+\[z=\mathrm i(-2-\mathrm i)=-2\mathrm i-\mathrm i^2=1-2\mathrm i,\]
+对应复平面内的点 $(1,-2)$，位于第四象限。选 D。
+
+\gkanswer{答案：D。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{2}{}
+
+\textbf{题目}：
+
+若集合 $A=\{x\in\mathbf R\mid ax^2+ax+1=0\}$ 中只有一个元素，则 $a=$\mbox{（　　）}
+（A）$4$；（B）$2$；（C）$0$；（D）$0$ 或 $4$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+分两种情形。
+
+若 $a=0$，方程化为 $1=0$，无解，此时 $A=\varnothing$，不含任何元素，不符合要求。
+
+\Needspace{5\baselineskip}
+若 $a\neq0$，$ax^2+ax+1=0$ 是一元二次方程，$A$ 中只有一个元素即方程有两个相等实根：
+\nopagebreak[4]
+\[\Delta=a^2-4a=0\ \Longrightarrow\ a=0\ \text{\text{或}}\ a=4,\]
+结合 $a\neq0$ 得 $a=4$。
+
+故 $a=4$。选 A。
+
+\gkanswer{答案：A。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{3}{}
+
+\textbf{题目}：
+
+若 $\sin\dfrac\alpha2=\dfrac{\sqrt3}3$，则 $\cos\alpha=$\mbox{（　　）}
+（A）$-\dfrac23$；（B）$-\dfrac13$；（C）$\dfrac13$；（D）$\dfrac23$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+由二倍角公式 $\cos\alpha=1-2\sin^2\dfrac\alpha2$，代入 $\sin\dfrac\alpha2=\dfrac{\sqrt3}3$：
+\nopagebreak[4]
+\[\cos\alpha=1-2\times\frac13=1-\frac23=\frac13.\]
+选 C。
+
+\gkanswer{答案：C。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{4}{}
+
+\textbf{题目}：
+
+集合 $A=\{2,3\}$，$B=\{1,2,3\}$，从 $A$，$B$ 中各任意取一个数，则这两数之和等于 $4$ 的概率是\mbox{（　　）}
+（A）$\dfrac23$；（B）$\dfrac12$；（C）$\dfrac13$；（D）$\dfrac16$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+从 $A$ 中取一个数有 $2$ 种取法，从 $B$ 中取一个数有 $3$ 种取法，样本点共 $2\times3=6$ 个，且等可能。
+
+\Needspace{5\baselineskip}
+两数之和为 $4$ 的取法为 $(2,2)$ 与 $(3,1)$，共 $2$ 个，故
+\nopagebreak[4]
+\[P=\frac26=\frac13.\]
+选 C。
+
+\gkanswer{答案：C。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{5}{}
+
+\textbf{题目}：
+
+总体由编号为 $01$，$02$，$\cdots$，$19$，$20$ 的 $20$ 个个体组成。利用下面的随机数表选取 $5$ 个个体，选取方法从随机数表第 $1$ 行的第 $5$ 列和第 $6$ 列数字开始由左到右依次选取两个数字，则选出来的第 $5$ 个个体的编号为\mbox{（　　）}
+
+\begin{center}
+\begingroup\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllllll}
+\toprule
+7816 & 6572 & 0802 & 6314 & 0702 & 4369 & 9728 & 0198 \\
+\midrule
+3204 & 9234 & 4935 & 8200 & 3623 & 4869 & 6938 & 7481 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+（A）$08$；（B）$07$；（C）$02$；（D）$01$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+第 $1$ 行数字依次为 $7816\ 6572\ 0802\ 6314\ 0702\ 4369\ 9728\ 0198$，第 $5$、$6$ 列即 "7816" 之后的 "65"。从该处起两位一组，由左到右（行末接第 $2$ 行）依次读取：
+\nopagebreak[4]
+\[65,\ 72,\ 08,\ 02,\ 63,\ 14,\ 07,\ 02,\ 43,\ 69,\ 97,\ 28,\ 01,\ 98,\ 32,\ 04,\ \cdots\]
+
+只保留 $01$—$20$ 内且未重复出现过的编号：
+$08$（第 1 个），$02$（第 2 个），$14$（第 3 个），$07$（第 4 个），$02$ 重复舍去，$01$（第 5 个）。
+
+故第 $5$ 个个体的编号为 $01$。选 D。
+
+\gkanswer{答案：D。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{6}{}
+
+\textbf{题目}：
+
+下列选项中，使不等式 $x<\dfrac1x<x^2$ 成立的 $x$ 的取值范围是\mbox{（　　）}
+（A）$(-\infty,-1)$；（B）$(-1,0)$；（C）$(0,1)$；（D）$(1,+\infty)$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+若 $x>0$，则 $x<\dfrac1x\iff x^2<1\iff 0<x<1$；而 $\dfrac1x<x^2\iff 1<x^3\iff x>1$，两式不能同时成立，故 $x>0$ 时无解。
+
+若 $x<0$，则 $x<\dfrac1x\iff x^2>1\iff x<-1$（此处 $x<0$，只取负根）；此时 $\dfrac1x<0<x^2$ 恒成立。
+
+故 $x\in(-\infty,-1)$。选 A。
+
+\gkanswer{答案：A。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{7}{}
+
+\textbf{题目}：
+
+阅读如图所示的程序框图，如果输出 $i=4$，那么在空白的判断框中应填入的条件是\mbox{（　　）}
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q07_flow}\end{center}
+\nopagebreak[4]
+（A）$S<8$；（B）$S<9$；（C）$S<10$；（D）$S<11$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+框图结构为：$i=1$，$S=0$；进入循环后先算 $i=i+1$，再判断 "$i$ 是奇数"：是则 $S=2i+2$，否则 $S=2i+1$；然后进入空白判断框，条件成立回到 $i=i+1$，不成立则输出 $i$ 并结束。
+
+逐次计算：
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+轮次 & $i$ & 奇偶 & $S$ \\
+\midrule
+1 & $2$ & 偶 & $2\times2+1=5$ \\
+2 & $3$ & 奇 & $2\times3+2=8$ \\
+3 & $4$ & 偶 & $2\times4+1=9$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+要输出 $i=4$，须在 $S=5$、$S=8$ 时继续循环，在 $S=9$ 时跳出，即判断条件为 $S<9$。
+
+对照选项：若填 $S<8$，则 $S=8$ 时即跳出，输出 $i=3$；若填 $S<10$ 或 $S<11$，则 $i=5$ 时 $S=2\times5+2=12$ 才跳出，输出 $i=5$。故只有 $S<9$ 符合。选 B。
+
+\gkanswer{答案：B。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{8}{}
+
+\textbf{题目}：
+
+一几何体的三视图如图所示，则该几何体的体积为\mbox{（　　）}
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q08_views}\end{center}
+\nopagebreak[4]
+（A）$200+9\pi$；（B）$200+18\pi$；（C）$140+9\pi$；（D）$140+18\pi$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+由三视图读出尺寸（单位与题设一致）：
+
+\begin{itemize}
+\item 正视图：宽 $2+6+2=10$、高 $5$ 的矩形，上方接一个直径 $6$（半径 $3$）的半圆；
+\item 侧视图：宽 $4$、高 $5$ 的矩形，上方接一个宽 $2$、高 $3$ 的矩形；
+\item 俯视图：$10\times4$ 的矩形内含 $6\times2$ 的矩形。
+\end{itemize}
+
+\Needspace{5\baselineskip}
+可见该几何体由一个长方体与一个"横放"的半圆柱拼接而成：长方体长 $10$、宽 $4$、高 $5$；半圆柱底面半径 $3$、母线（即深度方向长度）$2$，母线方向与长方体的宽方向一致（故侧视图上方为 $2\times3$ 的矩形，俯视图内为 $6\times2$ 的矩形）。
+
+\nopagebreak[4]
+\[V=10\times4\times5+\frac12\pi\cdot3^2\cdot2=200+9\pi.\]
+选 A。
+
+\gkanswer{答案：A。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{9}{}
+
+\textbf{题目}：
+
+已知点 $A(2,0)$，抛物线 $C:x^2=4y$ 的焦点为 $F$，射线 $FA$ 与抛物线 $C$ 相交于点 $M$，与其准线相交于点 $N$，则 $|FM|:|MN|=$\mbox{（　　）}
+（A）$2:\sqrt5$；（B）$1:2$；（C）$1:\sqrt5$；（D）$1:3$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+由 $x^2=4y$ 得 $2p=4$，$p=2$，焦点 $F(0,1)$，准线 $l:y=-1$。
+
+\Needspace{5\baselineskip}
+射线 $FA$ 以 $F(0,1)$ 为起点、过 $A(2,0)$，取参数形式
+\nopagebreak[4]
+\[\begin{cases}x=2t,\\ y=1-t,\end{cases}\quad t\geqslant0.\]
+
+与准线相交：$1-t=-1\Rightarrow t=2$，得 $N(4,-1)$。
+
+与抛物线相交：$(2t)^2=4(1-t)$，即 $t^2+t-1=0$，正根 $t=\dfrac{\sqrt5-1}2$，对应 $M$。
+
+\Needspace{5\baselineskip}
+$F$ 到 $A$ 的方向向量为 $(2,-1)$，模为 $\sqrt5$，故 $|FM|=t_M\sqrt5$，$|MN|=(2-t_M)\sqrt5$，
+\nopagebreak[4]
+\[\frac{|FM|}{|MN|}=\frac{t_M}{2-t_M}
+=\frac{\dfrac{\sqrt5-1}2}{\dfrac{5-\sqrt5}2}
+=\frac{\sqrt5-1}{\sqrt5(\sqrt5-1)}=\frac1{\sqrt5}.\]
+即 $|FM|:|MN|=1:\sqrt5$。选 C。
+
+\gkanswer{答案：C。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{10}{}
+
+\textbf{题目}：
+
+如图，已知 $l_1\perp l_2$，圆心在 $l_1$ 上、半径为 $1\ \mathrm m$ 的圆 $O$ 在 $t=0$ 时与 $l_2$ 相切于点 $A$，圆 $O$ 沿 $l_1$ 以 $1\ \mathrm{m/s}$ 的速度匀速向上移动，圆被直线 $l_2$ 所截上方圆弧长记为 $x$，令 $y=\cos x$，则 $y$ 与时间 $t$（$0\leqslant t\leqslant1$，单位：$\mathrm s$）的函数 $y=f(t)$ 的图象大致为\mbox{（　　）}
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q10_circle}\end{center}
+\nopagebreak[4]
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q10_opts}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+取 $l_2$ 为 $x$ 轴、$l_1$ 为 $y$ 轴，则 $l_1\perp l_2$ 于原点。$t=0$ 时圆与 $l_2$ 相切于 $A$，圆在 $l_2$ 的下方，圆心为 $(0,-1)$，半径 $1$。
+
+\Needspace{5\baselineskip}
+$t$ 时刻圆心沿 $l_1$ 上移了 $t$（$\mathrm m$），圆心为 $(0,t-1)$，圆方程
+\nopagebreak[4]
+\[x^2+(y-t+1)^2=1.\]
+
+\Needspace{5\baselineskip}
+圆心到 $l_2$ 的距离为 $d=1-t$（$0\leqslant t\leqslant1$），弦所对的半圆心角 $\theta$ 满足 $\cos\theta=d=1-t$。$l_2$ 截出的\textbf{上方}圆弧是远离圆心的一侧，其所对圆心角为 $2\theta$，又半径 $1$，故弧长
+\nopagebreak[4]
+\[x=2\theta=2\arccos(1-t).\]
+
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[y=\cos x=\cos\bigl(2\arccos(1-t)\bigr)=2\cos^2\theta-1=2(1-t)^2-1,\quad 0\leqslant t\leqslant1.\]
+
+这是开口向上、顶点为 $(1,-1)$ 的抛物线弧：$t=0$ 时 $y=1$；随 $t$ 增大单调递减；$t=1$ 时 $y=-1$；且 $t=0$ 处斜率为 $-4$（陡），$t=1$ 处斜率为 $0$（缓），即"先陡后缓、下凸"。
+
+这与 (B) 的图象一致。选 B。
+
+\gkanswer{答案：B。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{11}{}
+
+\textbf{题目}：
+
+若曲线 $y=x^\alpha+1$（$\alpha\in\mathbf R$）在点 $(1,2)$ 处的切线经过坐标原点，则 $\alpha=$\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+点 $(1,2)$ 在曲线上（$1^\alpha+1=2$）。$y'=\alpha x^{\alpha-1}$，在 $x=1$ 处的切线斜率为 $\alpha$，切线为
+\nopagebreak[4]
+\[y-2=\alpha(x-1).\]
+它经过原点，代入 $(0,0)$：$-2=-\alpha$，故 $\alpha=2$。
+
+答案：$2$。
+
+\gkanswer{答案：$2$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{12}{}
+
+\textbf{题目}：
+
+某住宅小区计划植树不少于 $100$ 棵，若第一天植 $2$ 棵，以后每天植树的棵数是前一天的 $2$ 倍，则需要的最少天数 $n$（$n\in\mathbf N^*$）等于\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+第 $k$ 天植树 $2^k$ 棵，前 $n$ 天共
+\nopagebreak[4]
+\[2+2^2+\cdots+2^n=2^{n+1}-2.\]
+要求 $2^{n+1}-2\geqslant100$，即 $2^{n+1}\geqslant102$。因 $2^6=64<102\leqslant128=2^7$，故 $n+1\geqslant7$，$n\geqslant6$。
+
+检验：$n=5$ 时共 $62$ 棵，不足 $100$；$n=6$ 时共 $126$ 棵，满足。最少 $6$ 天。
+
+答案：$6$。
+
+\gkanswer{答案：$6$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{13}{}
+
+\textbf{题目}：
+
+设 $f(x)=\sqrt3\sin3x+\cos3x$，若对任意实数 $x$ 都有 $|f(x)|\leqslant a$，则实数 $a$ 的取值范围是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\nopagebreak[4]
+\[f(x)=\sqrt3\sin3x+\cos3x=2\left(\frac{\sqrt3}2\sin3x+\frac12\cos3x\right)=2\sin\left(3x+\frac\pi6\right).\]
+故 $f(x)$ 的值域为 $[-2,2]$，$|f(x)|$ 的最大值为 $2$。
+
+$|f(x)|\leqslant a$ 对任意实数 $x$ 成立，当且仅当 $a\geqslant2$。
+
+答案：$[2,+\infty)$。
+
+\gkanswer{答案：$[2,+\infty)$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{14}{}
+
+\textbf{题目}：
+
+若圆 $C$ 经过坐标原点和点 $(4,0)$，且与直线 $y=1$ 相切，则圆 $C$ 的方程是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+圆过原点 $O(0,0)$ 与 $P(4,0)$，故圆心在 $OP$ 的垂直平分线 $x=2$ 上，设圆心 $C(2,k)$，半径 $r$。
+
+由过原点：$r^2=2^2+k^2=4+k^2$。
+
+由与直线 $y=1$ 相切：$r=|k-1|$，即 $r^2=(k-1)^2$。
+
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[4+k^2=(k-1)^2=k^2-2k+1\ \Longrightarrow\ -2k=3\ \Longrightarrow\ k=-\frac32,\]
+$r^2=4+\dfrac94=\dfrac{25}4$，$r=\dfrac52$，与 $r=|k-1|=\dfrac52$ 相符。
+
+答案：$(x-2)^2+\left(y+\dfrac32\right)^2=\dfrac{25}4$。
+
+\gkanswer{答案：$(x-2)^2+\left(y+\dfrac32\right)^2=\dfrac{25}{4}$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{15}{}
+
+\textbf{题目}：
+
+如图，正方体的底面与正四面体的底面在同一平面 $\alpha$ 上，且 $AB\parallel CD$，则直线 $EF$ 与正方体的六个面所在的平面相交的平面个数为\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q15_cube}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+把平面 $\alpha$ 取为 $z=0$，$AB$ 的方向取为 $x$ 轴方向。
+
+正方体六个面所在的平面分两类：两个水平面（$z=0$ 与 $z=c$，$c$ 为棱长），以及四个竖直面，其中两个垂直于 $AB$ 方向（形如 $x=\text{\text{常数}}$）、两个含有 $AB$ 方向（形如 $y=\text{\text{常数}}$）。
+
+正四面体 $CDEF$ 的底面 $CDE$ 在 $\alpha$ 内且 $CD\parallel AB$，故 $CD$ 也沿 $x$ 轴方向，四面体关于过 $CD$ 中点且垂直于 $CD$ 的平面（即 $yOz$ 型平面）对称，顶点 $E$、$F$ 都在该对称面上。于是侧棱 $EF$ 的方向向量的 $x$ 分量为 $0$，即 $EF$ 平行于那两个垂直于 $AB$ 的侧面。
+
+逐面判断：
+
+\begin{itemize}
+\item 与 $z=0$ 相交（$E$ 就在 $\alpha$ 内）；
+\item 与 $z=c$ 相交（$EF$ 不平行于水平面，必穿过它）；
+\item 与两个含 $AB$ 方向的侧面都相交（$EF$ 沿这两个面的法向有非零分量）；
+\item 与两个垂直于 $AB$ 的侧面平行；又 $E$ 在正方体之外，$EF$ 不落在其中任何一个面内，故不相交。
+\end{itemize}
+
+所以相交的平面共 $4$ 个。
+
+答案：$4$。
+
+\gkanswer{答案：$4$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{16}{}
+
+\textbf{题目}：
+
+正项数列 $\{a_n\}$ 满足：$a_n^2-(2n-1)a_n-2n=0$。
+（1）求数列 $\{a_n\}$ 的通项公式；
+（2）令 $b_n=\dfrac1{(n+1)a_n}$，求数列 $\{b_n\}$ 的前 $n$ 项和 $T_n$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）因式分解：
+\nopagebreak[4]
+\[a_n^2-(2n-1)a_n-2n=(a_n-2n)(a_n+1)=0,\]
+\Needspace{5\baselineskip}
+得 $a_n=2n$ 或 $a_n=-1$。数列为正项数列，$a_n>0$，故
+\nopagebreak[4]
+\[a_n=2n.\]
+
+\Needspace{5\baselineskip}
+（2）
+\nopagebreak[4]
+\[b_n=\frac1{(n+1)a_n}=\frac1{2n(n+1)}=\frac12\left(\frac1n-\frac1{n+1}\right).\]
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[T_n=\frac12\left[\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1n-\frac1{n+1}\right)\right]
+=\frac12\left(1-\frac1{n+1}\right)=\frac n{2(n+1)}.\]
+
+\gkanswer{答案：（1）$a_n=2n$；（2）$T_n=\dfrac n{2(n+1)}$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{17}{}
+
+\textbf{题目}：
+
+在 $\triangle ABC$ 中，角 $A$，$B$，$C$ 的对边分别为 $a$，$b$，$c$，已知 $\sin A\sin B+\sin B\sin C+\cos2B=1$。
+（1）求证：$a$，$b$，$c$ 成等差数列；
+（2）若 $C=\dfrac{2\pi}3$，求 $\dfrac ab$ 的值。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）由 $\cos2B=1-2\sin^2B$，已知式化为
+\nopagebreak[4]
+\[\sin A\sin B+\sin B\sin C=2\sin^2B,\]
+即 $\sin B\,(\sin A+\sin C-2\sin B)=0$。
+
+\Needspace{5\baselineskip}
+因 $0<B<\pi$，$\sin B>0$，故
+\nopagebreak[4]
+\[\sin A+\sin C=2\sin B.\]
+\Needspace{5\baselineskip}
+由正弦定理 $a=2R\sin A$，$b=2R\sin B$，$c=2R\sin C$，得
+\nopagebreak[4]
+\[a+c=2b,\]
+即 $a$，$b$，$c$ 成等差数列。
+
+\Needspace{5\baselineskip}
+（2）由（1）$c=2b-a$。又 $C=\dfrac{2\pi}3$，由余弦定理
+\nopagebreak[4]
+\[c^2=a^2+b^2-2ab\cos\frac{2\pi}3=a^2+b^2+ab.\]
+\Needspace{5\baselineskip}
+代入 $c=2b-a$：
+\nopagebreak[4]
+\[(2b-a)^2=a^2+b^2+ab
+\ \Longrightarrow\ 4b^2-4ab+a^2=a^2+b^2+ab
+\ \Longrightarrow\ 3b^2-5ab=0.\]
+\Needspace{5\baselineskip}
+因 $b>0$，得 $3b=5a$，故
+\nopagebreak[4]
+\[\frac ab=\frac35.\]
+
+\gkanswer{答案：（1）证明见解析；（2）$\dfrac ab=\dfrac35$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{18}{}
+
+\textbf{题目}：
+
+小波以游戏方式决定是去打球、唱歌还是去下棋，游戏规则为：以 $O$ 为起点，再从 $A_1$，$A_2$，$A_3$，$A_4$，$A_5$，$A_6$（如图）这 $6$ 个点中任取两点分别为终点得到两个向量，记这两个向量的数量积为 $X$，若 $X>0$ 就去打球，若 $X=0$ 就去唱歌，若 $X<0$ 就去下棋。
+（1）写出数量积 $X$ 的所有可能取值；
+（2）分别求小波去下棋的概率和不去唱歌的概率。
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q18_points}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+由题图，六个点为
+\nopagebreak[4]
+\[A_1(1,0),\ A_2(1,-1),\ A_3(0,-1),\ A_4(0,1),\ A_5(-1,1),\ A_6(-1,0).\]
+
+（1）从 $6$ 个点中任取两点，共 $\dbinom62=15$ 对，逐一计算两向量的数量积（$\overrightarrow{OA_i}\cdot\overrightarrow{OA_j}$ 与次序无关）：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$X$ & 取到的点对 & 对数 \\
+\midrule
+$-2$ & $A_2,A_5$ & $1$ \\
+$-1$ & $A_1A_5$、$A_1A_6$、$A_2A_4$、$A_2A_6$、$A_3A_4$、$A_3A_5$ & $6$ \\
+$0$ & $A_1A_3$、$A_1A_4$、$A_3A_6$、$A_4A_6$ & $4$ \\
+$1$ & $A_1A_2$、$A_2A_3$、$A_4A_5$、$A_5A_6$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+故 $X$ 的所有可能取值为 $-2$，$-1$，$0$，$1$。
+
+（2）由（1），$15$ 对中 $X<0$ 的有 $1+6=7$ 对，$X=0$ 的有 $4$ 对。
+
+\Needspace{5\baselineskip}
+去下棋（即 $X<0$）的概率
+\nopagebreak[4]
+\[P_1=\frac7{15}.\]
+\Needspace{5\baselineskip}
+不去唱歌（即 $X\neq0$）的概率
+\nopagebreak[4]
+\[P_2=1-\frac4{15}=\frac{11}{15}.\]
+
+\gkanswer{答案：（1）$X$ 的所有可能取值为 $-2$，$-1$，$0$，$1$；（2）去下棋的概率为 $\dfrac7{15}$，不去唱歌的概率为 $\dfrac{11}{15}$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{19}{}
+
+\textbf{题目}：
+
+如图，直四棱柱 $ABCD\text{-}A_1B_1C_1D_1$ 中，$AB\parallel CD$，$AD\perp AB$，$AB=2$，$AD=\sqrt2$，$AA_1=\sqrt3$，$E$ 为 $CD$ 上一点，$DE=1$，$EC=3$。
+（1）证明：$BE\perp$ 平面 $BB_1C_1C$；
+（2）求点 $B_1$ 到平面 $EA_1C_1$ 的距离。
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q19_prism}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+建立空间直角坐标系：取 $A$ 为原点，$AB$ 为 $x$ 轴，$AD$ 为 $y$ 轴，$AA_1$ 为 $z$ 轴。
+
+\Needspace{5\baselineskip}
+由 $AD\perp AB$、$AB\parallel CD$ 得 $AD\perp CD$，$AB=2$，$AD=\sqrt2$，$CD=DE+EC=1+3=4$，$AA_1=\sqrt3$，于是
+\nopagebreak[4]
+\[A(0,0,0),\ B(2,0,0),\ D(0,\sqrt2,0),\ C(4,\sqrt2,0),\]
+\nopagebreak[4]
+\[A_1(0,0,\sqrt3),\ B_1(2,0,\sqrt3),\ C_1(4,\sqrt2,\sqrt3).\]
+$E$ 在 $CD$ 上且 $DE=1$（$D$ 在 $y$ 轴上、$CD$ 沿 $x$ 轴正向），故 $E(1,\sqrt2,0)$。
+
+\Needspace{5\baselineskip}
+（1）$\overrightarrow{BE}=(-1,\sqrt2,0)$，$\overrightarrow{BC}=(2,\sqrt2,0)$，$\overrightarrow{BB_1}=(0,0,\sqrt3)$，则
+\nopagebreak[4]
+\[\overrightarrow{BE}\cdot\overrightarrow{BC}=-2+2=0,\qquad \overrightarrow{BE}\cdot\overrightarrow{BB_1}=0,\]
+\Needspace{5\baselineskip}
+即 $BE\perp BC$，$BE\perp BB_1$。$BC$ 与 $BB_1$ 是平面 $BB_1C_1C$ 内两条相交直线，故
+\nopagebreak[4]
+\[BE\perp\text{\text{平面} }BB_1C_1C.\]
+
+\Needspace{5\baselineskip}
+（2）$\overrightarrow{EA_1}=(-1,-\sqrt2,\sqrt3)$，$\overrightarrow{EC_1}=(3,0,\sqrt3)$。取平面 $EA_1C_1$ 的法向量
+\nopagebreak[4]
+\[\boldsymbol n=\overrightarrow{EA_1}\times\overrightarrow{EC_1}
+=\begin{vmatrix}\boldsymbol i&\boldsymbol j&\boldsymbol k\\ -1&-\sqrt2&\sqrt3\\ 3&0&\sqrt3\end{vmatrix}
+=(-\sqrt6,\ 4\sqrt3,\ 3\sqrt2),\]
+\nopagebreak[4]
+\[|\boldsymbol n|=\sqrt{6+48+18}=\sqrt{72}=6\sqrt2.\]
+
+\Needspace{5\baselineskip}
+又 $\overrightarrow{B_1E}=E-B_1=(-1,\sqrt2,-\sqrt3)$，
+\nopagebreak[4]
+\[\boldsymbol n\cdot\overrightarrow{B_1E}=\sqrt6+4\sqrt6-3\sqrt6=2\sqrt6,\]
+\Needspace{5\baselineskip}
+故点 $B_1$ 到平面 $EA_1C_1$ 的距离
+\nopagebreak[4]
+\[d=\frac{|\boldsymbol n\cdot\overrightarrow{B_1E}|}{|\boldsymbol n|}=\frac{2\sqrt6}{6\sqrt2}=\frac{\sqrt3}3.\]
+
+\gkanswer{答案：（1）证明见解析；（2）$\dfrac{\sqrt3}3$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{20}{}
+
+\textbf{题目}：
+
+椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ 的离心率 $e=\dfrac{\sqrt3}2$，$a+b=3$。
+（1）求椭圆 $C$ 的方程；
+（2）如图所示，$A$，$B$，$D$ 是椭圆 $C$ 的顶点，$P$ 是椭圆 $C$ 上除顶点外的任意一点，直线 $DP$ 交 $x$ 轴于点 $N$，直线 $AD$ 交 $BP$ 于点 $M$，设 $BP$ 的斜率为 $k$，$MN$ 的斜率为 $m$，证明：$2m-k$ 为定值。
+\nopagebreak[4]
+\begin{center}\input{figures/f2013_jiangxi_arts_q20_ellipse}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+（1）由 $e=\dfrac{\sqrt3}2$ 得 $e^2=\dfrac{c^2}{a^2}=1-\dfrac{b^2}{a^2}=\dfrac34$，即 $\dfrac{b^2}{a^2}=\dfrac14$，$a=2b$（$a,b>0$）。
+
+\Needspace{5\baselineskip}
+代入 $a+b=3$ 得 $3b=3$，$b=1$，$a=2$。故
+\nopagebreak[4]
+\[C:\ \frac{x^2}4+y^2=1.\]
+
+\Needspace{5\baselineskip}
+（2）顶点为 $A(-2,0)$，$B(2,0)$，$D(0,1)$。设 $P(x_0,y_0)$ 为椭圆上除顶点外的点，则
+\nopagebreak[4]
+\[x_0^2+4y_0^2=4,\qquad k=\frac{y_0}{x_0-2}.\]
+
+\Needspace{5\baselineskip}
+直线 $AD$：$y=\dfrac{x+2}2$；直线 $BP$：$y=k(x-2)$。联立解 $M$：
+\nopagebreak[4]
+\[\frac{x_M+2}2=k(x_M-2)\ \Longrightarrow\ x_M=\frac{4k+2}{2k-1},\qquad y_M=\frac{x_M+2}2=\frac{4k}{2k-1}.\]
+\Needspace{5\baselineskip}
+把 $k=\dfrac{y_0}{x_0-2}$ 代入，记 $\Delta_0=2y_0-x_0+2$，则
+\nopagebreak[4]
+\[x_M=\frac{4y_0+2x_0-4}{\Delta_0},\qquad y_M=\frac{4y_0}{\Delta_0}.\]
+
+\Needspace{5\baselineskip}
+直线 $DP$：$y-1=\dfrac{y_0-1}{x_0}x$，令 $y=0$ 得
+\nopagebreak[4]
+\[x_N=-\frac{x_0}{y_0-1}=\frac{x_0}{1-y_0}.\]
+又由 $x_0^2=4(1-y_0^2)=4(1-y_0)(1+y_0)$ 得 $\dfrac{x_0}{1-y_0}=\dfrac{4(1+y_0)}{x_0}$，故 $x_N=\dfrac{4(1+y_0)}{x_0}$。
+
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[x_M-x_N=\frac{4y_0+2x_0-4}{\Delta_0}-\frac{4(1+y_0)}{x_0}
+=\frac{8y_0(x_0-2y_0-2)}{x_0\,\Delta_0}\]
+\Needspace{5\baselineskip}
+（分子化简时用 $x_0^2=4-4y_0^2$），从而
+\nopagebreak[4]
+\[m=\frac{y_M}{x_M-x_N}=\frac{\dfrac{4y_0}{\Delta_0}}{\dfrac{8y_0(x_0-2y_0-2)}{x_0\Delta_0}}
+=\frac{x_0}{2(x_0-2y_0-2)}.\]
+
+\Needspace{5\baselineskip}
+所以
+\nopagebreak[4]
+\[2m-k=\frac{x_0}{x_0-2y_0-2}-\frac{y_0}{x_0-2}
+=\frac{x_0(x_0-2)-y_0(x_0-2y_0-2)}{(x_0-2y_0-2)(x_0-2)}.\]
+
+\Needspace{5\baselineskip}
+分子 $=x_0^2-2x_0-x_0y_0+2y_0^2+2y_0$，代入 $x_0^2=4-4y_0^2$ 得
+\nopagebreak[4]
+\[4-2y_0^2-2x_0-x_0y_0+2y_0.\]
+
+\Needspace{5\baselineskip}
+分母 $=(x_0-2y_0-2)(x_0-2)=x_0^2-4x_0-2x_0y_0+4y_0+4$，同样代入 $x_0^2=4-4y_0^2$ 得
+\nopagebreak[4]
+\[8-4y_0^2-4x_0-2x_0y_0+4y_0=2\,(4-2y_0^2-2x_0-x_0y_0+2y_0),\]
+恰为分子的 $2$ 倍。
+
+故 $2m-k=\dfrac12$，为定值。
+
+\gkanswer{答案：（1）$\dfrac{x^2}4+y^2=1$；（2）$2m-k=\dfrac12$（定值）。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{21}{}
+
+\textbf{题目}：
+
+设函数 $f(x)=\begin{cases}\dfrac1a x,&0\leqslant x\leqslant a,\\ \dfrac1{1-a}(1-x),&a<x\leqslant1,\end{cases}$　$a$ 为常数且 $a\in(0,1)$。
+（1）当 $a=\dfrac12$ 时，求 $f\left(f\left(\dfrac13\right)\right)$；
+（2）若 $x_0$ 满足 $f(f(x_0))=x_0$，但 $f(x_0)\neq x_0$，则称 $x_0$ 为 $f(x)$ 的二阶周期点。证明：函数 $f(x)$ 有且仅有两个二阶周期点，并求出二阶周期点 $x_1$，$x_2$；
+（3）对于（2）中的 $x_1$，$x_2$，设 $A(x_1,f(f(x_1)))$，$B(x_2,f(f(x_2)))$，$C(a^2,0)$，记 $\triangle ABC$ 的面积为 $S(a)$，求 $S(a)$ 在区间 $\left[\dfrac13,\dfrac12\right]$ 上的最大值和最小值。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）当 $a=\dfrac12$ 时，
+\nopagebreak[4]
+\[f(x)=\begin{cases}2x,&0\leqslant x\leqslant\dfrac12,\\ 2(1-x),&\dfrac12<x\leqslant1.\end{cases}\]
+\Needspace{5\baselineskip}
+$\dfrac13\leqslant\dfrac12$，故 $f\left(\dfrac13\right)=2\times\dfrac13=\dfrac23$；又 $\dfrac23>\dfrac12$，故
+\nopagebreak[4]
+\[f\left(f\left(\dfrac13\right)\right)=f\left(\dfrac23\right)=2\left(1-\dfrac23\right)=\dfrac23.\]
+
+（2）注意 $f$ 把 $[0,a]$ 线性地映满 $[0,1]$（取值 $\dfrac xa$），把 $(a,1]$ 线性地映满 $[0,1)$（取值 $\dfrac{1-x}{1-a}$）。令 $g(x)=f(f(x))$，按 $x$ 的范围分四种情形讨论 $g(x)=x$。
+
+① $0\leqslant x\leqslant a^2$：$f(x)=\dfrac xa\leqslant a$，故 $g(x)=\dfrac1a\cdot\dfrac xa=\dfrac x{a^2}$。
+$g(x)=x\Rightarrow x=0$（$a^2\neq1$），而 $f(0)=0$，$0$ 是 $f$ 的不动点，不合题意。
+
+\Needspace{5\baselineskip}
+② $a^2<x\leqslant a$：此时 $f(x)=\dfrac xa\in(a,1]$，故
+\nopagebreak[4]
+\[g(x)=\frac1{1-a}\left(1-\frac xa\right),\qquad g(x)=x\ \Longrightarrow\ 1-\frac xa=x(1-a).\]
+\Needspace{5\baselineskip}
+即 $x\left(1-a+\dfrac1a\right)=1$，而 $1-a+\dfrac1a=\dfrac{1+a-a^2}{a}$，故
+\nopagebreak[4]
+\[x=\frac a{1+a-a^2}.\]
+\Needspace{5\baselineskip}
+检验：$1>a(1+a-a^2)=a+a^2-a^3\iff(1-a)(1-a^2)>0$，故 $x>a^2$；又 $\dfrac1{1+a-a^2}\leqslant1$ 给出 $x\leqslant a$，范围相符。且 $f(x)=\dfrac1{1+a-a^2}$，由 $a+a^2-a^3<1$ 知 $f(x)>a\geqslant x$，即 $f(x)\neq x$。记为
+\nopagebreak[4]
+\[x_1=\frac a{1+a-a^2}.\]
+
+\Needspace{5\baselineskip}
+③ $1-a+a^2\leqslant x\leqslant1$：此时 $f(x)=\dfrac{1-x}{1-a}\leqslant a$，故
+\nopagebreak[4]
+\[g(x)=\frac1a\cdot\frac{1-x}{1-a},\qquad g(x)=x\ \Longrightarrow\ 1-x=a(1-a)x,\]
+\Needspace{5\baselineskip}
+即 $x=\dfrac1{1+a-a^2}$。检验：由 $(1-a+a^2)(1+a-a^2)=1-(a-a^2)^2<1$ 知 $x\geqslant1-a+a^2$，且 $x\leqslant1$，范围相符。记为
+\nopagebreak[4]
+\[x_2=\frac1{1+a-a^2}.\]
+
+\Needspace{5\baselineskip}
+④ $a<x<1-a+a^2$：此时 $f(x)=\dfrac{1-x}{1-a}>a$，故
+\nopagebreak[4]
+\[g(x)=\frac1{1-a}\left(1-\frac{1-x}{1-a}\right)=\frac{x-a}{(1-a)^2},\]
+$g(x)=x\Rightarrow x-a=x(1-a)^2\Rightarrow x\left[1-(1-a)^2\right]=a\Rightarrow x=\dfrac1{2-a}$。
+由 $\dfrac1{2-a}>a\iff 1>2a-a^2\iff(1-a)^2>0$，以及 $\dfrac1{2-a}<1-a+a^2\iff(1-a)^3>0$，知该根确在区间 $(a,1-a+a^2)$ 内；而 $x=\dfrac1{2-a}$ 恰是 $f$ 在 $(a,1]$ 上的不动点（解 $\dfrac{1-x}{1-a}=x$ 即得），不合题意。
+
+\Needspace{5\baselineskip}
+综上，$f(x)$ 有且仅有两个二阶周期点
+\nopagebreak[4]
+\[x_1=\frac a{1+a-a^2},\qquad x_2=\frac1{1+a-a^2}.\]
+事实上 $f(x_1)=\dfrac{x_1}a=\dfrac1{1+a-a^2}=x_2$，$f(x_2)=\dfrac{1-x_2}{1-a}=\dfrac{a-a^2}{(1-a)(1+a-a^2)}=\dfrac a{1+a-a^2}=x_1$，故 $\{x_1,x_2\}$ 恰构成一个二循环，且 $x_1\neq x_2$。
+
+\Needspace{5\baselineskip}
+（3）由 $f(f(x_1))=x_1$，$f(f(x_2))=x_2$ 得
+\nopagebreak[4]
+\[A(x_1,x_1),\qquad B(x_2,x_2),\qquad C(a^2,0).\]
+\Needspace{5\baselineskip}
+$A$、$B$ 都在直线 $y=x$ 上，
+\nopagebreak[4]
+\[|AB|=\sqrt2\,(x_2-x_1)=\sqrt2\cdot\frac{1-a}{1+a-a^2}.\]
+\Needspace{5\baselineskip}
+点 $C(a^2,0)$ 到直线 $x-y=0$ 的距离
+\nopagebreak[4]
+\[h=\frac{|a^2-0|}{\sqrt2}=\frac{a^2}{\sqrt2}.\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[S(a)=\frac12\,|AB|\cdot h=\frac12\cdot\sqrt2\cdot\frac{1-a}{1+a-a^2}\cdot\frac{a^2}{\sqrt2}
+=\frac{a^2(1-a)}{2(1+a-a^2)},\qquad a\in\left[\frac13,\frac12\right].\]
+
+\Needspace{5\baselineskip}
+求导。记 $N(a)=a^2-a^3$，$D(a)=1+a-a^2$，则 $N'=2a-3a^2$，$D'=1-2a$，
+\nopagebreak[4]
+\[N'D-ND'=2a-2a^2-2a^3+a^4=a\,h(a),\qquad h(a)=a^3-2a^2-2a+2,\]
+\nopagebreak[4]
+\[S'(a)=\frac{N'D-ND'}{2D^2}=\frac{a\,h(a)}{2(1+a-a^2)^2}.\]
+
+\Needspace{5\baselineskip}
+在 $\left[\frac13,\frac12\right]$ 上，$h'(a)=3a^2-4a-2$ 单调递减（$h''=6a-4<0$），且 $h'\left(\frac13\right)=\frac13-\frac43-2=-3<0$，故 $h'<0$，$h$ 单调递减；又
+\nopagebreak[4]
+\[h\left(\frac12\right)=\frac18-\frac12-1+2=\frac58>0,\]
+故 $h(a)>0$。于是 $S'(a)>0$，$S(a)$ 在 $\left[\frac13,\frac12\right]$ 上单调递增。
+
+\Needspace{5\baselineskip}
+最小值
+\nopagebreak[4]
+\[S\left(\frac13\right)=\frac{\frac19\cdot\frac23}{2\cdot\frac{11}9}=\frac{2/27}{22/9}=\frac1{33};\]
+\Needspace{5\baselineskip}
+最大值
+\nopagebreak[4]
+\[S\left(\frac12\right)=\frac{\frac14\cdot\frac12}{2\cdot\frac54}=\frac{1/8}{5/2}=\frac1{20}.\]
+
+\gkanswer{答案：（1）$\dfrac23$；（2）$f(x)$ 有且仅有两个二阶周期点，$x_1=\dfrac a{1+a-a^2}$，$x_2=\dfrac1{1+a-a^2}$；（3）最大值 $S\left(\dfrac12\right)=\dfrac1{20}$，最小值 $S\left(\dfrac13\right)=\dfrac1{33}$。}
+
+\end{answer}

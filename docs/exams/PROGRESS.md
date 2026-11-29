@@ -1,3 +1,11 @@
+### 2013 江西卷（文科）：phase8-b33 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2013-regular-jiangxi-arts`，21 题（选择 1—10、填空 11—15、解答 16—21）；固定源 `src-a41061df…`，2 页 A3，印面 819、820。
+- 答案（等级 D）：1 D；2 A；3 C；4 C；5 D；6 A；7 B；8 A；9 C；10 B；11 $2$；12 $6$；13 $[2,+\infty)$；14 $(x-2)^2+(y+\frac32)^2=\frac{25}4$；15 $4$；16 $a_n=2n$、$T_n=\frac n{2(n+1)}$；17 $\frac35$；18 $X\in\{-2,-1,0,1\}$、$\frac7{15}$ 与 $\frac{11}{15}$；19 $\frac{\sqrt3}3$；20 $2m-k=\frac12$；21 $x_1=\frac a{1+a-a^2}$、$x_2=\frac1{1+a-a^2}$，最大 $\frac1{20}$、最小 $\frac1{33}$。
+- 复算要点：第 16 题因式分解 $(a_n-2n)(a_n+1)=0$；第 17 题由 $\sin A\sin B+\sin B\sin C+\cos2B=1$ 得 $\sin A+\sin C=2\sin B$，即 $a+c=2b$；第 18 题六点两两向量数量积只有 $-2,-1,0,1$，按计数得 $7/15$、$11/15$；第 19 题建系求距离 $\sqrt3/3$；第 20 题设 $P$ 坐标、写出 $DP$ 与 $BP$ 的交点，化简得 $2m-k=1/2$；第 21 题按四段讨论二阶周期点，并用 $A(x_1,x_1)$、$B(x_2,x_2)$ 在 $y=x$ 上化简面积 $S(a)=\frac{a^2(1-a)}{2(1+a-a^2)}$，在 $[\frac13,\frac12]$ 上单调递增。
+- 图稿：8 幅 TikZ（第 7 题框图、第 8 题三视图、第 10 题圆与四选项、第 15 题正方体与正四面体、第 18 题六点、第 19 题四棱柱、第 20 题椭圆），坐标取自原页矢量层；第 10 题四图象补 (A)–(D) 标号并校正到图象下方。
+- 验收：四版 5/25/7/18 页（共 55 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，55 页 pass 499；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources check-batch` 全部通过。
+- 全库：manifest **721 卷 / 775 来源 / 567 批次**，complete 603、blocked 118，未绑定 **55**；revision 12347。
+
 ### 2013 山东卷（文科）：暂记 `needs-review`（第 16、22 题源题歧义，未登记批次）
 - 第 16 题“正对数”四命题：按定义逐条验证，① 对一切 $a>0,b>0$ 均成立（$a<1$ 时 $a^b<1$，两端为 0；$a\ge1$ 时两端均为 $b\ln a$），② 取 $a=2,b=\frac12$ 即反例，③④ 成立。故真命题应为 **①③④**，与常见答案 ③④ 不一致，需以原卷官方答案或勘误确认。
 - 第 22 题：椭圆 $\frac{x^2}2+y^2=1$，$A,B$ 为“满足 $S_{\triangle AOB}=\frac{\sqrt6}4$ 的任意两点”。经仿射变换化为单位圆，得 $|\sin(\beta-\alpha)|=\frac{\sqrt3}2$，于是 $\cos(\beta-\alpha)=\pm\frac12$，对应 $t=\frac{2\sqrt3}3$ 或 $t=2$ 两个值；仅凭题面条件 $t$ 不唯一。
