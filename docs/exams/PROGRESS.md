@@ -1,3 +1,12 @@
+### 2013 浙江卷（文科）：phase8-b32 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2013-regular-zhejiang-arts`，22 题（选择 1—10、填空 11—17、解答 18—22）；固定源 `src-98388d59…`，2 页 A3，印面 855、856。
+- 答案（等级 D）：1 D；2 C；3 A；4 C；5 B；6 A；7 A；8 C；9 D；10 C；11 $10$；12 $\frac15$；13 $4\sqrt5$；14 $\frac95$；15 $2$；16 $-1$；17 $2$；18 (1) $\frac\pi3$、(2) $\frac{7\sqrt3}3$；19 (1) $d=4,a_n=4n+6$ 或 $d=-1,a_n=11-n$、(2) 分段和；20 (1) 证明 (2) $\frac{4\sqrt3}3$ (3) $\frac32$；21 (1) $y=6x-8$、(2) 分段最小值；22 (1) $x^2=4y$、(2) $\frac{8\sqrt2}5$。
+- 复算要点：第 5 题 $6\times3\times6$ 长方体截去三棱锥 $\frac13\cdot\frac12\cdot4\cdot3\cdot4=8$，$V=100$；第 8 题由 $f'$ 在 $(-1,1)$ 正、两侧负，选三次曲线（C）；第 9 题矩形条件给 $x_0^2+y_0^2=3$，联立椭圆得 $a_2^2=2$，$e=\frac{\sqrt6}2$；第 14 题裂项 $S=\frac95$；第 15 题 $k=2$；第 16 题 $a=-1,b=1,ab=-1$；第 17 题 $t=-\frac{\sqrt3}2$ 时比值最大 $2$；第 19 题 $d=4$ 或 $-1$，$d<0$ 时前 11 项非负；第 20 题建系得 $\tan\theta=\frac{4\sqrt3}3$、$PG/GC=\frac32$；第 22 题 $|MN|=\frac{8\sqrt2\sqrt{k^2+1}}{|3-4k|}$，$k=-\frac43$ 取最小 $\frac{8\sqrt2}5$。
+- 本轮自查修正：第 12 题初稿误写 $\frac5{12}$，实际 $\mathrm C_6^2=15$、$\mathrm C_3^2=3$，正确答案 $\frac15$，答案要点与解析已同步改正。
+- 图稿：6 幅 TikZ（三视图、导函数图象与四选项、椭圆与双曲线、程序框图、四棱锥、抛物线与直线），坐标取自原页矢量层；第 5/20/22 题标签按原页几何位置手工定位后目检。
+- 验收：四版 5/21/7/17 页（共 50 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，50 页 pass 455；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources check-batch` 全部通过。
+- 全库：manifest **720 卷 / 775 来源 / 566 批次**，complete 602、blocked 118，未绑定 **56**；revision 12334。
+
 ### 2012 福建卷（理科）：phase8-b31 转录、三选二模型与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2012-regular-fujian-sci`，**21 个题号**（选择 1—10、填空 11—15、解答 16—21）；固定来源 `src-6b473eabf879f0999d05de2485d85b640d5bd4797c5184493cca58b561fd4a37`，2 页 A3，印面 729、730。
 - **三选二题号模型**（可复用）：第 21 题按**一个题号整体**收录，`questions.tex` 内保留“21．三选二。【A】…【B】…【C】…”为同一题块；`answer.tex` 用一个 `**21．**` 答案块并列三个子题结论；解析正文用一个 `### 第 21 题`，其下以 **【A】/【B】/【C】** 分段。这样题号、题量与 provenance 都保持 21，不需要为 21A/21B/21C 造三个伪题号，也不触发 `solution_sources` 的“同号多块”冲突。
