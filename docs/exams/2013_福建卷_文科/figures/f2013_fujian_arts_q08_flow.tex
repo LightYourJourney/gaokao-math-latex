@@ -1,0 +1,15 @@
+% 2013 福建卷（文科）第 8 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0,font=\fontsize{9.5pt}{11.4pt}\selectfont},line width=0.6bp]
+  \node[draw,rounded corners=3bp,minimum width=44bp,minimum height=18bp] (s) at (0,0) {开始};
+  \node[draw,minimum width=70bp,minimum height=18bp] (i) at (0,32) {$S=0,\ k=1$};
+  \node[draw,minimum width=60bp,minimum height=18bp] (n) at (0,62) {输入 $n$};
+  \node[draw,minimum width=70bp,minimum height=18bp] (a) at (0,92) {$S=1+2S$};
+  \node[draw,minimum width=60bp,minimum height=18bp] (k) at (0,122) {$k=k+1$};
+  \node[draw,diamond,aspect=2,minimum width=70bp,minimum height=26bp] (d) at (0,154) {$k>n?$};
+  \node[draw,trapezium,minimum width=64bp,minimum height=18bp] (o) at (0,190) {输出 $S$};
+  \node[draw,rounded corners=3bp,minimum width=44bp,minimum height=18bp] (e) at (0,218) {结束};
+  \draw[->] (s)--(i); \draw[->] (i)--(n); \draw[->] (n)--(a); \draw[->] (a)--(k); \draw[->] (k)--(d);
+  \draw[->] (d)--node[right]{是}(o); \draw[->] (o)--(e);
+  \draw[->] (d.east)--(95,154)--(95,92)--(a.east);
+  \node at (105,150) {否};
+\end{tikzpicture}

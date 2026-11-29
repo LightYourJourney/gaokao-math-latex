@@ -1,0 +1,18 @@
+% 2013 福建卷（文科）第 18 题 四棱锥 P-ABCD
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{10pt}{12pt}\selectfont},line width=0.7bp]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (70,10);
+  \coordinate (A) at (-12,45);
+  \coordinate (B) at (82,55);
+  \coordinate (P) at (8,-75);
+  \coordinate (M) at (1.5,-38);
+  \draw (D)--(C)--(B)--(A)--cycle;
+  \draw (P)--(A); \draw (P)--(D); \draw (P)--(C); \draw (P)--(B);
+  \draw[dashed] (A)--(C); \draw[dashed] (B)--(D); \draw[dashed] (P)--(M);
+  \node[below left] at (D) {$D$};
+  \node[below right] at (C) {$C$};
+  \node[left] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[above] at (P) {$P$};
+  \node[left] at (M) {$M$};
+\end{tikzpicture}

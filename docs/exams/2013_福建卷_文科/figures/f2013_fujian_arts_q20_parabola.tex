@@ -1,0 +1,13 @@
+% 2013 福建卷（文科）第 20 题 抛物线与圆
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0,font=\fontsize{9.5pt}{11.4pt}\selectfont},line width=0.6bp]
+  \draw[->] (-80,0)--(80,0) node[right]{$x$};
+  \draw[->] (0,60)--(0,-60) node[above]{$y$};
+  \draw[domain=-55:55,samples=100] plot ({0.02*\x*\x},{\x});
+  \draw[dashed] (-25,60)--(-25,-60) node[below]{$l$};
+  \coordinate (A) at (-25,0); \coordinate (F) at (25,0); \coordinate (C) at (20,-20);
+  \draw (C) circle (25);
+  \draw (C)--(A);
+  \draw (-25,18)--(C)--(-25,-18);
+  \node[left] at (A) {$A$}; \node[below] at (F) {$F$}; \node[right] at (C) {$C$};
+  \node[above left] at (-25,18) {$M$}; \node[below left] at (-25,-18) {$N$};
+\end{tikzpicture}

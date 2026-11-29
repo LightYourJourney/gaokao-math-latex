@@ -1,0 +1,13 @@
+% 2013 福建卷（文科）第 19 题 两张频率分布直方图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont}]
+  \begin{axis}[width=150bp,height=110bp,at={(0,0)},anchor=north west,
+    xmin=40,xmax=105,ymin=0,ymax=0.04,xtick={50,60,70,80,90,100},
+    ybar interval,bar width=8,title={25 周岁以上组},ylabel={频率/组距},xlabel={件数}]
+    \addplot coordinates {(50,0.035)(60,0.035)(70,0.020)(80,0.005)(90,0.005)(100,0)};
+  \end{axis}
+  \begin{axis}[width=150bp,height=110bp,at={(180,0)},anchor=north west,
+    xmin=40,xmax=105,ymin=0,ymax=0.04,xtick={50,60,70,80,90,100},
+    ybar interval,bar width=8,title={25 周岁以下组},ylabel={频率/组距},xlabel={件数}]
+    \addplot coordinates {(50,0.0325)(60,0.0250)(70,0.0325)(80,0.0050)(90,0.0050)(100,0)};
+  \end{axis}
+\end{tikzpicture}

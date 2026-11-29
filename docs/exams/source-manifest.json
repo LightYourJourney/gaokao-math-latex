@@ -4692,6 +4692,14 @@
         "gk-2013-regular-jiangxi-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b34",
+      "issues": [],
+      "paper_ids": [
+        "gk-2013-regular-fujian-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4701,7 +4709,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "37eb0338-fb2b-4785-8718-aa6040dd3d38",
+  "last_transaction_id": "7d5a2f60-8815-409d-bd08-8610e25b0687",
   "papers": [
     {
       "blocked_from": null,
@@ -53847,9 +53855,91 @@
       "title": "2013 年·江西卷·文科",
       "track": "arts",
       "year": 2013
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2013_福建卷_文科/figures/f2013_fujian_arts_q05_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_福建卷_文科/figures/f2013_fujian_arts_q08_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_福建卷_文科/figures/f2013_fujian_arts_q18_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_福建卷_文科/figures/f2013_fujian_arts_q19_hist.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_福建卷_文科/figures/f2013_fujian_arts_q20_parabola.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_福建卷_文科/figures/f2013_fujian_arts_q21_triangle.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2013_gaokao_fujian_arts",
+        "id": "gk-2013-regular-fujian-arts",
+        "note": "固定源为 2 页 A3 横向排印，印面页码 801、802（801 面为选择 1—12、填空 13—15 与解答 16—18；802 面为解答 19—22）。PDF 无答案页。福建卷题号：选择 1—12、填空 13—15、解答 16—22，共 22 题。答案由本库独立推导（等级 D，非官方）。原页图：第 5 题四个函数图象、第 8 题程序框图、第 18 题四棱锥、第 19 题两张频率分布直方图、第 20 题抛物线与圆、第 21 题等腰直角三角形，共 6 幅，均以 TikZ/pgfplots 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "福建卷",
+        "structure": {
+          "填空题": [
+            13,
+            15
+          ],
+          "解答题": [
+            16,
+            22
+          ],
+          "选择题": [
+            1,
+            12
+          ]
+        },
+        "track": "文科",
+        "variant": "福建文科 2013"
+      },
+      "issue_ids": [
+        "ISSUE-1532",
+        "ISSUE-1533",
+        "ISSUE-1534",
+        "ISSUE-1535"
+      ],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2013-regular-fujian-arts",
+      "production_state": "complete",
+      "project_dir": "2013_福建卷_文科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2013_数学真题_福建文_答案要点.md",
+        "combined_rendered": "2012/2013_数学真题_福建文_含解析.md",
+        "questions": "2012/2013_数学真题_福建文_试题.md",
+        "solution_body": "2012/2013_数学真题_福建文_解析正文.md"
+      },
+      "source_ids": [
+        "src-0d27929d85f0c726fd5695f0ae29792e5470a9a16ef6a7414f248c21b0b8044d"
+      ],
+      "title": "2013 年·福建卷·文科",
+      "track": "arts",
+      "year": 2013
     }
   ],
-  "revision": 12347,
+  "revision": 12358,
   "schema_version": 1,
   "sources": [
     {
@@ -67790,8 +67880,8 @@
       "exam_type": "regular",
       "git_blob_oid": "c05b6b27f6f7a7e550ac764eebd95946b3ab659d",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2013-regular-fujian-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2013福建文.pdf",
       "regions": [],
       "source_id": "src-0d27929d85f0c726fd5695f0ae29792e5470a9a16ef6a7414f248c21b0b8044d",

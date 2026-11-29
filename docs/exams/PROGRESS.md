@@ -1,3 +1,11 @@
+### 2013 福建卷（文科）：phase8-b34 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2013-regular-fujian-arts`，22 题（选择 1—12、填空 13—15、解答 16—22）；固定源 `src-0d27929d…`，2 页 A3，印面 801、802。
+- 答案（等级 D）：1 C；2 A；3 C；4 B；5 D；6 B；7 D；8 B；9 B；10 C；11 C；12 D；13 $-2$；14 $\frac13$；15 $\sqrt3-1$；16 ①②③；17 (1) $a_1=2$ 或 $-1$、(2) $-5<a_1<2$；18 (1) 正视图为直角梯形（上底 3、下底 6、高 $4\sqrt3$）、(2) 证明、(3) $8\sqrt3$；19 (1) $\frac{117}{187}$、(2) $\chi^2=0$，无 90% 把握；20 (1) $2$、(2) $\frac{\sqrt{33}}2$；21 (1) $1$ 或 $3$、(2) $\angle POM=15^\circ$，最小 $\frac{2\sqrt3}3$；22 (1) $a=\mathrm e$、(2) 极小值 $\ln a$、(3) $k_{\max}=1$。
+- 复算要点：第 8 题 $S=1+2S$ 得 $S_n=2^n-1$，$S\in(10,20]$ 只可能 15，故 $n=4$；第 9 题由 $f(0)=g(0)=\frac{\sqrt3}2$ 得 $\theta=\frac\pi3$、$\varphi=\frac{5\pi}6$；第 15 题由角条件得直角三角形，$e=\sqrt3-1$；第 19 题由直方图得两组样本量为 60/40、不足 60 件者 21/13，$P=1-\mathrm C_{21}^2/\mathrm C_{34}^2=117/187$，$\chi^2=0$；第 20 题设 $C(s^2,2s)$，$r^2=s^4+4s^2$，由 $|AF|^2=|AM||AN|$ 得 $s^2=3/2$，$r=\sqrt{33}/2$；第 21 题 $OM$ 与 $ON$ 用极角表示，$\theta=15^\circ$ 取最小 $2\sqrt3/3$；第 22 题 $f'=1-a\mathrm e^{-x}$，无公共点等价于 $k-1=0$。
+- 图稿：6 幅（第 5 题四图象、第 8 题框图、第 18 题四棱锥、第 19 题两张直方图、第 20 题抛物线与圆、第 21 题等腰直角三角形），全部 TikZ/pgfplots 矢量；第 5 题修掉 $x^3,x^4$ 在 pgfmath 中的 Dimension too large（改用 $(x/20)$ 缩放）。
+- 验收：四版 6/22/8/17 页（共 53 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，53 页 pass 481；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources check-batch` 全部通过。
+- 全库：manifest **722 卷 / 775 来源 / 568 批次**，complete 604、blocked 118，未绑定 **54**；revision 12358。
+
 ### 2013 江西卷（文科）：phase8-b33 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2013-regular-jiangxi-arts`，21 题（选择 1—10、填空 11—15、解答 16—21）；固定源 `src-a41061df…`，2 页 A3，印面 819、820。
 - 答案（等级 D）：1 D；2 A；3 C；4 C；5 D；6 A；7 B；8 A；9 C；10 B；11 $2$；12 $6$；13 $[2,+\infty)$；14 $(x-2)^2+(y+\frac32)^2=\frac{25}4$；15 $4$；16 $a_n=2n$、$T_n=\frac n{2(n+1)}$；17 $\frac35$；18 $X\in\{-2,-1,0,1\}$、$\frac7{15}$ 与 $\frac{11}{15}$；19 $\frac{\sqrt3}3$；20 $2m-k=\frac12$；21 $x_1=\frac a{1+a-a^2}$、$x_2=\frac1{1+a-a^2}$，最大 $\frac1{20}$、最小 $\frac1{33}$。

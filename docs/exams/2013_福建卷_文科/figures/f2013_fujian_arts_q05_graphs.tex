@@ -1,0 +1,32 @@
+% 2013 福建卷（文科）第 5 题 四个候选图象 (A)-(D)
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0,font=\fontsize{9pt}{10.8pt}\selectfont}]
+  % (A): U 形但最小值低于 x 轴
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-60,30)--(60,30) node[right]{$x$};
+    \draw[->] (0,60)--(0,-20) node[above]{$y$};
+    \draw[line width=0.8bp,domain=-55:55,samples=80] plot ({\x},{30-4*(\x/20)*(\x/20)+1.2*(\x/20)*(\x/20)*(\x/20)*(\x/20)});
+    \node at (0,62) {(A)};
+  \end{scope}
+  % (B): y=ln|x|
+  \begin{scope}[shift={(150,0)}]
+    \draw[->] (-60,30)--(60,30) node[right]{$x$};
+    \draw[->] (0,60)--(0,-20) node[above]{$y$};
+    \draw[line width=0.8bp,domain=3:55,samples=60] plot ({\x},{30-18*ln(\x/3)-18});
+    \draw[line width=0.8bp,domain=-55:-3,samples=60] plot ({\x},{30-18*ln((-\x)/3)-18});
+    \node at (0,62) {(B)};
+  \end{scope}
+  % (C): 单调递增 S 形
+  \begin{scope}[shift={(0,110)}]
+    \draw[->] (-60,30)--(60,30) node[right]{$x$};
+    \draw[->] (0,60)--(0,-20) node[above]{$y$};
+    \draw[line width=0.8bp,domain=-55:55,samples=80] plot ({\x},{30-2.8*(\x/20)*(\x/20)*(\x/20)});
+    \node at (0,62) {(C)};
+  \end{scope}
+  % (D): y=ln(x^2+1)
+  \begin{scope}[shift={(150,110)}]
+    \draw[->] (-60,30)--(60,30) node[right]{$x$};
+    \draw[->] (0,60)--(0,-20) node[above]{$y$};
+    \draw[line width=0.8bp,domain=-55:55,samples=120] plot ({\x},{30-14*ln(1+(\x/20)*(\x/20))});
+    \node at (0,62) {(D)};
+  \end{scope}
+\end{tikzpicture}
