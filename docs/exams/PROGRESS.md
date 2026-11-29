@@ -1,3 +1,32 @@
+### 2012 浙江卷（理科）：phase8-b26 转录、独立复算与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2012-regular-zhejiang-sci`，**22 个题号**（选择 1—10、填空 11—17、解答 18—22 全收）；固定来源 `src-44c565b59f9052286bde467fce3eb17b0698553c5088edaacdec07b0718495f1`，2 页 A3，印面 779、780（779 面为 1—12，780 面为 13—22）。
+- 答案（等级 D）：1 B；2 D；3 A；4 A；5 C；6 D；7 C；8 B；9 A；10 B；11 $1$；12 $\frac1{120}$；13 $\frac32$；14 $10$；15 $-16$；16 $\frac94$；17 $\frac32$；18 (1) $\tan C=\sqrt5$、(2) $\frac{\sqrt5}2$；19 (1) $P(3)=\frac5{42},P(4)=\frac{10}{21},P(5)=\frac5{14},P(6)=\frac1{21}$、(2) $E(X)=\frac{13}3$；20 (1) 证明 (2) $\frac{\sqrt{33}}{33}$；21 (1) $\frac{x^2}4+\frac{y^2}3=1$、(2) $3x+2y+2\sqrt7-2=0$；22 (1) 证明 (2) $(-1,3]$。
+- **逐题复算要点**：
+  1. 第 3 题「$a=1$」充分性直接比对斜率；必要性解 $a(a+1)=2$ 得 $a=1$ 或 $-2$，$a=-2$ 时 $l_1:x-y+\frac12=0$ 与 $l_2:x-y+4=0$ 亦平行，故**充分不必要**（A）。
+  2. 第 4 题三次变换：$y=\cos2x+1\to y=\cos x+1\to y=\cos(x+1)+1\to y=\cos(x+1)$。由原页矢量折线反解：只有 (A) 的零点在 $\frac\pi2-1$、$\frac{3\pi}2-1$ 且 $y(0)=\cos1>0$，其余三图的零点与极值位置均不符。
+  3. 第 5 题由 $|\boldsymbol a+\boldsymbol b|=|\boldsymbol a|-|\boldsymbol b|$ 平方得 $\boldsymbol a\cdot\boldsymbol b=-|\boldsymbol a||\boldsymbol b|$，两向量反向，故存在 $\lambda\in[-1,0)$ 使 $\boldsymbol b=\lambda\boldsymbol a$（C）；(D) 取 $\boldsymbol b=2\boldsymbol a$ 即反例。
+  4. 第 6 题按奇数个数 0/2/4 分类：$\mathrm C_4^4+\mathrm C_5^2\mathrm C_4^2+\mathrm C_5^4=1+60+5=66$（D）。
+  5. 第 7 题 (C) 的反例 $a_1=-\frac12$，$d=1$：$S_n$ 递增但 $S_1=-\frac12<0$，故 (C) 错误（C）。
+  6. 第 8 题设 $B(0,b)$、$F_1(-c,0)$，直线 $F_1B$ 与两渐近线交于 $P(\frac{ac}{c-a},\frac{bc}{c-a})$、$Q(-\frac{ac}{a+c},\frac{bc}{a+c})$；$PQ$ 斜率 $\frac bc$，垂直平分线与 $x$ 轴交于 $x_M=\frac{c^3}{b^2}$，$|MF_2|=\frac{ca^2}{b^2}=2c$ 得 $a^2=2b^2$，$e=\frac{\sqrt6}2$（B）。
+  7. 第 9 题 $\varphi(x)=2^x+2x$ 严格递增使 (A) 成立；对 (C)(D) 给出两组反例：$b=5$ 时 $a\approx4.725<5$，$b=\frac12$ 时 $a\approx1.16,1.87$ 均 $>b$，故两式的单向结论均不成立。
+  8. 第 10 题以 $\boldsymbol u=\frac{(-1,\sqrt2,0)}{\sqrt3}$ 为轴、Rodrigues 公式得 $A(\theta)=(\frac23-\frac23\cos\theta,\frac{\sqrt2}3-\frac{\sqrt2}3\cos\theta,\sqrt{\frac23}\sin\theta)$。算得 $\overrightarrow{AC}\cdot\boldsymbol u=\frac1{\sqrt3}\neq0$（永垂直不成立）、$\overrightarrow{AD}\cdot\overrightarrow{BC}=\frac{2\sqrt2}3(2+\cos\theta)>0$（永垂直不成立），而 $\overrightarrow{AB}\cdot\overrightarrow{CD}=-\frac13-\frac23\cos\theta=0$ 在 $\theta=120^\circ$ 成立，故 (B)。
+  9. 第 11 题三视图：俯视图两直角边 $3$ 与 $1$，正视图高 $2$，$V=\frac13\cdot\frac12\cdot3\cdot1\cdot2=1$。
+ 10. 第 12 题按框图逐轮代入：$T=1,\frac12,\frac16,\frac1{24},\frac1{120}$，$i$ 到 $6>5$ 时输出 $\frac1{120}$。
+ 11. 第 13 题两式相除得 $2q^3-q^2-3q=0$，$q>0$ 只取 $\frac32$。
+ 12. 第 14 题令 $t=1+x$，$x^5=(t-1)^5$ 中 $t^3$ 系数 $\mathrm C_5^3=10$。
+ 13. 第 15 题 $\overrightarrow{AB}\cdot\overrightarrow{AC}=|\overrightarrow{AM}|^2-|\overrightarrow{MB}|^2=9-25=-16$。
+ 14. 第 16 题 $C_2$ 到 $y=x$ 的距离 $=2\sqrt2-\sqrt2=\sqrt2$；$C_1$ 到 $y=x$ 的距离 $\frac{a-1/4}{\sqrt2}$（$a>\frac14$），故 $a=\frac94$。
+ 15. 第 17 题令 $g(x)=(a-1)x-1$、$h(x)=x^2-ax-1$，$h$ 的正根 $x_1=\frac{a+\sqrt{a^2+4}}2$；两侧符号要求 $g(x_1)=0$，即 $x_1=\frac1{a-1}$，解得 $a=\frac32$，并回验 $g h=\frac12(x-2)^2(x+\frac12)\ge0$。
+ 16. 第 18 题 $\sin B=\sin(A+C)=\frac{\sqrt5}3\cos C+\frac23\sin C=\sqrt5\cos C$ 得 $\tan C=\sqrt5$；$a=\sqrt2$ 时 $\sin B=\sin C$ 迫使 $B=C$，$b=c=\sqrt3$，$S=\frac{\sqrt5}2$。
+ 17. 第 19 题 $X=3+k$（$k$ 为白球数），$\mathrm C_9^3=84$；四个概率与 $E(X)=\frac{364}{84}=\frac{13}3$ 逐项复算。
+ 18. 第 20 题建系 $A(0,0,0)$、$B(2\sqrt3,0,0)$、$D(-\sqrt3,3,0)$、$P(0,0,2\sqrt6)$；$\boldsymbol n_1\parallel(-\sqrt6,-3\sqrt2,\sqrt3)$、$Q(\frac{2\sqrt3}3,2,\frac{2\sqrt6}3)$、$\boldsymbol n_2\parallel(-\sqrt6,-3\sqrt2,-5\sqrt3)$，$\cos\theta=\frac9{3\sqrt3\cdot3\sqrt{11}}=\frac{\sqrt{33}}{33}$（与平面内作棱垂线的定义法互相验证）。
+ 19. 第 21 题 $c=1$、$a=2$、$b^2=3$；以 $N(x_0,\frac{x_0}2)$ 为中点的弦为 $3x+2y=4x_0=m$，$S=\frac{|8-m|\sqrt{576-12m^2}}{48}$；$F'(m)=0$ 得 $m=2\pm2\sqrt7$，取 $m=2-2\sqrt7$。
+ 20. 第 22(1) 中 $f(0)=b-a$、$f(1)=3a-b$，两者平均为 $a$、差为 $2(2a-b)$，故 $\max=a+|2a-b|$；因 $f''=24ax>0$，$f$ 在 $(0,1]$ 上凸，极值点只能是极小值点，最大必在端点。② 分 $b\le0$、$b\ge6a$、$0<b<6a$（再分 $b\le2a$、$2a<b<6a$）四支处理，最后一支化归 $27(t-1)^2>2t^3$，$u(t)=27(t-1)^2-2t^3$ 在 $(2,6)$ 上 $u'>0$、$u(2)=11>0$。(2) 由 $|2a-b|+a\le1$ 得 $3a-1\le b\le a+1$，$a+b\in[4a-1,2a+1]$，$a\in(0,1]$ 给出 $(-1,3]$。
+- 图稿：6 张 TikZ（第 4 题四个函数图象选项、第 8 题双曲线与渐近线、第 11 题三视图、第 12 题程序框图、第 20 题四棱锥、第 21 题椭圆），全部由原页矢量层坐标复刻。第 4 题四条曲线按原页折线路径逐点保留，未按解析函数重拟合。
+- 版式与图稿修复：① 首轮四版各含 1—2 处 Overfull（138.07pt），定位为多子路径 `Z`+`M` 被 `emit3.path_str` 合并成一条连续路径（三视图三个视图被连成一片）；自写 `emit_multi` 按子路径拆分后消除。② 第 8 题两个焦点实心点原用绝对页坐标，改为减去图区原点。③ 源 MD 中 22 处 `**解析**` 后补空行，避免「解析」与首段同行。④ 第 9 题、第 20(2)、第 22(1)② 三处推导初稿含占位符与笔误，逐条重算改写。
+- 验收：四版 5/28/7/23 页（共 63 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，**无豁免**。review 63 页 **pass 504、0 fail**；`FINALIZED`；`validate-receipts --batch --require-final --require-current-inputs` = `OK：1 卷`；`solution_sources check-batch` 全部通过。
+- 全库：manifest **714 卷 / 775 来源 / 560 批次**，complete 596、blocked 118，未绑定 **62**；revision 12278。
+
 ### 2012 四川卷（理科）：phase8-b25 转录、独立复算与四版封账（2026-11-28；`closed`）
 - 对象：`gk-2012-regular-sichuan-sci`，**22 个题号**（选择 1—12、填空 13—16、解答 17—22 全收）；固定来源 `src-51553917d5aa18fbe3fc5056117df563dbf8b7a1b908ca78fece3731296db16f`，2 页 A3，印面 771、772（771 面为 1—16，772 面为 17—22）。
 - 答案（等级 D）：1 D；2 B；3 A；4 B；5 D；6 C；7 C；8 B；9 C；10 A；11 B；12 D；13 $\{a,c,d\}$；14 $90^\circ$；15 $3$；16 ①③；17 (1) $p=\frac15$、(2) $\xi$ 分布列 $\frac1{1000},\frac{27}{1000},\frac{243}{1000},\frac{729}{1000}$，$E\xi=\frac{27}{10}$；18 (1) $\omega=\frac\pi4$、值域 $\pm2\sqrt3$、(2) $\frac{7\sqrt6}5$；19 (1) $\frac{\sqrt3}4$、(2) $\frac{\sqrt5}5$；20 (1) $(0,0)$ 或 $(1\pm\sqrt2,2\pm\sqrt2)$、(2) $n=7$、$T_7=7-\frac{21}2\lg2$；21 (1) $x^2-\frac{y^2}3=1\,(x>1)$、(2) $(1,7+4\sqrt3)$；22 (1) $f(n)=a^n$、(2) $a_{\min}=\sqrt{17}$、(3) 前者大于后者。
