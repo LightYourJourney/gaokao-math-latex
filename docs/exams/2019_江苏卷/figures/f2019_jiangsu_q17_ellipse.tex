@@ -1,0 +1,35 @@
+% 2019 江苏卷 第 17 题 椭圆、圆 F2 与直线 l
+\scalebox{0.82}{%
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-82,0)--(135,0) node[below right]{$x$};
+\draw[->] (0,-105)--(0,110) node[above]{$y$};
+% 椭圆 x^2/4+y^2/3=1：横 50bp、纵 43.3bp
+\draw (0,0) ellipse (50 and 43.3);
+% 圆 F2: 圆心 (25,0)、半径 100
+\draw (25,0) circle (100);
+% 垂线 l
+\draw (25,-100)--(25,108) node[above right]{$l$};
+% 关键点
+\coordinate (F1) at (-25,0);
+\coordinate (F2) at (25,0);
+\coordinate (A) at (25,100);
+\coordinate (D) at (25,37.5);
+\coordinate (B) at (-55,-60);
+\coordinate (E) at (-25,-37.5);
+\draw (A)--(B);
+\draw (B)--(F2);
+\draw (D)--(F1);
+\fill (A) circle (1.4bp);
+\fill (D) circle (1.3bp);
+\fill (B) circle (1.4bp);
+\fill (E) circle (1.3bp);
+\fill (F1) circle (1.1bp);
+\fill (F2) circle (1.1bp);
+\node[below left] at (F1){$F_1$};
+\node[below right] at (F2){$F_2$};
+\node[right] at (A){$A$};
+\node[right] at (D){$D$};
+\node[left] at (B){$B$};
+\node[below right] at (E){$E$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}}

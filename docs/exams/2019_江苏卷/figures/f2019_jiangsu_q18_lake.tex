@@ -1,0 +1,21 @@
+% 2019 江苏卷 第 18 题 湖、公路 l 与桥 AB
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw (-60,0)--(150,0) node[right]{$l$};
+\coordinate (D) at (0,0);
+\coordinate (C) at (80,0);
+\coordinate (B) at (0,-120);
+\coordinate (A) at (80,-60);
+\coordinate (O) at (40,-90);
+\draw (O) circle (50);
+\draw (B)--(A);
+\draw[dashed] (D)--(B);
+\draw[dashed] (C)--(A);
+\fill (O) circle (1.4bp);
+\fill (D) circle (1.2bp);
+\fill (C) circle (1.2bp);
+\node[above] at (D){$D$};
+\node[above] at (C){$C$};
+\node[below left] at (B){$B$};
+\node[above right] at (A){$A$};
+\node[right] at (O){$O$};
+\end{tikzpicture}

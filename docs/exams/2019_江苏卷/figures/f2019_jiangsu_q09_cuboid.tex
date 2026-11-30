@@ -1,0 +1,33 @@
+% 2019 江苏卷 第 9 题 长方体与三棱锥 E-BCD
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (78,0);
+\coordinate (C) at (108,26);
+\coordinate (D) at (30,26);
+\coordinate (A1) at (0,62);
+\coordinate (B1) at (78,62);
+\coordinate (C1) at (108,88);
+\coordinate (D1) at (30,88);
+\coordinate (E) at (108,57);
+\draw (A)--(B)--(C);
+\draw (A)--(A1)--(B1)--(C1)--(D1)--(A1);
+\draw (B)--(B1);
+\draw (C)--(C1);
+\draw (D1)--(C1);
+\draw (B1)--(C1);
+\draw[dashed] (A)--(D)--(C);
+\draw[dashed] (D)--(D1);
+\draw[dashed] (E)--(B);
+\draw[dashed] (E)--(D);
+\draw[dashed] (B)--(D);
+\fill (E) circle (1.4bp);
+\node[below left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above] at (D1){$D_1$};
+\node[right] at (E){$E$};
+\end{tikzpicture}

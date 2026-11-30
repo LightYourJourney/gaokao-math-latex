@@ -1,0 +1,19 @@
+% 2019 江苏卷 第 3 题 算法流程图
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=2pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners,minimum width=54,minimum height=20] (start) at (0,0){开始};
+\node[draw,minimum width=96,minimum height=20] (init) at (0,-38){$x\leftarrow1,\ S\leftarrow0$};
+\node[draw,minimum width=90,minimum height=22] (add) at (0,-82){$S\leftarrow S+\dfrac x2$};
+\node[draw,minimum width=64,minimum height=22] (inc) at (112,-82){$x\leftarrow x+1$};
+\node[draw,diamond,aspect=2.4,minimum width=64,minimum height=32] (test) at (0,-134){$x\geqslant4$?};
+\node[draw,minimum width=56,minimum height=20] (out) at (0,-182){输出 $S$};
+\node[draw,rounded corners,minimum width=54,minimum height=20] (end) at (0,-220){结束};
+\draw[->] (start)--(init);
+\draw[->] (init)--(add);
+\draw[->] (add.east)--(inc.west);
+\draw[->] (inc.south)--(112,-134)--(test.east);
+\draw[->] (test.south)--(out);
+\draw[->] (out)--(end);
+\draw[->] (test.west)--(-62,-134)|-(add.west);
+\node at (-44,-124){N};
+\node at (16,-146){Y};
+\end{tikzpicture}

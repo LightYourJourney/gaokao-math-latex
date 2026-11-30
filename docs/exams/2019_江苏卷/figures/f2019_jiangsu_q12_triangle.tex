@@ -1,0 +1,21 @@
+% 2019 江苏卷 第 12 题 三角形 ABC 与中线 AD、CE
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (55,92);
+\coordinate (B) at (0,0);
+\coordinate (C) at (140,0);
+\coordinate (D) at (70,0);
+\coordinate (E) at (36.7,61.3);
+\coordinate (O) at (62.5,46);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(D);
+\draw (C)--(E);
+\fill (O) circle (1.5bp);
+\fill (D) circle (1.2bp);
+\fill (E) circle (1.2bp);
+\node[above] at (A){$A$};
+\node[below left] at (B){$B$};
+\node[below right] at (C){$C$};
+\node[below] at (D){$D$};
+\node[left] at (E){$E$};
+\node at (74,37){$O$};
+\end{tikzpicture}

@@ -1,0 +1,825 @@
+% answers.tex —— 2019 年·江苏卷 · 参考答案与详细解析片段
+% 由 tools/generate_projects.py 依来源总账自 2019/2019_数学真题_江苏_试题.md + 2019/2019_数学真题_江苏_解析正文.md + 2019/2019_数学真题_江苏_答案要点.md 生成，勿手改（改源 MD 后重跑）
+
+\begin{answer}
+\gksolhead{1}{}
+
+\textbf{题目}：
+
+已知集合 $A=\{-1,0,1,6\}$，$B=\{x\mid x>0,\ x\in\mathbf R\}$，则 $A\cap B=$\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+$A=\{-1,0,1,6\}$，$B$ 为正实数集，其中属于 $A$ 的只有 $1$、$6$，故
+\nopagebreak[4]
+\[A\cap B=\{1,6\}.\]
+
+\gkanswer{答案：$\{1,6\}$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{2}{}
+
+\textbf{题目}：
+
+已知复数 $(a+2\mathrm i)(1+\mathrm i)$ 的实部为 $0$，其中 $\mathrm i$ 为虚数单位，则实数 $a$ 的值是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\nopagebreak[4]
+\[(a+2\mathrm i)(1+\mathrm i)=a+a\mathrm i+2\mathrm i+2\mathrm i^2=(a-2)+(a+2)\mathrm i .\]
+实部为 $0$，故 $a-2=0$，$a=2$。
+
+\gkanswer{答案：$2$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{3}{}
+
+\textbf{题目}：
+
+如图是一个算法流程图，则输出的 $S$ 的值是\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2019_jiangsu_q03_flow}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+初值 $x=1$，$S=0$。每轮先 $S\leftarrow S+\dfrac x2$，再 $x\leftarrow x+1$，直到 $x\geqslant4$ 输出。
+
+第一轮：$S=\dfrac12$，$x=2$；第二轮：$S=\dfrac12+1=\dfrac32$，$x=3$；第三轮：$S=\dfrac32+\dfrac32=3$，$x=4$，满足 $x\geqslant4$，输出 $S=3$。
+
+\gkanswer{答案：$3$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{4}{}
+
+\textbf{题目}：
+
+函数 $y=\sqrt{7+6x-x^2}$ 的定义域是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+需 $7+6x-x^2\geqslant0$，即 $x^2-6x-7\leqslant0$，$(x-7)(x+1)\leqslant0$，故定义域为 $[-1,7]$。
+
+\gkanswer{答案：$[-1,7]$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{5}{}
+
+\textbf{题目}：
+
+已知一组数据 $6,7,8,8,9,10$，则该组数据的方差是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+平均数 $\bar x=8$，偏差为 $-2,-1,0,0,1,2$，平方和
+\nopagebreak[4]
+\[4+1+0+0+1+4=10,\]
+故方差 $s^2=\dfrac{10}6=\dfrac53$。
+
+\gkanswer{答案：$\dfrac53$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{6}{}
+
+\textbf{题目}：
+
+从 $3$ 名男同学和 $2$ 名女同学中任选 $2$ 名同学参加志愿者服务，则选出的 $2$ 名同学中至少有 $1$ 名女同学的概率是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+从 $5$ 人中选 $2$ 人共 $\mathrm C_5^2=10$ 种；没有女同学（即选 $2$ 名男生）有 $\mathrm C_3^2=3$ 种。故至少有 $1$ 名女同学的概率
+\nopagebreak[4]
+\[P=1-\frac3{10}=\frac7{10}.\]
+
+\gkanswer{答案：$\dfrac7{10}$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{7}{}
+
+\textbf{题目}：
+
+在平面直角坐标系 $xOy$ 中，若双曲线 $x^2-\dfrac{y^2}{b^2}=1\ (b>0)$ 经过点 $(3,4)$，则该双曲线的渐近线方程是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+将 $(3,4)$ 代入 $x^2-\dfrac{y^2}{b^2}=1$：
+\nopagebreak[4]
+\[9-\frac{16}{b^2}=1\Longrightarrow b^2=2 .\]
+\Needspace{5\baselineskip}
+双曲线 $x^2-\dfrac{y^2}{b^2}=1$ 的渐近线为 $y=\pm bx$，故
+\nopagebreak[4]
+\[y=\pm\sqrt2\,x .\]
+
+\gkanswer{答案：$y=\pm\sqrt2x$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{8}{}
+
+\textbf{题目}：
+
+已知数列 $\{a_n\}\ (n\in\mathbf N^*)$ 是等差数列，$S_n$ 是其前 $n$ 项和。若 $a_2a_5+a_8=0$，$S_9=27$，则 $S_8$ 的值是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+$S_9=9a_5=27$，故 $a_5=3$。设公差为 $d$，则 $a_2=3-3d$，$a_8=3+3d$。由 $a_2a_5+a_8=0$：
+\nopagebreak[4]
+\[3(3-3d)+(3+3d)=0\Longrightarrow12-6d=0\Longrightarrow d=2 .\]
+\Needspace{5\baselineskip}
+于是 $a_1=a_5-4d=3-8=-5$，
+\nopagebreak[4]
+\[S_8=\frac{8(2a_1+7d)}2=4(-10+14)=16 .\]
+
+\gkanswer{答案：$16$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{9}{}
+
+\textbf{题目}：
+
+如图，长方体 $ABCD-A_1B_1C_1D_1$ 的体积是 $120$，$E$ 为 $CC_1$ 的中点，则三棱锥 $E-BCD$ 的体积是\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2019_jiangsu_q09_cuboid}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+设长方体底面积 $S$、高 $h$，则 $Sh=120$。三棱锥 $E-BCD$ 以 $\triangle BCD$ 为底，$S_{\triangle BCD}=\dfrac12S$；$E$ 为 $CC_1$ 中点，到底面 $BCD$ 的距离为 $\dfrac h2$。故
+\nopagebreak[4]
+\[V=\frac13\cdot\frac S2\cdot\frac h2=\frac{Sh}{12}=\frac{120}{12}=10 .\]
+
+\gkanswer{答案：$10$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{10}{}
+
+\textbf{题目}：
+
+在平面直角坐标系 $xOy$ 中，$P$ 是曲线 $y=x+\dfrac4x\ (x>0)$ 上的一个动点，则点 $P$ 到直线 $x+y=0$ 的距离的最小值是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+设 $P\left(x,x+\dfrac4x\right)$，$x>0$。到 $x+y=0$ 的距离
+\nopagebreak[4]
+\[d=\frac{\left|2x+\frac4x\right|}{\sqrt2}=\frac{2x+\frac4x}{\sqrt2}\geqslant\frac{2\sqrt{8}}{\sqrt2}=4,\]
+当 $2x=\dfrac4x$ 即 $x=\sqrt2$ 时取等号。故最小值为 $4$。
+
+\gkanswer{答案：$4$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{11}{}
+
+\textbf{题目}：
+
+在平面直角坐标系 $xOy$ 中，点 $A$ 在曲线 $y=\ln x$ 上，且该曲线在点 $A$ 处的切线经过点 $(-\mathrm e,-1)$（$\mathrm e$ 为自然对数的底数），则点 $A$ 的坐标是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+设 $A(t,\ln t)$，$y=\ln x$ 在 $A$ 处的切线斜率为 $\dfrac1t$，切线方程为
+\nopagebreak[4]
+\[y-\ln t=\frac1t(x-t).\]
+\Needspace{5\baselineskip}
+代入 $(-\mathrm e,-1)$：
+\nopagebreak[4]
+\[-1-\ln t=\frac{-\mathrm e-t}{t}=-\frac{\mathrm e}{t}-1\Longrightarrow\ln t=\frac{\mathrm e}{t}\Longrightarrow t\ln t=\mathrm e .\]
+\Needspace{5\baselineskip}
+$t=\mathrm e$ 满足 $\mathrm e\ln\mathrm e=\mathrm e$，且 $t\ln t$ 在 $(0,+\infty)$ 上单调递增，故解唯一。于是
+\nopagebreak[4]
+\[A(\mathrm e,1).\]
+
+\gkanswer{答案：$(\mathrm e,1)$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{12}{}
+
+\textbf{题目}：
+
+如图，在 $\triangle ABC$ 中，$D$ 是 $BC$ 的中点，$E$ 在边 $AB$ 上，$BE=2EA$，$AD$ 与 $CE$ 交于点 $O$。若 $\overrightarrow{AB}\cdot\overrightarrow{AC}=6\overrightarrow{AO}\cdot\overrightarrow{EC}$，则 $\dfrac{AB}{AC}$ 的值是\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2019_jiangsu_q12_triangle}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+记 $\overrightarrow{AB}=\boldsymbol b$，$\overrightarrow{AC}=\boldsymbol c$。由 $BE=2EA$ 得 $\overrightarrow{AE}=\dfrac13\boldsymbol b$；$D$ 为 $BC$ 中点，$\overrightarrow{AD}=\dfrac{\boldsymbol b+\boldsymbol c}2$。
+
+\Needspace{5\baselineskip}
+设 $O$ 在 $AD$ 上，$\overrightarrow{AO}=s\overrightarrow{AD}=\dfrac s2(\boldsymbol b+\boldsymbol c)$；又 $O$ 在 $CE$ 上，$\overrightarrow{AO}=\boldsymbol c+u\left(\dfrac{\boldsymbol b}3-\boldsymbol c\right)$。比较系数：
+\nopagebreak[4]
+\[\frac s2=\frac u3,\qquad\frac s2=1-u\Longrightarrow u=\frac34,\ s=\frac12 .\]
+\Needspace{5\baselineskip}
+故 $\overrightarrow{AO}=\dfrac14(\boldsymbol b+\boldsymbol c)$，$\overrightarrow{EC}=\boldsymbol c-\dfrac13\boldsymbol b$。于是
+\nopagebreak[4]
+\[\overrightarrow{AO}\cdot\overrightarrow{EC}=\frac14\left[\frac23\boldsymbol b\cdot\boldsymbol c+|\boldsymbol c|^2-\frac13|\boldsymbol b|^2\right].\]
+\Needspace{5\baselineskip}
+条件 $\boldsymbol b\cdot\boldsymbol c=6\overrightarrow{AO}\cdot\overrightarrow{EC}$ 化为
+\nopagebreak[4]
+\[\boldsymbol b\cdot\boldsymbol c=\frac32\left[\frac23\boldsymbol b\cdot\boldsymbol c+|\boldsymbol c|^2-\frac13|\boldsymbol b|^2\right]
+=\boldsymbol b\cdot\boldsymbol c+\frac32|\boldsymbol c|^2-\frac12|\boldsymbol b|^2,\]
+\Needspace{5\baselineskip}
+故 $|\boldsymbol b|^2=3|\boldsymbol c|^2$，即
+\nopagebreak[4]
+\[\frac{AB}{AC}=\sqrt3 .\]
+
+\gkanswer{答案：$\sqrt3$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{13}{}
+
+\textbf{题目}：
+
+已知 $\dfrac{\tan\alpha}{\tan\left(\alpha+\dfrac\pi4\right)}=-\dfrac23$，则 $\sin\left(2\alpha+\dfrac\pi4\right)$ 的值是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+设 $t=\tan\alpha$，则 $\tan\left(\alpha+\dfrac\pi4\right)=\dfrac{1+t}{1-t}$，条件为
+\nopagebreak[4]
+\[\frac{t(1-t)}{1+t}=-\frac23\Longrightarrow3t-3t^2=-2-2t\Longrightarrow3t^2-5t-2=0,\]
+解得 $t=2$ 或 $t=-\dfrac13$。
+
+\Needspace{5\baselineskip}
+又
+\nopagebreak[4]
+\[\sin\left(2\alpha+\frac\pi4\right)=\frac{\sin2\alpha+\cos2\alpha}{\sqrt2}
+=\frac1{\sqrt2}\cdot\frac{2t+1-t^2}{1+t^2}.\]
+\Needspace{5\baselineskip}
+$t=2$ 时 $\dfrac{2t+1-t^2}{1+t^2}=\dfrac{4+1-4}5=\dfrac15$；$t=-\dfrac13$ 时 $\dfrac{-\frac23+1-\frac19}{1+\frac19}=\dfrac{\frac29}{\frac{10}9}=\dfrac15$。两种情形相同，故
+\nopagebreak[4]
+\[\sin\left(2\alpha+\frac\pi4\right)=\frac{\sqrt2}{10}.\]
+
+\gkanswer{答案：$\dfrac{\sqrt2}{10}$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{14}{}
+
+\textbf{题目}：
+
+\Needspace{5\baselineskip}
+设 $f(x)$、$g(x)$ 是定义在 $\mathbf R$ 上的两个周期函数，$f(x)$ 的周期为 $4$，$g(x)$ 的周期为 $2$，且 $f(x)$ 是奇函数。当 $x\in(0,2]$ 时，$f(x)=\sqrt{1-(x-1)^2}$，
+\nopagebreak[4]
+\[g(x)=\begin{cases}k(x+2),&0<x\leqslant1,\\ -\dfrac12,&1<x\leqslant2,\end{cases}\]
+其中 $k>0$。若在区间 $(0,9]$ 上，关于 $x$ 的方程 $f(x)=g(x)$ 有 $8$ 个不同的实数根，则 $k$ 的取值范围是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+$f$ 为奇函数、周期 $4$，在 $(0,2]$ 上是圆心 $(1,0)$、半径 $1$ 的上半圆；在 $(2,4]$ 上为相应的下半圆（$f<0$）；再以 $4$ 为周期重复。$g$ 以 $2$ 为周期：$(0,1]$ 上为 $y=k(x+2)$（正），$(1,2]$ 上为 $-\dfrac12$。
+
+在 $(0,9]$ 内逐段讨论：
+
+\begin{itemize}
+\item $(0,1)$：$f>0$，与 $g=k(x+2)$ 联立，即
+\end{itemize}
+\nopagebreak[4]
+\[(x-1)^2+k^2(x+2)^2=1\Longrightarrow(1+k^2)x^2+(4k^2-2)x+4k^2=0 .\]
+\Needspace{5\baselineskip}
+两根均在 $(0,1]$ 内需判别式 $\Delta=4-32k^2>0$ 且 $x=1$ 处左式 $9k^2-1>0$，即
+\nopagebreak[4]
+\[\frac13<k<\frac{\sqrt2}4 .\]
+$k=\dfrac13$ 时一根为 $1$、一根为 $\dfrac25$，仍有两个不同实根。
+\begin{itemize}
+\item $(1,2)$：$f>0>-\dfrac12=g$，无根。
+\item $(2,3)$：$f<0$，$g>0$，无根。
+\item $(3,4)$：$f<0$ 由 $-1$ 升到 $0$，$g=-\dfrac12$，恰有 $1$ 根。
+\item $(4,5)$、$(8,9)$：与 $(0,1)$ 同型，各有 $2$ 根；$(5,6)$、$(6,7)$ 无根；$(7,8)$ 有 $1$ 根。
+\end{itemize}
+
+\Needspace{5\baselineskip}
+故共有 $3\times2+2=8$ 个不同实根，当且仅当
+\nopagebreak[4]
+\[k\in\left[\frac13,\frac{\sqrt2}4\right).\]
+（$k=\dfrac{\sqrt2}4$ 时相切，每个上半圆段只剩一个重根，总数不足 $8$。）
+
+\gkanswer{答案：$\left[\dfrac13,\dfrac{\sqrt2}4\right)$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{15}{}
+
+\textbf{题目}：
+
+（本题满分 14 分）
+
+在 $\triangle ABC$ 中，角 $A$、$B$、$C$ 的对边分别为 $a$、$b$、$c$。
+
+（1）若 $a=3c$，$b=\sqrt2$，$\cos B=\dfrac23$，求 $c$ 的值；
+
+（2）若 $\dfrac{\sin A}{a}=\dfrac{\cos B}{2b}$，求 $\sin\left(B+\dfrac\pi2\right)$ 的值。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）由余弦定理
+\nopagebreak[4]
+\[b^2=a^2+c^2-2ac\cos B=9c^2+c^2-2\cdot3c\cdot c\cdot\frac23=6c^2 .\]
+\Needspace{5\baselineskip}
+代入 $b=\sqrt2$ 得 $c^2=\dfrac13$，故
+\nopagebreak[4]
+\[c=\frac{\sqrt3}3 .\]
+
+\Needspace{5\baselineskip}
+（2）由正弦定理 $\dfrac{\sin A}{a}=\dfrac{\sin B}{b}$，代入条件
+\nopagebreak[4]
+\[\frac{\sin B}{b}=\frac{\cos B}{2b}\Longrightarrow2\sin B=\cos B\Longrightarrow\tan B=\frac12 .\]
+\Needspace{5\baselineskip}
+因 $\cos B>0$，$B$ 为锐角，$\cos B=\dfrac2{\sqrt5}=\dfrac{2\sqrt5}5$。于是
+\nopagebreak[4]
+\[\sin\left(B+\frac\pi2\right)=\cos B=\frac{2\sqrt5}5 .\]
+
+\gkanswer{答案：（1）$c=\dfrac{\sqrt3}3$；（2）$\dfrac{\sqrt5}5$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{16}{}
+
+\textbf{题目}：
+
+（本题满分 14 分）
+
+如图，在直三棱柱 $ABC-A_1B_1C_1$ 中，$D$、$E$ 分别为 $BC$、$AC$ 的中点，$AB=BC$。求证：
+
+（1）$A_1B_1\parallel$ 平面 $DEC_1$；
+
+（2）$BE\perp C_1E$。
+\nopagebreak[4]
+\begin{center}\input{figures/f2019_jiangsu_q16_prism}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）$D$、$E$ 分别为 $BC$、$AC$ 的中点，故 $DE\parallel AB$。直三棱柱中 $A_1B_1\parallel AB$，所以
+\nopagebreak[4]
+\[A_1B_1\parallel DE .\]
+\Needspace{5\baselineskip}
+又 $DE\subset$ 平面 $DEC_1$，$A_1B_1\not\subset$ 平面 $DEC_1$，故
+\nopagebreak[4]
+\[A_1B_1\parallel\text{\text{平面} }DEC_1 .\]
+
+（2）$AB=BC$ 且 $E$ 为 $AC$ 中点，故 $BE\perp AC$。直三棱柱中 $CC_1\perp$ 平面 $ABC$，而 $BE\subset$ 平面 $ABC$，故 $CC_1\perp BE$。
+
+\Needspace{5\baselineskip}
+$BE$ 垂直于平面 $ACC_1A_1$ 内两条相交直线 $AC$、$CC_1$，故
+\nopagebreak[4]
+\[BE\perp\text{\text{平面} }ACC_1A_1 .\]
+而 $C_1E\subset$ 平面 $ACC_1A_1$，所以 $BE\perp C_1E$。
+
+\gkanswer{答案：（1）证明见解析；（2）证明见解析。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{17}{}
+
+\textbf{题目}：
+
+（本题满分 14 分）
+
+如图，在平面直角坐标系 $xOy$ 中，椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ 的焦点为 $F_1(-1,0)$，$F_2(1,0)$。过 $F_2$ 作 $x$ 轴的垂线 $l$，在 $x$ 轴的上方，$l$ 与圆 $F_2:(x-1)^2+y^2=4a^2$ 交于点 $A$，与椭圆 $C$ 交于点 $D$。连接 $AF_1$ 并延长交圆 $F_2$ 于点 $B$，连接 $BF_2$ 交椭圆 $C$ 于点 $E$，连接 $DF_1$。已知 $DF_1=\dfrac52$。
+
+（1）求椭圆 $C$ 的标准方程；
+
+（2）求点 $E$ 的坐标。
+\nopagebreak[4]
+\begin{center}\input{figures/f2019_jiangsu_q17_ellipse}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+（1）$c=1$，故 $a^2-b^2=1$。
+
+\Needspace{5\baselineskip}
+$l:x=1$ 与椭圆交于上半平面的 $D\left(1,\dfrac{b^2}a\right)$。由
+\nopagebreak[4]
+\[DF_1^2=(1+1)^2+\left(\frac{b^2}a\right)^2=\frac{25}4\]
+\Needspace{5\baselineskip}
+得 $\dfrac{b^4}{a^2}=\dfrac94$，即 $\dfrac{b^2}a=\dfrac32$。又 $b^2=a^2-1$，故
+\nopagebreak[4]
+\[\frac{a^2-1}a=\frac32\Longrightarrow2a^2-3a-2=0\Longrightarrow a=2,\]
+\Needspace{5\baselineskip}
+$b^2=3$。椭圆为
+\nopagebreak[4]
+\[\frac{x^2}4+\frac{y^2}3=1 .\]
+
+（2）圆 $F_2$ 为 $(x-1)^2+y^2=16$，$A(1,4)$。直线 $AF_1$ 过 $(-1,0)$、$(1,4)$，斜率为 $2$，方程为 $y=2(x+1)$。
+
+\Needspace{5\baselineskip}
+代入圆方程：
+\nopagebreak[4]
+\[(x-1)^2+4(x+1)^2=16\Longrightarrow5x^2+6x-11=0,\]
+\Needspace{5\baselineskip}
+解得 $x=1$（点 $A$）或 $x=-\dfrac{11}5$，故
+\nopagebreak[4]
+\[B\left(-\frac{11}5,-\frac{12}5\right).\]
+
+\Needspace{5\baselineskip}
+直线 $BF_2$ 过 $B$ 与 $F_2(1,0)$，方向为 $(4,3)$，参数方程
+\nopagebreak[4]
+\[(x,y)=(1-4s,-3s).\]
+\Needspace{5\baselineskip}
+代入椭圆：
+\nopagebreak[4]
+\[\frac{(1-4s)^2}4+\frac{9s^2}3=1\Longrightarrow28s^2-8s-3=0,\]
+\Needspace{5\baselineskip}
+解得 $s=\dfrac12$ 或 $s=-\dfrac3{14}$。$E$ 在 $B$ 与 $F_2$ 之间，取 $s=\dfrac12$，得
+\nopagebreak[4]
+\[E\left(-1,-\frac32\right).\]
+
+\gkanswer{答案：（1）$\dfrac{x^2}4+\dfrac{y^2}3=1$；（2）$E\left(-1,-\dfrac32\right)$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{18}{}
+
+\textbf{题目}：
+
+（本题满分 16 分）
+
+如图，一个湖的边界是圆心为 $O$ 的圆，湖的一侧有一条直线型公路 $l$，湖上有桥 $AB$（$AB$ 是圆 $O$ 的直径）。规划在公路 $l$ 上选两个点 $P$、$Q$，并修建两段直线型道路 $PB$、$QA$。规划要求：线段 $PB$、$QA$ 上的所有点到点 $O$ 的距离均不小于圆 $O$ 的半径。已知点 $A$、$B$ 到直线 $l$ 的距离分别为 $AC$ 和 $BD$（$C$、$D$ 为垂足），测得 $AB=10$，$AC=6$，$BD=12$（单位：百米）。
+
+（1）若道路 $PB$ 与桥 $AB$ 垂直，求道路 $PB$ 的长；
+
+（2）在规划要求下，$P$ 和 $Q$ 中能否有一个点选在 $D$ 处？并说明理由；
+
+（3）在规划要求下，若道路 $PB$ 和 $QA$ 的长度均为 $d$（单位：百米），求当 $d$ 最小时，$P$、$Q$ 两点间的距离。
+\nopagebreak[4]
+\begin{center}\input{figures/f2019_jiangsu_q18_lake}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+以公路 $l$ 为 $x$ 轴，建立坐标系。由 $AC=6$、$BD=12$、$AB=10$，取
+\nopagebreak[4]
+\[A(8,6),\quad B(0,12),\quad C(8,0),\quad D(0,0).\]
+圆 $O$ 以 $AB$ 为直径，圆心 $O(4,9)$，半径 $5$。
+
+\Needspace{5\baselineskip}
+（1）$AB$ 的方向为 $(4,-3)$，$PB\perp AB$ 时 $PB$ 的方向为 $(3,4)$。设 $P=(-9,0)$（由 $B$ 沿 $(3,4)$ 方向反向到 $x$ 轴），则
+\nopagebreak[4]
+\[PB=\sqrt{9^2+12^2}=15 .\]
+
+（2）不能。
+
+若 $P=D(0,0)$，线段 $DB$ 为 $x=0$、$0\leqslant y\leqslant12$，其中点 $(0,9)$ 到 $O(4,9)$ 的距离为 $4<5$，不满足要求。
+
+若 $Q=D(0,0)$，线段 $DA$ 所在直线为 $3x-4y=0$，$O$ 到该直线的距离为 $\dfrac{|12-36|}5=\dfrac{24}5<5$，且垂足在线段 $DA$ 上，故线段上有到 $O$ 距离小于 $5$ 的点，不满足要求。
+
+\Needspace{5\baselineskip}
+（3）线段 $PB$ 的端点 $B$ 在圆上，要整段不在圆内，$PB$ 的方向必须指向圆外：
+\nopagebreak[4]
+\[(P-B)\cdot(B-O)\geqslant0 .\]
+\Needspace{5\baselineskip}
+设 $P(p,0)$，则 $(p,-12)\cdot(-4,3)=-4p-36\geqslant0$，得 $p\leqslant-9$，且
+\nopagebreak[4]
+\[PB^2=p^2+144\geqslant225,\]
+故 $PB\geqslant15$，等号在 $p=-9$ 时成立。
+
+\Needspace{5\baselineskip}
+同理，设 $Q(q,0)$，由 $(Q-A)\cdot(A-O)\geqslant0$：
+\nopagebreak[4]
+\[(q-8,-6)\cdot(4,-3)=4q-14\geqslant0\Longrightarrow q\geqslant\frac72,\]
+\Needspace{5\baselineskip}
+且
+\nopagebreak[4]
+\[QA^2=(q-8)^2+36\geqslant\frac{225}4,\]
+故 $QA\geqslant\dfrac{15}2$。
+
+\Needspace{5\baselineskip}
+因 $PB=QA=d$，故 $d\geqslant15$。当 $d=15$ 时 $p=-9$，而
+\nopagebreak[4]
+\[(q-8)^2+36=225\Longrightarrow q=8\pm3\sqrt{21},\]
+\Needspace{5\baselineskip}
+结合 $q\geqslant\dfrac72$ 取 $q=8+3\sqrt{21}$。于是
+\nopagebreak[4]
+\[PQ=q-p=17+3\sqrt{21}\ (\text{\text{百米}}).\]
+
+\gkanswer{答案：（1）$15$ 百米；（2）不能，理由见解析；（3）$17+3\sqrt{21}$ 百米。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{19}{}
+
+\textbf{题目}：
+
+（本题满分 16 分）
+
+设函数 $f(x)=(x-a)(x-b)(x-c)$，$a$、$b$、$c\in\mathbf R$，$f'(x)$ 为 $f(x)$ 的导函数。
+
+（1）若 $a=b=c$，$f(4)=8$，求 $a$ 的值；
+
+（2）若 $a\ne b$，$b=c$，且 $f(x)$ 和 $f'(x)$ 的零点均在集合 $\{-3,1,3\}$ 中，求 $f(x)$ 的极小值；
+
+（3）若 $a=0$，$0<b\leqslant1$，$c=1$，且 $f(x)$ 的极大值为 $M$，求证：$M\leqslant\dfrac4{27}$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+（1）$a=b=c$ 时 $f(x)=(x-a)^3$。由 $f(4)=(4-a)^3=8$ 得 $4-a=2$，故 $a=2$。
+
+\Needspace{5\baselineskip}
+（2）$b=c$ 时 $f(x)=(x-a)(x-b)^2$，零点为 $a$、$b$；且
+\nopagebreak[4]
+\[f'(x)=(x-b)(3x-b-2a),\]
+零点为 $b$、$\dfrac{b+2a}3$。这些零点都须属于 $\{-3,1,3\}$。
+
+逐一检验 $b$ 的取值：
+
+\begin{itemize}
+\item $b=1$：$\dfrac{1+2a}3\in\{-3,1,3\}$ 给出 $a=-5,1,4$，均不在集合中（$a=1$ 又与 $a\ne b$ 矛盾）；
+\item $b=3$：$\dfrac{3+2a}3\in\{-3,1,3\}$ 给出 $a=0,3,6$，均不合；
+\item $b=-3$：$\dfrac{-3+2a}3\in\{-3,1,3\}$ 给出 $a=-3,3,6$，其中 $a=3$ 符合。
+\end{itemize}
+
+\Needspace{5\baselineskip}
+故 $f(x)=(x-3)(x+3)^2$，$f'(x)=3(x+3)(x-1)$。$f$ 在 $x=1$ 处取极小值：
+\nopagebreak[4]
+\[f(1)=(1-3)\cdot4^2=-32 .\]
+
+\Needspace{5\baselineskip}
+（3）$a=0$，$c=1$ 时
+\nopagebreak[4]
+\[f(x)=x(x-b)(x-1).\]
+\Needspace{5\baselineskip}
+当 $x\in(0,b)$ 时，$x>0$、$b-x>0$、$1-x>0$，且 $b-x\leqslant1-x$（因 $b\leqslant1$），故
+\nopagebreak[4]
+\[f(x)=x(b-x)(1-x)\leqslant x(1-x)^2 .\]
+\Needspace{5\baselineskip}
+而 $x(1-x)^2$ 在 $[0,1]$ 上的最大值为 $\dfrac4{27}$（在 $x=\dfrac13$ 处取得），故
+\nopagebreak[4]
+\[M\leqslant\frac4{27} .\]
+在 $(0,b)$ 之外 $f(x)\leqslant0$，不影响极大值，结论成立。
+
+\gkanswer{答案：（1）$a=2$；（2）极小值 $-32$；（3）证明见解析。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{20}{}
+
+\textbf{题目}：
+
+（本题满分 16 分）
+
+定义首项为 $1$ 且公比为正数的等比数列为“M-数列”。
+
+（1）已知等比数列 $\{a_n\}\ (n\in\mathbf N^*)$ 满足：$a_2a_4=a_5$，$a_3-4a_2+4a_1=0$，求证：数列 $\{a_n\}$ 为“M-数列”；
+
+（2）已知数列 $\{b_n\}\ (n\in\mathbf N^*)$ 满足：$b_1=1$，$\dfrac1{S_n}=\dfrac2{b_n}-\dfrac2{b_{n+1}}$，其中 $S_n$ 为数列 $\{b_n\}$ 的前 $n$ 项和。
+
+① 求数列 $\{b_n\}$ 的通项公式；
+
+② 设 $m$ 为正整数，若存在“M-数列” $\{c_n\}\ (n\in\mathbf N^*)$，对任意正整数 $k$，当 $k\leqslant m$ 时，都有 $c_k\leqslant b_k\leqslant c_{k+1}$ 成立，求 $m$ 的最大值。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）设 $\{a_n\}$ 首项为 $a_1$，公比为 $q>0$。由 $a_2a_4=a_5$：
+\nopagebreak[4]
+\[a_1^2q^4=a_1q^4\Longrightarrow a_1=1 .\]
+\Needspace{5\baselineskip}
+又
+\nopagebreak[4]
+\[a_3-4a_2+4a_1=a_1(q^2-4q+4)=(q-2)^2=0\Longrightarrow q=2>0 .\]
+故 $\{a_n\}$ 首项为 $1$、公比为正数 $2$，是“M-数列”。
+
+\Needspace{5\baselineskip}
+（2）① 由条件
+\nopagebreak[4]
+\[\frac1{S_n}=\frac2{b_n}-\frac2{b_{n+1}} .\]
+$n=1$ 时 $S_1=b_1=1$，得 $1=2-\dfrac2{b_2}$，故 $b_2=2$。
+
+\Needspace{5\baselineskip}
+若 $b_k=k$、$S_k=\dfrac{k(k+1)}2$，则
+\nopagebreak[4]
+\[\frac1{S_k}=\frac2k-\frac2{b_{k+1}}\Longrightarrow\frac2{b_{k+1}}=\frac2k-\frac{2}{k(k+1)}=\frac{2}{k+1},\]
+\Needspace{5\baselineskip}
+故 $b_{k+1}=k+1$。由归纳法
+\nopagebreak[4]
+\[b_n=n,\qquad S_n=\frac{n(n+1)}2 .\]
+
+\Needspace{5\baselineskip}
+② 设“M-数列”$\{c_n\}$ 的公比为 $q>0$，则 $c_k=q^{k-1}$。条件 $c_k\leqslant b_k\leqslant c_{k+1}$ 即
+\nopagebreak[4]
+\[q^{k-1}\leqslant k\leqslant q^k\quad(k=1,2,\cdots,m).\]
+\Needspace{5\baselineskip}
+由右半式得 $q\geqslant k^{1/k}$，由左半式得 $q\leqslant k^{1/(k-1)}$（$k\geqslant2$）。故需
+\nopagebreak[4]
+\[\max_{1\leqslant k\leqslant m}k^{1/k}\leqslant q\leqslant\min_{2\leqslant k\leqslant m}k^{1/(k-1)} .\]
+
+当 $m=5$ 时，取 $q\in\left[3^{1/3},5^{1/4}\right]$ 即可（$3^{1/3}\approx1.442$，$5^{1/4}\approx1.495$，且 $3^{1/3}<5^{1/4}$ 等价于 $3^4<5^3$，即 $81<125$）。
+
+\Needspace{5\baselineskip}
+当 $m=6$ 时，需 $q\geqslant3^{1/3}$ 且 $q\leqslant6^{1/5}$，但
+\nopagebreak[4]
+\[3^{1/3}>6^{1/5}\iff3^5>6^3\iff243>216,\]
+故无解。
+
+所以 $m$ 的最大值为 $5$。
+
+\gkanswer{答案：（1）证明见解析；（2）① $b_n=n$；② $m$ 的最大值为 $5$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{21}{}
+
+\textbf{题目}：
+
+（本题满分 10 分）三选二。
+
+【A】已知矩阵 $A=\begin{bmatrix}3&1\\2&2\end{bmatrix}$。
+
+（1）求 $A^2$；
+
+（2）求矩阵 $A$ 的特征值。
+
+【B】在极坐标系中，已知两点 $A\left(3,\dfrac\pi4\right)$，$B\left(\sqrt2,\dfrac\pi2\right)$，直线 $l$ 的方程为 $\rho\sin\left(\theta+\dfrac\pi4\right)=3$。
+
+（1）求 $A$、$B$ 两点间的距离；
+
+（2）求点 $B$ 到直线 $l$ 的距离。
+
+【C】设 $x\in\mathbf R$，解不等式 $|x|+|2x-1|>2$。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+【A】（1）
+\nopagebreak[4]
+\[A^2=\begin{bmatrix}3&1\\2&2\end{bmatrix}\begin{bmatrix}3&1\\2&2\end{bmatrix}
+=\begin{bmatrix}11&5\\10&6\end{bmatrix}.\]
+
+\Needspace{5\baselineskip}
+（2）特征多项式
+\nopagebreak[4]
+\[\begin{vmatrix}3-\lambda&1\\2&2-\lambda\end{vmatrix}=(3-\lambda)(2-\lambda)-2=\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4),\]
+故特征值为 $\lambda_1=1$，$\lambda_2=4$。
+
+\Needspace{5\baselineskip}
+【B】（1）化为直角坐标：
+\nopagebreak[4]
+\[A\left(\frac{3\sqrt2}2,\frac{3\sqrt2}2\right),\qquad B(0,\sqrt2).\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[AB=\sqrt{\left(\frac{3\sqrt2}2\right)^2+\left(\frac{3\sqrt2}2-\sqrt2\right)^2}
+=\sqrt{\frac92+\frac12}=\sqrt5 .\]
+
+\Needspace{5\baselineskip}
+（2）直线 $l$：
+\nopagebreak[4]
+\[\rho\left(\sin\theta\cos\frac\pi4+\cos\theta\sin\frac\pi4\right)=3
+\Longrightarrow\frac{x+y}{\sqrt2}=3\Longrightarrow x+y=3\sqrt2 .\]
+\Needspace{5\baselineskip}
+点 $B(0,\sqrt2)$ 到 $l$ 的距离
+\nopagebreak[4]
+\[d=\frac{|0+\sqrt2-3\sqrt2|}{\sqrt2}=\frac{2\sqrt2}{\sqrt2}=2 .\]
+
+【C】按零点 $0$、$\dfrac12$ 分段：
+
+\begin{itemize}
+\item $x<0$：$|x|+|2x-1|=-x+1-2x=1-3x>2$，得 $x<-\dfrac13$；
+\item $0\leqslant x<\dfrac12$：$x+1-2x=1-x>2$，无解；
+\item $x\geqslant\dfrac12$：$x+2x-1=3x-1>2$，得 $x>1$。
+\end{itemize}
+
+\Needspace{5\baselineskip}
+故解集为
+\nopagebreak[4]
+\[\left(-\infty,-\frac13\right)\cup(1,+\infty).\]
+
+\gkanswer{答案：【A】（1）$A^2=\begin{bmatrix}11&5\\10&6\end{bmatrix}$；（2）特征值为 $1$、$4$。【B】（1）$\sqrt5$；（2）$2$。【C】$(-\infty,-\dfrac13)\cup(1,+\infty)$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{22}{}
+
+\textbf{题目}：
+
+（本题满分 10 分）
+
+设 $(1+x)^n=a_0+a_1x+a_2x^2+\cdots+a_nx^n$，$n\geqslant4$，$n\in\mathbf N^*$。已知 $a_3^2=2a_2a_4$。
+
+（1）求 $n$ 的值；
+
+（2）设 $(1+\sqrt3)^n=a+b\sqrt3$，其中 $a$、$b\in\mathbf N^*$，求 $a^2-3b^2$ 的值。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）$a_k=\mathrm C_n^k$，故
+\nopagebreak[4]
+\[a_2=\frac{n(n-1)}2,\quad a_3=\frac{n(n-1)(n-2)}6,\quad a_4=\frac{n(n-1)(n-2)(n-3)}{24}.\]
+\Needspace{5\baselineskip}
+由 $a_3^2=2a_2a_4$：
+\nopagebreak[4]
+\[\frac{n^2(n-1)^2(n-2)^2}{36}
+=2\cdot\frac{n(n-1)}2\cdot\frac{n(n-1)(n-2)(n-3)}{24}
+=\frac{n^2(n-1)^2(n-2)(n-3)}{24}.\]
+\Needspace{5\baselineskip}
+约去 $n^2(n-1)^2(n-2)$（$n\geqslant4$）：
+\nopagebreak[4]
+\[\frac{n-2}{36}=\frac{n-3}{24}\Longrightarrow24n-48=36n-108\Longrightarrow n=5 .\]
+
+\Needspace{5\baselineskip}
+（2）由二项式定理
+\nopagebreak[4]
+\[(1+\sqrt3)^5=1+5\sqrt3+10\cdot3+10\cdot3\sqrt3+5\cdot9+9\sqrt3=76+44\sqrt3,\]
+\Needspace{5\baselineskip}
+故 $a=76$，$b=44$，
+\nopagebreak[4]
+\[a^2-3b^2=76^2-3\cdot44^2=5776-5808=-32 .\]
+
+\gkanswer{答案：（1）$n=5$；（2）$-32$。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{23}{}
+
+\textbf{题目}：
+
+（本题满分 10 分）
+
+在平面直角坐标系 $xOy$ 中，设点集 $A_n=\{(0,0),(1,0),(2,0),\cdots,(n,0)\}$，$B_n=\{(0,1),(n,1)\}$，$C_n=\{(0,2),(1,2),(2,2),\cdots,(n,2)\}$，$n\in\mathbf N^*$，令 $M_n=A_n\cup B_n\cup C_n$。从集合 $M_n$ 中任取两个不同的点，用随机变量 $X$ 表示它们之间的距离。
+
+（1）当 $n=1$ 时，求 $X$ 的概率分布；
+
+（2）对给定的正整数 $n\ (n\geqslant3)$，求概率 $P(X\leqslant n)$（用 $n$ 表示）。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+（1）$n=1$ 时
+\nopagebreak[4]
+\[M_1=\{(0,0),(1,0),(0,1),(1,1),(0,2),(1,2)\},\]
+共 $6$ 个点、$\mathrm C_6^2=15$ 对。逐对计算距离：
+
+\begin{itemize}
+\item 距离 $1$ 的有 $(0,0)(1,0)$、$(0,0)(0,1)$、$(0,1)(1,1)$、$(0,1)(0,2)$、$(1,0)(1,1)$、$(1,1)(1,2)$、$(0,2)(1,2)$，共 $7$ 对；
+\item 距离 $\sqrt2$ 的有 $(0,0)(1,1)$、$(0,1)(1,0)$、$(0,1)(1,2)$、$(0,2)(1,1)$，共 $4$ 对；
+\item 距离 $2$ 的有 $(0,0)(0,2)$、$(1,0)(1,2)$，共 $2$ 对；
+\item 距离 $\sqrt5$ 的有 $(0,0)(1,2)$、$(1,0)(0,2)$，共 $2$ 对。
+\end{itemize}
+
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[P(X=1)=\frac7{15},\quad P(X=\sqrt2)=\frac4{15},\quad P(X=2)=\frac2{15},\quad P(X=\sqrt5)=\frac2{15}.\]
+
+\Needspace{5\baselineskip}
+（2）$M_n$ 共有 $(n+1)+2+(n+1)=2n+4$ 个点，任取两点的总数为
+\nopagebreak[4]
+\[\mathrm C_{2n+4}^2=(n+2)(2n+3).\]
+
+两点的纵坐标差只能是 $0$、$1$、$2$。
+
+\begin{itemize}
+\item 同一行（纵坐标差 $0$）：横坐标差不超过 $n$，距离必 $\leqslant n$；
+\item 相邻两行（差 $1$）：距离 $>n$ 需横坐标差 $=n$，这样的点对有 $4$ 对；
+\item 第 $0$ 行与第 $2$ 行（差 $2$）：距离 $>n$ 需 $d^2+4>n^2$。因 $n\geqslant3$ 时 $(n-1)^2+4=n^2-2n+5\leqslant n^2$，故只能 $d=n$，这样的点对有 $2$ 对。
+\end{itemize}
+
+\Needspace{5\baselineskip}
+所以距离大于 $n$ 的点对共 $6$ 对，
+\nopagebreak[4]
+\[P(X\leqslant n)=1-\frac6{(n+2)(2n+3)}
+=\frac{2n^2+7n}{(n+2)(2n+3)}
+=\frac{n(2n+7)}{(n+2)(2n+3)} .\]
+
+\gkanswer{答案：（1）$P(X=1)=\dfrac7{15}$，$P(X=\sqrt2)=\dfrac4{15}$，$P(X=2)=\dfrac2{15}$，$P(X=\sqrt5)=\dfrac2{15}$；（2）$P(X\leqslant n)=\dfrac{n(2n+7)}{(n+2)(2n+3)}$。}
+
+\end{answer}
