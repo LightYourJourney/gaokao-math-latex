@@ -1,0 +1,24 @@
+% 2014 浙江卷（文科）第 10 题 射击训练示意图（墙面、A 点、射线 CM 上的 P）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% 墙面（砖纹）
+\draw (0,0) rectangle (110,46);
+\foreach \y in {8,16,24,32,40}{ \draw (0,\y)--(110,\y); }
+\foreach \y/\off in {0/0,8/14,16/0,24/14,32/0,40/14}{
+  \foreach \x in {14,42,70,98}{ \draw (\x+\off,\y)--(\x+\off,{\y+8}); }
+}
+\coordinate (B) at (30,46);
+\coordinate (C) at (70,46);
+\coordinate (M) at (110,28);
+\coordinate (P) at (96,33);
+\coordinate (A) at (30,104);
+\draw (A)--(B);
+\draw (A)--(C);
+\draw (A)--(P);
+\draw (C)--(M);
+\draw[dashed] (C)--(B);
+\node[above left] at (B){$B$};
+\node[right] at (C){$C$};
+\node[right] at (M){$M$};
+\node[above] at (P){$P$};
+\node[below] at (A){$A$};
+\end{tikzpicture}

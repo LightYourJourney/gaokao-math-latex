@@ -1,0 +1,30 @@
+% 2014 浙江卷（文科）第 3 题 三视图（单位 cm）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% 正视图：宽 8（4+4），左半为斜边，高 3
+\begin{scope}[shift={(0,0)}]
+\draw (0,0)--(40,-30)--(80,-30)--(80,0)--cycle;
+\draw (40,0)--(40,-30);
+\draw[<->] (0,-38)--(40,-38); \node[below] at (20,-40){$4$};
+\draw[<->] (42,-38)--(80,-38); \node[below] at (60,-40){$4$};
+\draw[<->] (86,0)--(86,-30); \node[right] at (88,-15){$3$};
+\node at (40,12){正视图};
+\end{scope}
+% 侧视图：宽 6（3+3），高 3
+\begin{scope}[shift={(120,0)}]
+\draw (0,0) rectangle (60,30);
+\draw (30,0)--(30,-4);
+\draw[<->] (0,-10)--(30,-10); \node[below] at (15,-12){$3$};
+\draw[<->] (30,-10)--(60,-10); \node[below] at (45,-12){$3$};
+\draw[<->] (66,0)--(66,-30); \node[right] at (68,-15){$3$};
+\node at (30,12){侧视图};
+\end{scope}
+% 俯视图：左 4×3，右 4×6 的 L 形
+\begin{scope}[shift={(0,70)}]
+\draw (0,0)--(40,0)--(40,-60)--(80,-60)--(80,0)--(40,0);
+\draw (0,0)--(0,-30)--(40,-30);
+\draw[<->] (0,-38)--(0,-68); \node[left] at (-2,-50){$3$};
+\draw[<->] (86,0)--(86,-30); \node[right] at (88,-15){$3$};
+\draw[<->] (86,0)--(86,-60); \node[right] at (88,-34){$3$};
+\node at (40,12){俯视图};
+\end{scope}
+\end{tikzpicture}

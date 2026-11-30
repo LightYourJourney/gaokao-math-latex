@@ -4764,6 +4764,14 @@
         "gk-2014-regular-fujian-science"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b43",
+      "issues": [],
+      "paper_ids": [
+        "gk-2014-regular-zhejiang-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4773,7 +4781,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "5f189ad3-0821-45ef-a755-6cfdd0aeeb6d",
+  "last_transaction_id": "c87d6c3b-882c-472b-b770-77e02112717d",
   "papers": [
     {
       "blocked_from": null,
@@ -54576,9 +54584,86 @@
       "title": "2014 年·福建卷·理科",
       "track": "science",
       "year": 2014
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2014_浙江卷_文科/figures/f2014_zhejiang_arts_q03_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_浙江卷_文科/figures/f2014_zhejiang_arts_q08_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_浙江卷_文科/figures/f2014_zhejiang_arts_q10_shoot.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_浙江卷_文科/figures/f2014_zhejiang_arts_q13_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_浙江卷_文科/figures/f2014_zhejiang_arts_q20_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_浙江卷_文科/figures/f2014_zhejiang_arts_q22_parabola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2014_zhejiang_arts",
+        "id": "gk-2014-regular-zhejiang-arts",
+        "note": "固定源 2 页 A3 三栏合排，印面 929、930，PDF 不附答案。浙江卷（文）题号：选择 1—10、填空 11—17、解答 18—22，共 22 题。答案由本库独立推导（等级 D，非官方）。原页图：第 3 题三视图、第 8 题四候选图象、第 10 题射击示意图、第 13 题程序框图、第 20 题四棱锥、第 22 题抛物线与三角形，共 6 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "浙江卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "文科",
+        "variant": "浙江文科 2014"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2014-regular-zhejiang-arts",
+      "production_state": "complete",
+      "project_dir": "2014_浙江卷_文科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2014_数学真题_浙江文_答案要点.md",
+        "combined_rendered": "2012/2014_数学真题_浙江文_含解析.md",
+        "questions": "2012/2014_数学真题_浙江文_试题.md",
+        "solution_body": "2012/2014_数学真题_浙江文_解析正文.md"
+      },
+      "source_ids": [
+        "src-c97e6557e54a40a19722b25fa5f370b531234bc98a2ca1a5c4bbc23b1753b65b"
+      ],
+      "title": "2014 年·浙江卷·文科",
+      "track": "arts",
+      "year": 2014
     }
   ],
-  "revision": 12466,
+  "revision": 12471,
   "schema_version": 1,
   "sources": [
     {
@@ -69263,8 +69348,8 @@
       "exam_type": "regular",
       "git_blob_oid": "b51d29a1dbd9bcb661853e43a74df3a882e2e6e0",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2014-regular-zhejiang-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014浙江文.pdf",
       "regions": [],
       "source_id": "src-c97e6557e54a40a19722b25fa5f370b531234bc98a2ca1a5c4bbc23b1753b65b",

@@ -1,0 +1,20 @@
+% 2014 浙江卷（文科）第 20 题 四棱锥 A-BCDE
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (86,6);
+\coordinate (C) at (86,60);
+\coordinate (D) at (44,74);
+\coordinate (B) at (58,108);
+\coordinate (E) at (10,96);
+\draw (A)--(C)--(D)--(E)--cycle;
+\draw (A)--(B);
+\draw (B)--(C);
+\draw (B)--(D);
+\draw[dashed] (D)--(E);
+\draw (A)--(E);
+\draw[dashed] (E)--(B);
+\node[above] at (A){$A$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[right] at (B){$B$};
+\node[left] at (E){$E$};
+\end{tikzpicture}

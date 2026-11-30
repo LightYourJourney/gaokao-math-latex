@@ -1,0 +1,18 @@
+% 2014 浙江卷（文科）第 22 题 抛物线 x^2=4y 上的三角形 ABP
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-70,0)--(70,0) node[right]{$x$};
+\draw[->] (0,50)--(0,-26) node[above]{$y$};
+\draw[domain=-62:62,samples=80] plot ({\x},{0-(\x*\x)/86});
+\fill (0,0) circle (1.4bp) node[below left]{$O$};
+\fill (0,-4.65) circle (1.4bp) node[below]{$F$};
+\coordinate (A) at (30,-10.5);
+\coordinate (B) at (-44,-22.5);
+\coordinate (P) at (56,-36.5);
+\coordinate (M) at (-7,-16.5);
+\draw (A)--(B)--(P)--cycle;
+\draw (P)--(0,-4.65);
+\fill (A) circle (1.4bp) node[below right]{$A$};
+\fill (B) circle (1.4bp) node[above left]{$B$};
+\fill (P) circle (1.4bp) node[right]{$P$};
+\fill (M) circle (1.4bp) node[above left]{$M$};
+\end{tikzpicture}
