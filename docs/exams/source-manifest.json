@@ -4708,6 +4708,14 @@
         "gk-2013-regular-sichuan-sci"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b36",
+      "issues": [],
+      "paper_ids": [
+        "gk-2013-regular-shandong-sci"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4717,7 +4725,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "b4385e65-1df2-4639-80e1-300d3901223c",
+  "last_transaction_id": "68ce98d5-0203-490f-9329-f1879b9f96f1",
   "papers": [
     {
       "blocked_from": null,
@@ -54031,9 +54039,74 @@
       "title": "2013 年·四川卷·理科",
       "track": "science",
       "year": 2013
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_理科/figures/f2013_shandong_sci_q08_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_理科/figures/f2013_shandong_sci_q13_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_理科/figures/f2013_shandong_sci_q18_tetra.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2013_gaokao_shandong_sci",
+        "id": "gk-2013-regular-shandong-sci",
+        "note": "固定源为 2 页 A3 横向排印，印面页码 833、834（833 面为选择 1—12、填空 13—16 与解答 17—18；834 面为解答 19—22）。PDF 无答案页。山东卷题号：选择 1—12、填空 13—16、解答 17—22，共 22 题。答案由本库独立推导（等级 D，非官方）。原页图：第 8 题四图象、第 13 题程序框图、第 18 题三棱锥，共 3 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "山东卷",
+        "structure": {
+          "填空题": [
+            13,
+            16
+          ],
+          "解答题": [
+            17,
+            22
+          ],
+          "选择题": [
+            1,
+            12
+          ]
+        },
+        "track": "理科",
+        "variant": "山东理科 2013"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2013-regular-shandong-sci",
+      "production_state": "complete",
+      "project_dir": "2013_山东卷_理科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2013_数学真题_山东理_答案要点.md",
+        "combined_rendered": "2012/2013_数学真题_山东理_含解析.md",
+        "questions": "2012/2013_数学真题_山东理_试题.md",
+        "solution_body": "2012/2013_数学真题_山东理_解析正文.md"
+      },
+      "source_ids": [
+        "src-90b0f7b561b7bf8f5fc0936c7b71c1730d2952c6ab95f3e54878e3926522032c"
+      ],
+      "title": "2013 年·山东卷·理科",
+      "track": "science",
+      "year": 2013
     }
   ],
-  "revision": 12372,
+  "revision": 12380,
   "schema_version": 1,
   "sources": [
     {
@@ -67590,8 +67663,8 @@
       "exam_type": "regular",
       "git_blob_oid": "83eb65a6bf72962c39d3b1b6ea6451a332fa6dfb",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2013-regular-shandong-sci",
+      "paper_relation": "canonical",
       "raw_paper_name": "2013山东理.pdf",
       "regions": [],
       "source_id": "src-90b0f7b561b7bf8f5fc0936c7b71c1730d2952c6ab95f3e54878e3926522032c",

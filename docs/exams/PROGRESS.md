@@ -1,3 +1,12 @@
+### 2013 山东卷（理科）：phase8-b36 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2013-regular-shandong-sci`，22 题（选择 1—12、填空 13—16、解答 17—22）；固定源 `src-90b0f7b5…`，2 页 A3，印面 833、834。
+- 答案（等级 D）：1 D；2 C；3 A；4 B；5 B；6 C；7 A；8 D；9 A；10 B；11 D；12 B；13 $3$；14 $\frac13$；15 $\frac7{12}$；16 ①③④；17 (1) $a=c=3$、(2) $\frac{10\sqrt2}{27}$；18 (2) $\frac45$；19 (1) $\frac8{27},\frac8{27},\frac4{27}$、(2) $E(X)=\frac79$；20 $a_n=2n-1$、$\lambda=0$、$R_n=\frac49-\frac{3n+1}{9\cdot4^{n-1}}$；21 (1) 增 $(-\infty,\frac12)$、减 $(\frac12,+\infty)$、最大 $\frac1{2\mathrm e}+c$、(2) $c<-\frac1{\mathrm e^2}$ 时 0 根、等号时 1 根、大于时 2 根；22 (1) $\frac{x^2}4+y^2=1$、(2) $(-\frac32,\frac32)$、(3) $-8$。
+- 复算要点：第 4 题体积给高 $\sqrt3$，底面中心到顶点距离 1，$\tan\theta=\sqrt3$；第 8 题 $f$ 为奇函数、$f'(0)=2$，选（D）；第 12 题先由 $x=2y$ 使 $xy/z$ 最大，再 $2/y-1/y^2$ 在 $y=1$ 取 1；第 18 题建系得 $G(\frac23,\frac23,\frac23)$、$H(0,\frac23,\frac23)$，两平面法向量 $(0,2,1)$、$(0,1,2)$；第 20 题由 $n=1$ 的一致性定 $\lambda=0$，$c_n=\frac{n-1}{4^{n-1}}$；第 21 题分 $0<x<1$ 与 $x>1$ 讨论 $|\ln x|-f(x)$ 的单调性；第 22 题角平分线定理给 $m=\frac32\cos\theta$，切线斜率计算得定值 $-8$。
+- 图稿：3 幅 TikZ（第 8 题四图象、第 13 题框图、第 18 题三棱锥）。
+- 修复：第 19 题分布列一行过宽（Overfull 7.77pt），拆成两行后解析版归零。
+- 验收：四版 4/19/6/15 页（共 44 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，44 页 pass 421；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources check-batch` 全部通过。
+- 全库：manifest **724 卷 / 775 来源 / 570 批次**，complete 606、blocked 118，未绑定 **52**；revision 12380。
+
 ### 2013 四川卷（理科）：phase8-b35 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2013-regular-sichuan-sci`，21 题（**选择 1—10、填空 11—15、解答 16—21**）；固定源 `src-8782f3bf…`，2 页 A3，印面 845、846。
 - 结构更正：初版 spec 误把填空起点写成 12，`make_short_answers` 报“第 11 题属于选择题，答案却不是字母形”；按原卷改为选择 1—10、填空 11—15 后重建。

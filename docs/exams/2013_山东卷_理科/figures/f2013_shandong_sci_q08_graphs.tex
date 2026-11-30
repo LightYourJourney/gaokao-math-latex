@@ -1,0 +1,12 @@
+% 2013 山东卷（理科）第 8 题 y=x cos x+sin x 的四个候选图象
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont}]
+\foreach \sx/\sy/\lab/\fn in {0/0/(A)/-1,85/0/(B)/2,0/75/(C)/3,85/75/(D)/4}{
+\begin{scope}[shift={(\sx,\sy)}]
+\draw[->](-35,0)--(35,0) node[right]{$x$}; \draw[->](0,25)--(0,-25) node[above]{$y$};
+\ifnum\fn=1 \draw[line width=0.7bp,domain=-32:32,samples=60] plot ({\x},{0.0007*\x*\x*\x}); \fi
+\ifnum\fn=2 \draw[line width=0.7bp,domain=-32:32,samples=60] plot ({\x},{-12*sin(\x*5.6)}); \fi
+\ifnum\fn=3 \draw[line width=0.7bp,domain=-32:32,samples=60] plot ({\x},{12*sin(\x*5.6)}); \fi
+\ifnum\fn=4 \draw[line width=0.7bp,domain=-32:32,samples=80] plot ({\x},{0.02*\x*cos(\x*5.6)+1.2*sin(\x*5.6)}); \fi
+\node at (0,-33){\lab};
+\end{scope}}
+\end{tikzpicture}

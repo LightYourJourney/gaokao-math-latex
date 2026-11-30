@@ -1,0 +1,15 @@
+% 2013 山东卷（理科）第 13 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,trapezium] (in) at (0,28){输入 $\varepsilon$};
+\node[draw] (f) at (0,58){$F_0=1,\ F_1=2,\ n=1$};
+\node[draw] (g) at (0,86){$F_1=F_0+F_1$};
+\node[draw] (h) at (0,114){$F_0=F_1-F_0$};
+\node[draw] (n) at (0,142){$n=n+1$};
+\node[draw,diamond,aspect=2] (d) at (0,176){$\frac1{F_1}\le\varepsilon$};
+\node[draw,trapezium] (o) at (0,210){输出 $n$};
+\node[draw,rounded corners=3bp] (e) at (0,236){结束};
+\draw[->](s)--(in); \draw[->](in)--(f); \draw[->](f)--(g); \draw[->](g)--(h); \draw[->](h)--(n); \draw[->](n)--(d);
+\draw[->](d)--node[right]{是}(o); \draw[->](o)--(e);
+\draw[->](d.east)--(70,176)--(70,86)--(g.east); \node at (78,172){否};
+\end{tikzpicture}

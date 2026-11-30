@@ -1,0 +1,12 @@
+% 2013 山东卷（理科）第 18 题 三棱锥 P-ABQ
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (B) at (40,20); \coordinate (A) at (-30,45); \coordinate (Q) at (80,45); \coordinate (P) at (40,-45);
+\coordinate (D) at (25,45); \coordinate (C) at (60,32); \coordinate (E) at (5,0); \coordinate (F) at (40,-12);
+\coordinate (G) at (28,15); \coordinate (H) at (50,15);
+\draw (P)--(A)--(Q)--cycle; \draw (P)--(B); \draw (B)--(A); \draw (B)--(Q);
+\draw[dashed] (A)--(Q);
+\draw (D)--(P); \draw (E)--(Q); \draw (C)--(P); \draw (F)--(Q); \draw (G)--(H);
+\node[left] at (A){$A$}; \node[below] at (B){$B$}; \node[right] at (Q){$Q$}; \node[above] at (P){$P$};
+\node[above] at (D){$D$}; \node[right] at (C){$C$}; \node[left] at (E){$E$}; \node[right] at (F){$F$};
+\node[left] at (G){$G$}; \node[right] at (H){$H$};
+\end{tikzpicture}
