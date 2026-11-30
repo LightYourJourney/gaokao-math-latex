@@ -1,0 +1,27 @@
+% 2012 上海春季卷 第 19 题 正四棱柱 ABCD-A1B1C1D1，M 为 AB 中点
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (78,0);
+\coordinate (C) at (104,20);
+\coordinate (D) at (26,20);
+\coordinate (A1) at (0,66);
+\coordinate (B1) at (78,66);
+\coordinate (C1) at (104,86);
+\coordinate (D1) at (26,86);
+\coordinate (M) at (39,0);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(A1) (B)--(B1) (C)--(C1) (D)--(D1);
+\draw (A1)--(B1)--(C1)--(D1)--cycle;
+\draw[dashed] (A)--(D) (D)--(D1);
+\draw[dashed] (M)--(C1);
+\fill (M) circle (1.4bp);
+\node[below left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above] at (D1){$D_1$};
+\node[below] at (M){$M$};
+\end{tikzpicture}
