@@ -4740,6 +4740,14 @@
         "gk-2024-regular-tianjin"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b40",
+      "issues": [],
+      "paper_ids": [
+        "gk-2014-regular-chongqing-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4749,7 +4757,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "eb159db7-5c75-4b7a-9870-f6faa1e14d14",
+  "last_transaction_id": "08c2e3fb-31b4-4928-bb86-659c8148bffd",
   "papers": [
     {
       "blocked_from": null,
@@ -54333,9 +54341,82 @@
       "title": "2024 年·天津卷",
       "track": "none",
       "year": 2024
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2014_重庆卷_文科/figures/f2014_chongqing_arts_q05_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_重庆卷_文科/figures/f2014_chongqing_arts_q07_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_重庆卷_文科/figures/f2014_chongqing_arts_q17_hist.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_重庆卷_文科/figures/f2014_chongqing_arts_q20_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_重庆卷_文科/figures/f2014_chongqing_arts_q21_ellipse.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2014_chongqing_arts",
+        "id": "gk-2014-regular-chongqing-arts",
+        "note": "固定源 2 页 A3 三栏合排，印面 867、868，PDF 不附答案。重庆卷（文）题号：选择 1—10、填空 11—15、解答 16—21，共 21 题。答案由本库独立推导（等级 D，非官方）。原页图：第 5 题程序框图、第 7 题三视图、第 17 题频率分布直方图、第 20 题四棱锥、第 21 题椭圆，共 5 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "重庆卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "文科",
+        "variant": "重庆文科 2014"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2014-regular-chongqing-arts",
+      "production_state": "complete",
+      "project_dir": "2014_重庆卷_文科",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2014_数学真题_重庆文_答案要点.md",
+        "combined_rendered": "2012/2014_数学真题_重庆文_含解析.md",
+        "questions": "2012/2014_数学真题_重庆文_试题.md",
+        "solution_body": "2012/2014_数学真题_重庆文_解析正文.md"
+      },
+      "source_ids": [
+        "src-a0ac4c8e89447cd762a73051a2e19503983e303d7c81463723d0ae92538c8e04"
+      ],
+      "title": "2014 年·重庆卷·文科",
+      "track": "arts",
+      "year": 2014
     }
   ],
-  "revision": 12431,
+  "revision": 12444,
   "schema_version": 1,
   "sources": [
     {
@@ -69260,8 +69341,8 @@
       "exam_type": "regular",
       "git_blob_oid": "92f1512bf76f344139c2a00a826edea7ccf6adb3",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2014-regular-chongqing-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014重庆文.pdf",
       "regions": [],
       "source_id": "src-a0ac4c8e89447cd762a73051a2e19503983e303d7c81463723d0ae92538c8e04",

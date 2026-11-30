@@ -1,0 +1,23 @@
+% 2014 重庆卷（文科）第 7 题 三视图（正视图直角梯形、左视图矩形、俯视图直角三角形）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% 正视图：宽 4、左高 5、右高 2 的直角梯形
+\begin{scope}[shift={(0,0)}]
+\draw (0,0)--(0,-50)--(40,-20)--(40,0)--cycle;
+\draw[|<->|] (-8,0)--(-8,-50); \node[left] at (-10,-25){$5$};
+\draw[|<->|] (48,-20)--(48,0); \node[right] at (50,-10){$2$};
+\draw[<->] (0,10)--(40,10); \node[above] at (20,10){$4$};
+\node at (20,26){正视图};
+\end{scope}
+% 左视图：宽 3、高 5 的矩形，内部虚线为被遮挡的斜棱
+\begin{scope}[shift={(90,0)}]
+\draw (0,0)--(0,-50)--(30,-50)--(30,0)--cycle;
+\draw[dashed] (0,0)--(30,-30);
+\draw[<->] (0,10)--(30,10); \node[above] at (15,10){$3$};
+\node at (15,26){左视图};
+\end{scope}
+% 俯视图：两直角边 4、3 的直角三角形
+\begin{scope}[shift={(160,0)}]
+\draw (0,0)--(0,-30)--(40,0)--cycle;
+\node at (20,26){俯视图};
+\end{scope}
+\end{tikzpicture}

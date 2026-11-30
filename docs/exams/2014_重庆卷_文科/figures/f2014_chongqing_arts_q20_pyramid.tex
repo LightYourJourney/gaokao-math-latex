@@ -1,0 +1,24 @@
+% 2014 重庆卷（文科）第 20 题 四棱锥 P-ABCD（底面菱形中心 O，M 在 BC 上）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (P) at (55,8);
+\coordinate (A) at (6,80);
+\coordinate (B) at (62,100);
+\coordinate (C) at (106,78);
+\coordinate (D) at (50,58);
+\coordinate (O) at (56,79);
+\coordinate (M) at (73,94.5);
+\draw (A)--(B)--(C);
+\draw[dashed] (C)--(D)--(A);
+\draw (P)--(A); \draw (P)--(B); \draw (P)--(C); \draw (P)--(D);
+\draw[dashed] (A)--(C);
+\draw[dashed] (P)--(O);
+\draw (O)--(M);
+\draw (P)--(M);
+\node[above] at (P){$P$};
+\node[left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[below left] at (O){$O$};
+\node[below] at (M){$M$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% 2014 重庆卷（文科）第 5 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw] (i) at (0,34){$k=2,\ s=0$};
+\node[draw,diamond,aspect=3.2] (d) at (0,74){$k<10$};
+\node[draw] (k) at (78,74){$k=2k-1$};
+\node[draw] (a) at (78,108){$s=s+k$};
+\node[draw,trapezium] (o) at (0,112){输出 $k$};
+\node[draw,rounded corners=3bp] (e) at (0,146){结束};
+\draw[->](s)--(i); \draw[->](i)--(d);
+\draw[->](d.east)--node[above]{是}(k.west);
+\draw[->](k)--(a);
+\draw[->](a.east)--(108,108)--(108,20)--(-42,20)--(-42,74)--(d.west);
+\draw[->](d)--node[right]{否}(o);
+\draw[->](o)--(e);
+\end{tikzpicture}

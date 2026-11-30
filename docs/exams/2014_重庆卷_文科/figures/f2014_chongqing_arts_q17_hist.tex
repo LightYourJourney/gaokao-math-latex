@@ -1,0 +1,19 @@
+% 2014 重庆卷（文科）第 17 题 频率分布直方图（组距 10，纵轴 2a、3a、6a、7a）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+\draw[->] (0,0)--(0,-84) node[above]{$\dfrac{\text{频率}}{\text{组距}}$};
+\draw[->] (0,0)--(158,0) node[right]{成绩（分）};
+\foreach \v/\l in {2/2a,3/3a,6/6a,7/7a}{
+  \draw[dashed] (0,{-10*\v})--(152,{-10*\v});
+  \node[left] at (-3,{-10*\v}){$\l$};
+}
+% 五根柱：[50,60):2a, [60,70):3a, [70,80):7a, [80,90):6a, [90,100]:2a
+\foreach \x/\h in {20/2,46/3,72/7,98/6,124/2}{
+  \fill[white] (\x,0) rectangle ({\x+26},{-10*\h});
+  \draw (\x,0) rectangle ({\x+26},{-10*\h});
+}
+\foreach \x/\l in {20/50,46/60,72/70,98/80,124/90,150/100}{
+  \draw (\x,0)--(\x,4);
+  \node[below] at (\x,6){\l};
+}
+\node[below left] at (0,6){$O$};
+\end{tikzpicture}
