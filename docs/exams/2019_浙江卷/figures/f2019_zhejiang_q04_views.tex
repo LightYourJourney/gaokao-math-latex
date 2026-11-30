@@ -1,0 +1,28 @@
+% 2019 浙江卷 第 4 题 三视图
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 正视图：6 x 6，内部分界线
+\begin{scope}
+\draw (0,0) rectangle (60,60);
+\draw[dashed] (20,0)--(20,60);
+\draw (40,0)--(40,60);
+\draw[<->] (0,-8)--(20,-8) node[midway,below]{$2$};
+\draw[<->] (20,-8)--(40,-8) node[midway,below]{$2$};
+\draw[<->] (40,-8)--(60,-8) node[midway,below]{$2$};
+\draw[<->] (68,0)--(68,60) node[midway,right]{$6$};
+\node at (30,-24){正视图};
+\end{scope}
+% 侧视图
+\begin{scope}[shift={(110,0)}]
+\draw (0,0) rectangle (60,60);
+\draw (30,0)--(30,60);
+\draw[<->] (0,-8)--(30,-8) node[midway,below]{$3$};
+\draw[<->] (30,-8)--(60,-8) node[midway,below]{$3$};
+\node at (30,-24){侧视图};
+\end{scope}
+% 俯视图：五边形
+\begin{scope}[shift={(0,-110)}]
+\draw (0,30)--(20,60)--(60,60)--(60,0)--(40,0)--cycle;
+\draw[dashed] (40,0)--(40,60);
+\node at (30,-18){俯视图};
+\end{scope}
+\end{tikzpicture}

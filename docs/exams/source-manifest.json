@@ -4876,6 +4876,14 @@
         "gk-2020-regular-zhejiang"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b57",
+      "issues": [],
+      "paper_ids": [
+        "gk-2019-regular-zhejiang"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4885,7 +4893,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "6ba4b4ab-ebc0-467c-a5d7-074fda868891",
+  "last_transaction_id": "c16bfd51-7550-4b00-af13-8ce4d5681178",
   "papers": [
     {
       "blocked_from": null,
@@ -55671,9 +55679,78 @@
       "title": "2020 年·浙江卷",
       "track": "none",
       "year": 2020
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2019_浙江卷/figures/f2019_zhejiang_q04_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2019_浙江卷/figures/f2019_zhejiang_q06_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2019_浙江卷/figures/f2019_zhejiang_q19_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2019_浙江卷/figures/f2019_zhejiang_q21_parabola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2019_gaokao_zhejiang",
+        "id": "gk-2019-regular-zhejiang",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—10（40 分）、填空 11—17（11—14 各 4 分、15—17 各 6 分，共 36 分）、解答 18—22（14+15+15+15+15=74 分），满分 150。原页图共 4 幅（第 4 题三视图、第 6 题四函数图象、第 19 题三棱柱、第 21 题抛物线与三角形），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "浙江卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "不分文理",
+        "variant": "浙江卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2019-regular-zhejiang",
+      "production_state": "complete",
+      "project_dir": "2019_浙江卷",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2019/2019_数学真题_浙江_答案要点.md",
+        "combined_rendered": "2019/2019_数学真题_浙江_含解析.md",
+        "questions": "2019/2019_数学真题_浙江_试题.md",
+        "solution_body": "2019/2019_数学真题_浙江_解析正文.md"
+      },
+      "source_ids": [
+        "src-5a676e786436171b6b15cc035a6bd4dd62011975c654331e16ee121bab70eb95"
+      ],
+      "title": "2019 年·浙江卷",
+      "track": "none",
+      "year": 2019
     }
   ],
-  "revision": 12594,
+  "revision": 12599,
   "schema_version": 1,
   "sources": [
     {
@@ -72854,8 +72931,8 @@
       "exam_type": "regular",
       "git_blob_oid": "c32230e761d38cf90e7342d91fee89645f17ead4",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2019-regular-zhejiang",
+      "paper_relation": "canonical",
       "raw_paper_name": "2019浙江.pdf",
       "regions": [],
       "source_id": "src-5a676e786436171b6b15cc035a6bd4dd62011975c654331e16ee121bab70eb95",

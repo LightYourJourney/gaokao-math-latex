@@ -1,3 +1,12 @@
+### 2019 浙江卷：phase8-b57 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2019-regular-zhejiang`，22 题（**选择 1—10、填空 11—17、解答 18—22**，满分 150）；固定源 `src-5a676e78…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
+- 答案：1 A；2 C；3 C；4 B；5 A；6 A；7 D；8 B；9 C；10 A；11 $\\frac{\\sqrt2}2$；12 $-2$、$\\sqrt5$；13 $16\\sqrt2$、$5$；14 $\\frac{12\\sqrt2}5$、$\\frac{7\\sqrt2}{10}$；15 $\\sqrt{15}$；16 $\\frac43$；17 $0$、$2\\sqrt5$；18 (1) $\\frac\\pi2$ 或 $\\frac{3\\pi}2$、(2) $\\left[1-\\frac{\\sqrt3}2,1+\\frac{\\sqrt3}2\\right]$；19 (1) 证明、(2) $\\frac35$；20 (1) $a_n=2n-2$、$b_n=n(n+1)$、(2) 证明；21 (1) $p=2$、准线 $x=-1$、(2) 最小值 $1+\\frac{\\sqrt3}2$、$G(2,0)$；22 (1) 减 $(0,3]$、增 $[3,+\\infty)$、(2) $\\left(0,\\frac{\\sqrt2}4\\right]$。
+- 复算要点：第 4 题俯视图五边形面积 $36-3-6=27$，$V=27\\times6=162$；第 8 题用 $\\tan\\gamma=2h$ 与 $\\tan\\beta$ 比较得 $\\beta<\\alpha$、$\\beta<\\gamma$；第 10 题 $b=\\frac12$ 时 $a_7>10$，而 $b=\\frac14$ 取 $a=0$、$b=-2$ 取 $a=0$、$b=-4$ 取不动点 $\\frac{1-\\sqrt{17}}2$ 均给出 $a_{10}<10$；第 21 题用参数 $(t^2,2t)$，$t_1t_2=-1$、$t_3=\\frac1{t_1}-t_1$，$\\frac{S_1}{S_2}=\\frac{u(2u-1)}{u^2-1}$，$u=2+\\sqrt3$ 取最小值；第 22(2) 令 $s=\\sqrt x$，化为 $4a^2\\ln s+2a\\sqrt{s^2+1}\\le s$，由 $s=1$ 得 $a\\le\\frac{\\sqrt2}4$，再用 $\\varphi''>0$ 证充分性。
+- 说明：卷内无答案，全部答案按本库独立推导；第 22 题按题面 $x\\in[\\mathrm e^{-2},+\\infty)$ 处理。
+- 图稿：4 幅 TikZ（第 4 题三视图、第 6 题四函数图象、第 19 题三棱柱、第 21 题抛物线与三角形）。
+- 验收：四版 5/26/7/18 页（共 56 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，56 页 pass 448；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **745 卷 / 775 来源 / 591 批次**，complete **627**、blocked 118，未绑定 **31**；revision 12599。
+
 ### 2020 浙江卷：phase8-b56 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2020-regular-zhejiang`，22 题（**选择 1—10、填空 11—17、解答 18—22**，满分 150）；固定源 `src-7632066b…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
 - 答案：1 B；2 C；3 B；4 A；5 A；6 B；7 D；8 D；9 **C**；10 A；11 $10$；12 $a_5=80$、$a_1+a_2+a_3=51$；13 $-\\frac35$、$\\frac13$；14 $1$；15 $\\frac{\\sqrt3}3$、$-\\frac{2\\sqrt3}3$；16 $\\frac13$、$1$；17 $\\frac{28}{29}$；18 (1) $\\frac\\pi3$、(2) $\\left(\\frac12+\\frac{\\sqrt3}2,\\frac32\\right]$；19 (1) 证明、(2) $\\frac{\\sqrt3}3$；20 (1) $q=\\frac12$、$a_n=\\frac{4^{n-1}+2}3$、(2) 证明；21 (1) $\\left(\\frac1{32},0\\right)$、(2) $\\frac{\\sqrt{10}}{40}$；22 (1) 证明、(2)① 证明、(2)② 证明。

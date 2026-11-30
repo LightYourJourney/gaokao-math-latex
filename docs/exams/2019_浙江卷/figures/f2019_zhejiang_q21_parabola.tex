@@ -1,0 +1,33 @@
+% 2019 浙江卷 第 21 题 抛物线与三角形
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-12,0)--(150,0) node[below right]{$x$};
+\draw[->] (0,-100)--(0,120) node[above]{$y$};
+% 抛物线 y^2=4x，坐标缩放：x_bp = y_bp^2/100
+\draw[domain=-96:112,samples=200,smooth] plot ({\x*\x/100},{\x});
+% 关键点
+\coordinate (A) at (121,110);
+\coordinate (B) at (5,-23);
+\coordinate (C) at (76,-87);
+\coordinate (F) at (25,0);
+\coordinate (G) at (67,0);
+\coordinate (Q) at (96,0);
+\draw (A)--(B);
+\draw (A)--(C);
+\draw (B)--(C);
+\draw (A)--(F);
+\draw (F)--(G);
+\draw (C)--(Q);
+\fill (A) circle (1.5bp);
+\fill (B) circle (1.3bp);
+\fill (C) circle (1.3bp);
+\fill (F) circle (1.2bp);
+\fill (G) circle (1.2bp);
+\fill (Q) circle (1.2bp);
+\node[above right] at (A){$A$};
+\node[left] at (B){$B$};
+\node[below] at (C){$C$};
+\node[below] at (F){$F$};
+\node[below] at (G){$G$};
+\node[below] at (Q){$Q$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}
