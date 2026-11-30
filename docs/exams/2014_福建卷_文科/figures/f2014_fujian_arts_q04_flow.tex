@@ -1,0 +1,13 @@
+% 2014 福建卷（文科）第 4 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw] (i) at (0,28){$n=1$};
+\node[draw] (k) at (0,58){$n=n+1$};
+\node[draw,diamond,aspect=2.6] (d) at (0,96){$2^n>n^2$};
+\node[draw,trapezium] (o) at (0,136){输出 $n$};
+\node[draw,rounded corners=3bp] (e) at (0,168){结束};
+\draw[->](s)--(i); \draw[->](i)--(k); \draw[->](k)--(d);
+\draw[->](d)--node[right]{否}(o);
+\draw[->](o)--(e);
+\draw[->](d.east)--(70,96)--(70,58)--(k.east); \node at (78,92){是};
+\end{tikzpicture}

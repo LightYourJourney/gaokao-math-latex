@@ -1,0 +1,12 @@
+% 2014 福建卷（文科）第 13 题 正方形内的四角星阴影区域
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw (0,0) rectangle (60,60);
+\fill[gray!25] (0,0) .. controls (22,22) and (38,22) .. (60,0)
+                     .. controls (38,38) and (38,62) .. (60,60)
+                     .. controls (38,38) and (22,38) .. (0,60)
+                     .. controls (22,38) and (22,22) .. (0,0);
+\draw (0,0) .. controls (22,22) and (38,22) .. (60,0);
+\draw (60,0) .. controls (38,38) and (38,62) .. (60,60);
+\draw (60,60) .. controls (38,38) and (22,38) .. (0,60);
+\draw (0,60) .. controls (22,38) and (22,22) .. (0,0);
+\end{tikzpicture}

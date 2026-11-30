@@ -1,0 +1,19 @@
+% 2014 福建卷（文科）第 19 题 三棱锥 A-BCD（AB⊥平面 BCD，CD⊥BD，M 为 AD 中点）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (18,6);
+\coordinate (B) at (18,84);
+\coordinate (C) at (52,104);
+\coordinate (D) at (96,80);
+\coordinate (M) at (57,43);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C);
+\draw (M)--(B);
+\draw (M)--(C);
+\draw[dashed] (B)--(D);
+\draw[dashed] (A)--(M);
+\node[above] at (A){$A$};
+\node[left] at (B){$B$};
+\node[below] at (C){$C$};
+\node[right] at (D){$D$};
+\node[right] at (M){$M$};
+\end{tikzpicture}
