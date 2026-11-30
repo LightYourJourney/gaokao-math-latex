@@ -1,0 +1,27 @@
+% 2017 山东卷（文科）第 21 题 椭圆 C、直线 l、圆 N 与两条切线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-70,0)--(76,0) node[right]{$x$};
+\draw[->] (0,-80)--(0,66) node[above]{$y$};
+% 椭圆 x^2/4+y^2/2=1：rx=56，ry=39.6
+\draw (0,0) ellipse (56 and 39.6);
+% 直线 l（斜率正、过 y 轴上的 M）
+\draw (-30,-33)--(34,37.4) node[right]{$l$};
+\coordinate (M) at (0,20);
+\coordinate (N) at (0,-20);
+\coordinate (A) at (-46,-12);
+\coordinate (B) at (24,32);
+\fill (M) circle (1.4bp) node[left]{$M$};
+\fill (N) circle (1.4bp) node[right]{$N$};
+\fill (A) circle (1.3bp) node[left]{$A$};
+\fill (B) circle (1.3bp) node[above right]{$B$};
+% 圆 N：半径 |NO|=20
+\draw (N) circle (20);
+\coordinate (D) at (-8,12);
+\fill (D) circle (1.3bp) node[above left]{$D$};
+% 两条切线 DE、DF
+\draw (D)--(-19,4);
+\draw (D)--(-1,-8);
+\fill (-19,4) circle (1.1bp) node[left]{$E$};
+\fill (-1,-8) circle (1.1bp) node[below right]{$F$};
+\node[below left] at (-3,-3){$O$};
+\end{tikzpicture}

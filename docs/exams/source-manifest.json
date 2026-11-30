@@ -4812,6 +4812,14 @@
         "gk-2017-regular-shandong-science"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b49",
+      "issues": [],
+      "paper_ids": [
+        "gk-2017-regular-shandong-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4821,7 +4829,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "c3664757-782a-4158-84b9-6e8c8c7910eb",
+  "last_transaction_id": "d0e30710-171d-4cb6-8713-0523aa2820a7",
   "papers": [
     {
       "blocked_from": null,
@@ -55046,9 +55054,83 @@
       "title": "2017 年·山东卷·理科",
       "track": "science",
       "year": 2017
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_文科/figures/f2017_shandong_arts_q06_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_文科/figures/f2017_shandong_arts_q13_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_文科/figures/f2017_shandong_arts_q18_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_文科/figures/f2017_shandong_arts_q21_ellipse.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2017_shandong_arts",
+        "id": "gk-2017-regular-shandong-arts",
+        "note": "固定源 2 页 A3 三栏合排，印面 1051、1052，PDF 不附答案。山东卷（文）题号：选择 1—10、填空 11—15、解答 16—21，共 21 题。答案由本库独立推导（等级 D，非官方）。第 8 题茎叶图按 56,62,65,7x,74 与 59,61,67,6y,78 读取（中位数相等 65、均值相等 330 定 x=3,y=5）；第 18 题为截去三棱锥 C1-B1CD1 的四棱柱，用斜棱柱坐标 A1E⊥底面建系；第 21 题由中点弦关系得 |DN|/|m|≤2 定 ∠EDF 最小 60°。原页图共 4 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "山东卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "文科",
+        "variant": "山东文科 2017"
+      },
+      "issue_ids": [
+        "ISSUE-1540",
+        "ISSUE-1541",
+        "ISSUE-1542",
+        "ISSUE-1543"
+      ],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2017-regular-shandong-arts",
+      "production_state": "complete",
+      "project_dir": "2017_山东卷_文科",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2017_数学真题_山东文_答案要点.md",
+        "combined_rendered": "2012/2017_数学真题_山东文_含解析.md",
+        "questions": "2012/2017_数学真题_山东文_试题.md",
+        "solution_body": "2012/2017_数学真题_山东文_解析正文.md"
+      },
+      "source_ids": [
+        "src-fcc15b3bb26f6221a9381670c9d0c623d526574557ba1409d5de6e7a4435ea40"
+      ],
+      "title": "2017 年·山东卷·文科",
+      "track": "arts",
+      "year": 2017
     }
   ],
-  "revision": 12518,
+  "revision": 12534,
   "schema_version": 1,
   "sources": [
     {
@@ -71533,8 +71615,8 @@
       "exam_type": "regular",
       "git_blob_oid": "83dd36ad8ea3007d263d3ba26e1f41130fc22506",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2017-regular-shandong-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2017山东文.pdf",
       "regions": [],
       "source_id": "src-fcc15b3bb26f6221a9381670c9d0c623d526574557ba1409d5de6e7a4435ea40",

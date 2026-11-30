@@ -1,0 +1,37 @@
+% 2017 山东卷（文科）第 18 题 截去三棱锥 C1-B1CD1 后的四棱柱
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (78,0);
+\coordinate (C) at (104,20);
+\coordinate (D) at (26,20);
+\coordinate (A1) at (14,62);
+\coordinate (B1) at (92,62);
+\coordinate (D1) at (40,82);
+\coordinate (O) at (52,10);
+\coordinate (E) at (13,10);
+\coordinate (M) at (39,15);
+% 底面
+\draw (A)--(B)--(C)--(D)--cycle;
+% 侧棱
+\draw (A)--(A1) (B)--(B1) (D)--(D1);
+% 上底（截去 C1 后只需 A1B1、A1D1）
+\draw (A1)--(B1) (A1)--(D1);
+% 截面 B1CD1
+\draw (B1)--(C) (C)--(D1) (D1)--(B1);
+% 辅助线
+\draw[dashed] (O)--(A1);
+\draw[dashed] (E)--(A1);
+\draw[dashed] (M)--(A1);
+\draw[dashed] (A)--(C) (B)--(D);
+\fill (O) circle (1.3bp); \fill (E) circle (1.3bp); \fill (M) circle (1.3bp);
+\node[below left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[above left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[above right] at (D1){$D_1$};
+\node[below right] at (O){$O$};
+\node[left] at (E){$E$};
+\node[below] at (M){$M$};
+\end{tikzpicture}

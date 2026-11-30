@@ -1,0 +1,16 @@
+% 2017 山东卷（文科）第 6 题 程序框图（判断框空白）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,trapezium] (in) at (0,30){输入 $x$};
+\node[draw,diamond,aspect=2.2,minimum width=52bp] (d) at (0,70){};
+\node[draw,minimum width=56bp] (y1) at (0,108){$y=x+2$};
+\node[draw,minimum width=64bp] (y2) at (86,70){$y=\log_2 x$};
+\node[draw,trapezium] (o) at (0,142){输出 $y$};
+\node[draw,rounded corners=3bp] (e) at (0,172){结束};
+\draw[->](s)--(in); \draw[->](in)--(d);
+\draw[->](d)--node[right]{是}(y1);
+\draw[->](d)--node[above]{否}(y2);
+\draw[->](y1)--(o);
+\draw[->](y2)|-(o.east);
+\draw[->](o)--(e);
+\end{tikzpicture}

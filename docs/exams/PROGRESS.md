@@ -1,3 +1,12 @@
+### 2017 山东卷（文科）：phase8-b49 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2017-regular-shandong-arts`，21 题（**选择 1—10、填空 11—15、解答 16—21**）；固定源 `src-fcc15b3b…`，2 页 A3 三栏合排，印面 1051、1052，**PDF 不附答案**。
+- 答案（等级 **D**，独立推导）：1 C；2 A；3 D；4 D；5 B；6 B；7 C；8 A；9 C；10 A；11 $-3$；12 $8$；13 $2+\\frac\\pi2$；14 $6$；15 $y=\\pm\\frac{\\sqrt2}2x$；16 (1) $\\frac15$、(2) $\\frac29$；17 $A=\\frac{3\\pi}4$、$a=\\sqrt{29}$；18 (1)(2) 证明；19 (1) $a_n=2^n$、(2) $b_n=2n+1$、$T_n=5-\\frac{2n+5}{2^n}$；20 (1) $y=3x-9$、(2) $a>0$ 时在 $x=a$ 取极小 $-\\frac{a^3}6-\\sin a$；21 (1) $\\frac{x^2}4+\\frac{y^2}2=1$、(2) $\\angle EDF_{\\min}=60^\\circ$。
+- 复算要点：第 8 题茎叶图按 350 dpi 读为甲 $56,62,65,7x,74$、乙 $59,61,67,6y,78$，中位数相等给 $y=5$（$65$），均值相等（$257+7x=330$）给 $x=3$；第 6 题 $x=4$ 输出 $2=\\log_24$ 说明走「否」支，条件在 $4$ 处为假，只有 $x>4$ 符合；第 17 题由 $bc\\cos A=-6$、$\\frac12bc\\sin A=3$ 相除得 $\\tan A=-1$，$c=2\\sqrt2$，余弦定理得 $a=\\sqrt{29}$；第 19(2) 用 $S_{2n+1}=(2n+1)b_{n+1}$ 得 $b_n=2n+1$；第 21(2) 由中点弦 $k=-\\frac{x_0}{2y_0}$ 得 $\\frac{|DN|}{|m|}=\\frac{2\\sqrt{1+3k^2+k^4}}{1+2k^2}\\leqslant2$，故 $\\sin\\frac{\\angle EDF}2\\geqslant\\frac12$，最小值 $60^\\circ$。
+- **自查纠错**：第 6、18 题两幅 TikZ 首版漏写 `every node/.style` 的闭合花括号，导致 `File ended while scanning use of \\tikz@picture`、四版 BUILD_FAILED；补齐后重建通过。第 8 题茎叶表首版用 `&nbsp;` 占位，被转义成字面文本，改为 `$2\\quad 5$` 数学间距后正常。
+- 图稿：4 幅 TikZ（第 6 题程序框图、第 13 题三视图、第 18 题截角四棱柱、第 21 题椭圆与圆）。
+- 验收：四版 5/19/7/12 页（共 43 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，43 页 pass 344；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **737 卷 / 775 来源 / 583 批次**，complete **619**、blocked 118，未绑定 **39**；revision 12534。
+
 ### 2017 山东卷（理科）：phase8-b48 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2017-regular-shandong-science`，21 题（**选择 1—10、填空 11—15、解答 16—21**）；固定源 `src-5447eebd…`，2 页 A3 三栏合排，印面 1049、1050，**PDF 不附答案**。
 - 答案（等级 **D**，独立推导）：1 D；2 A；3 B；4 C；5 C；6 D；7 B；8 C；9 A；10 B；11 $4$；12 $\\frac{2\\sqrt3}3$；13 $2+\\frac\\pi2$；14 $y=\\pm\\frac{\\sqrt2}2x$；15 ①④；16 (1) $\\omega=2$、(2) 最小 $-\\frac32$；17 (1) $30^\\circ$、(2) $60^\\circ$；18 (1) $\\frac5{18}$、(2) 分布 $\\frac1{42},\\frac5{21},\\frac{10}{21},\\frac5{21},\\frac1{42}$、$EX=2$；19 (1) $x_n=2^{n-1}$、(2) $T_n=(2n-1)2^{n-1}+\\frac12$；20 (1) $y=2\\pi x-\\pi^2-2$、(2) $a\\le0$ 增无极值，$a>0$ 在 $x=\\ln a$ 取极小 $a(2\\ln a-2-(\\ln a)^2-\\sin\\ln a-\\cos\\ln a)$；21 (1) $\\frac{x^2}2+y^2=1$、(2) $\\angle SOT_{\\max}=60^\\circ$、$k_1=\\pm\\frac{\\sqrt2}2$。
