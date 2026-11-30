@@ -1,0 +1,29 @@
+% 2020 上海卷 第 17 题 边长为 1 的正方形 ABCD 绕棱 BC 旋转成圆柱；A1BCD1 为旋转 pi/2 后的位置
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 上底（可见，整椭圆实线）
+\draw (0,70) ellipse (34 and 9);
+% 下底：前半个（y<0）实线，后半个虚线
+\draw (-34,0) arc[start angle=180, end angle=360, x radius=34, y radius=9];
+\draw[dashed] (34,0) arc[start angle=0, end angle=180, x radius=34, y radius=9];
+% 侧面轮廓
+\draw (-34,70)--(-34,0);
+\draw (34,70)--(34,0);
+% 旋转轴 BC（内部，虚线）
+\draw[dashed] (0,70)--(0,0);
+% 正方形 ABCD：AB 为半径，AD 为母线，CD 在下底面内
+\draw (0,70)--(-30.81,66.20);
+\draw (-30.81,66.20)--(-30.81,-3.80);
+\draw[dashed] (0,0)--(-30.81,-3.80);
+% 旋转后的正方形 A1BCD1
+\draw (0,70)--(14.37,61.84);
+\draw (14.37,61.84)--(14.37,-8.16);
+\draw[dashed] (0,0)--(14.37,-8.16);
+\fill (14.37,61.84) circle (1.3bp);
+\fill (14.37,-8.16) circle (1.3bp);
+\node[above] at (0,72){$B$};
+\node[right] at (1.5,-1){$C$};
+\node[left] at (-32,67){$A$};
+\node[left] at (-33,-3){$D$};
+\node[below right] at (15,60){$A_1$};
+\node[below] at (16,-10){$D_1$};
+\end{tikzpicture}

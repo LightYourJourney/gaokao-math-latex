@@ -1,0 +1,17 @@
+% 2020 上海卷 第 20 题 双曲线 C1（a=2,b=2）、圆 C2（R=2 sqrt2）与曲线 Gamma
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 坐标轴
+\draw[->] (-82,0)--(82,0) node[right]{$x$};
+\draw[->] (0,-62)--(0,62) node[above]{$y$};
+% 渐近线 y=±x（虚线）
+\draw[dashed] (-72,57.6)--(72,-57.6);
+\draw[dashed] (-72,-57.6)--(72,57.6);
+% 圆 C2：x^2+y^2=8（虚线整圆）
+\draw[dashed] (0,0) ellipse (59.40 and 50.91);
+% 双曲线 C1：x^2/4-y^2/4=1，两支
+\draw[domain=-1.25:1.25,samples=161] plot ({21*(2*cosh(\x))},{18*(2*sinh(\x))});
+\draw[domain=-1.25:1.25,samples=161] plot ({-21*(2*cosh(\x))},{18*(2*sinh(\x))});
+% 交点 A（第一象限）
+\fill (51.4,25.5) circle (1.4bp) node[right]{$A$};
+\node[below left] at (-2,-2){$O$};
+\end{tikzpicture}
