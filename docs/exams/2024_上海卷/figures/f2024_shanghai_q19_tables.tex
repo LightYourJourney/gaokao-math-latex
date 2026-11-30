@@ -1,0 +1,28 @@
+% 2024 上海卷 第 19 题 数据表
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=2.5pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 主表
+\draw (0,0) rectangle (460,90);
+\draw (0,30)--(460,30); \draw (0,60)--(460,60);
+\foreach \x in {70,135,200,265,330,395}{ \draw (\x,0)--(\x,90); }
+\node at (35,75){时长};
+\node at (102,75){$[0,0.5)$}; \node at (167,75){$[0.5,1)$};
+\node at (232,75){$[1,1.5)$}; \node at (297,75){$[1.5,2)$};
+\node at (362,75){$[2,2.5)$}; \node at (427,75){合计};
+\node at (35,45){优秀}; \node at (35,15){不优秀};
+\foreach \x/\v in {102/5,167/44,232/42,297/3,362/1,427/95}{ \node at (\x,45){\v}; }
+\foreach \x/\v in {102/134,167/147,232/137,297/40,362/27,427/485}{ \node at (\x,15){\v}; }
+% 合计行
+\draw (0,-30)--(460,-30);
+\node at (35,-45){合计};
+\foreach \x/\v in {102/139,167/191,232/179,297/43,362/28,427/580}{ \node at (\x,-45){\v}; }
+% 2x2 表
+\begin{scope}[shift={(0,-180)}]
+\draw (0,0) rectangle (300,90);
+\draw (0,30)--(300,30); \draw (0,60)--(300,60);
+\foreach \x in {80,190,245}{ \draw (\x,0)--(\x,90); }
+\node at (40,75){时长}; \node at (135,75){$[1,2)$}; \node at (217,75){其他}; \node at (272,75){合计};
+\node at (40,45){优秀}; \node at (40,15){不优秀};
+\node at (135,45){$a$}; \node at (217,45){$b$}; \node at (272,45){$a+b$};
+\node at (135,15){$c$}; \node at (217,15){$d$}; \node at (272,15){$c+d$};
+\end{scope}
+\end{tikzpicture}

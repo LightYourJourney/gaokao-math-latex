@@ -1,0 +1,18 @@
+% 2024 上海卷 第 17 题 正四棱锥
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (100,0);
+\coordinate (C) at (120,35);
+\coordinate (D) at (20,35);
+\coordinate (O) at (60,17.5);
+\coordinate (P) at (60,125);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A); \draw (P)--(B); \draw (P)--(C); \draw (P)--(D);
+\draw[dashed] (A)--(C); \draw[dashed] (B)--(D); \draw[dashed] (P)--(O);
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[above] at (P){$P$};
+\node[below] at (O){$O$};
+\end{tikzpicture}
