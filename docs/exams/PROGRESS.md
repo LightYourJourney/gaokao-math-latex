@@ -1,3 +1,18 @@
+### 2023 上海春季卷：phase8-b38 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2023-spring-shanghai`，21 题（**填空 1—12、单选 13—16、解答 17—21**）；固定源 `src-53b8632b…`，13 页 A4（第 1—3 页试题、第 4—13 页参考答案与解析）。
+- 答案（等级 **B**，源内附参考答案、逐题独立复算）：1 $2$；2 $(1,0)$；3 $[-1,3]$；4 $1$；5 $\frac12$；6 $\frac1{16}$；7 $7$；8 $17$；9 $x=3$；10 $\frac12$；11 $[0,2+\sqrt2]$；12 $\frac{\sqrt{21}}7$；13 B；14 C；15 B；16 C；17 (1) $\frac65$、(2) $2$；18 (1) $\frac{2\sqrt7}7$、(2) $\frac{\sqrt3+3}3$；19 (1) $\frac{2H+R}{HR}$、(2) 第 6 层；20 (1) $\frac12$、(2) $3$、(3) $(\sqrt3,3]$；21 (1) 是、(2) $\frac3{16}$、(3) 证明。
+- 源内冲突：第 17(1) 答案行印 $\frac54$，但同页详解给出 $\tan\angle PMA=\frac{PA}{AM}=\frac{6}{5}$（$AM=\frac12BC=\frac52$），复算亦为 $\frac65$；本库取 $\frac65$，并在简答版说明与索引注记中写明。
+- 复算要点：第 11 题 $z_1=d+c\mathrm i$、$z_2=b+a\mathrm i$ 对应点关于 $y=x$ 对称，两单位圆相交，最小 0（$a=b=0$ 可取）、最大 $2+\sqrt2$，故区间为**闭**的 $[0,2+\sqrt2]$（非开）；第 12 题建系得 $|\frac{\sqrt3}2x+\frac y2|\leqslant|y|\leqslant|z|$，可行域边界 $y=\sqrt3x$ 与 $x^2+2y^2=1$ 交于 $E(\frac{\sqrt7}7,\frac{\sqrt{21}}7)$，$w_{\max}=\frac{\sqrt{21}}7$；第 15 题以「若 $BP$ 与 $AC$ 共面则 $P\in$ 平面 $ABCD$」的反证排除 B 之外的干扰项；第 16 题由 $S_n$ 的二次式排除 A、B、D；第 19(2) $n^{3/2}=\frac{100\sqrt2}9$、$n\approx6.27$，比较 $S(6)\approx0.1595<S(7)\approx0.1599$；第 20(3) 由 $b^2=5m^2-15$ 与 $b^2\leqslant3m^2+3$ 得 $m\leqslant3$。
+- 图稿：3 幅 TikZ（第 14 题 2018—2021 进出口堆叠条形图、第 15 题正方体与动点 $P$、第 17 题三棱锥与截面 $MEF$）。
+- 修复：① 条形图图例原压在 2021 年柱上，右移并延长横轴；② 第 15 题 $P$ 标号与 $B_1$ 重叠，$P$ 移至 $A_1C_1$ 中点并改左下标注；③ 三图统一缩小 15%—28%，把试题从 4 页压回 3 页，消除「第 4 页只剩第 21(3) 两行」的孤页。
+- 验收：四版 3/17/5/13 页（共 38 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，38 页 pass 304；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 全部通过。
+- 全库：manifest **726 卷 / 775 来源 / 572 批次**，complete **608**、blocked 118，未绑定 **50**；revision 12418。
+
+### 2013 安徽卷（文科）：`figure_files` 登记修复与回执重做（2026-11-30）
+- 起因：全库 `source_manifest.py validate` 报 `gk-2013-anhui-arts` 的 `figures/f2013_anhui_arts_q08_graph.tex` 引用次数「规范 Markdown 1，登记 2」，为历史登记与规范源脱节。
+- 处理：`sync-figure-registry --paper gk-2013-anhui-arts --write` 按规范 Markdown 重算为 5 张图并登记（revision 12398）；因 `figure_files` 属 `PROJECTION_FIELDS`，该卷回执随即判 stale（`manifest 投影变化`），故重编四版（5/25/7/19 页，Overfull/Underfull 0）并重做 56 页视觉审查，`phase7-b61` 重新 `FINALIZED`。
+- 结果：`source_manifest.py validate` 恢复通过（此前该错误阻塞全库校验）。
+
 ### 2026 上海春季卷：phase8-b37 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2026-spring-shanghai`，21 题（**填空 1—12、单选 13—16、解答 17—21**）；固定源 `src-8fb7a7d0…`，15 页 A4（第 1—3 页试题、第 4—15 页参考答案与解析），源件自标「回忆版」。
 - 答案（等级 **B**，源内附参考答案、本库逐题复算）：1 $4$；2 $(-2,3)$；3 $2$；4 $\frac35$；5 $18$；6 $2$；7 $6$；8 $1$；9 $3$；10 $-\frac{39}{32}$；11 $\sqrt3$；12 $14.2^\circ$；13 C；14 C；15 A；16 D；17 (1) $9$、(2) $\frac{121}3$、(3) 不独立；18 (1) $45^\circ$、(2) $8$；19 (1) $y=-\sqrt3x+\frac12$、(2) $0<\varphi\le\frac\pi{12}$ 或 $\frac\pi4<\varphi\le\frac{3\pi}4$；20 (1) $\sqrt2$、(2) $\frac{2\sqrt3+3}3$、(3) $(\frac43,2)\cup(2,+\infty)$；21 (1) 不具有、(2) $a=-1,b=0$、(3) 证明。

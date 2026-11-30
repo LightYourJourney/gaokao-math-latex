@@ -1,0 +1,28 @@
+% 2023 上海春季卷 第 14 题 2018—2021 年中国货物进出口总额条形统计图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% 坐标轴：y 轴 0—40（万亿），比例 3.3bp/单位
+\draw[->] (0,0)--(0,-92) node[above]{万亿};
+\draw[->] (0,0)--(285,0) node[right]{年份};
+\foreach \v in {10,20,30,40}{
+  \draw (-2,{-2.15*\v})--(2,{-2.15*\v});
+  \node[left] at (-4,{-2.15*\v}){\v};
+}
+\node[below left] at (0,0){$O$};
+% 四组堆叠条：下段“出口”（深），上段“进口”（浅）
+\foreach \i/\yr/\exp/\imp in {0/2018/16.41/14.09, 1/2019/17.24/14.33, 2/2020/17.93/14.29, 3/2021/21.73/17.37}{
+  \pgfmathsetmacro\x{30+45*\i}
+  \pgfmathsetmacro\hx{2.15*\exp}
+  \pgfmathsetmacro\hi{2.15*\imp}
+  \fill[gray!55] (\x,0) rectangle (\x+22,-\hx);
+  \draw (\x,0) rectangle (\x+22,-\hx) ({\x+22},-\hx) rectangle (\x+22,{-\hx-\hi});
+  \fill[gray!25] (\x,-\hx) rectangle (\x+22,{-\hx-\hi});
+  \node at ({\x+11},{-\hx/2}){\exp};
+  \node at ({\x+11},{-\hx-\hi/2}){\imp};
+  \node at ({\x+11},8){\yr};
+}
+% 图例
+\fill[gray!25] (228,-22) rectangle (243,-29); \draw (228,-22) rectangle (243,-29);
+\node[right] at (245,-25.5){进口};
+\fill[gray!55] (228,-42) rectangle (243,-49); \draw (228,-42) rectangle (243,-49);
+\node[right] at (245,-45.5){出口};
+\end{tikzpicture}

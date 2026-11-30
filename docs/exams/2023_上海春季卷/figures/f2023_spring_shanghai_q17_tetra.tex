@@ -1,0 +1,25 @@
+% 2023 上海春季卷 第 17 题 三棱锥 P-ABC，E∈AC，F∈PC，M 为 BC 中点
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp,scale=0.8]
+\coordinate (P) at (45,10);
+\coordinate (A) at (38,72);
+\coordinate (B) at (0,100);
+\coordinate (C) at (125,78);
+\coordinate (M) at (62,89);
+\coordinate (E) at (81,75);
+\coordinate (F) at (78,40);
+\draw (P)--(B)--(C)--(P);
+\draw (P)--(A);
+\draw (M)--(F);
+\draw (E)--(F);
+\draw[dashed] (A)--(B);
+\draw[dashed] (A)--(C);
+\draw[dashed] (A)--(M);
+\draw[dashed] (M)--(E);
+\node[above] at (P){$P$};
+\node[below left] at (A){$A$};
+\node[left] at (B){$B$};
+\node[right] at (C){$C$};
+\node[below] at (M){$M$};
+\node[right] at (E){$E$};
+\node[right] at (F){$F$};
+\end{tikzpicture}

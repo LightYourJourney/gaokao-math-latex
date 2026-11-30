@@ -1,0 +1,26 @@
+% 2023 上海春季卷 第 15 题 正方体 ABCD-A1B1C1D1 与线段 A1C1 上的动点 P
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp,scale=0.72]
+\coordinate (A) at (10,100);
+\coordinate (B) at (78,100);
+\coordinate (C) at (106,80);
+\coordinate (D) at (38,80);
+\coordinate (A1) at (10,36);
+\coordinate (B1) at (78,36);
+\coordinate (C1) at (106,16);
+\coordinate (D1) at (38,16);
+\draw (A)--(B)--(C);
+\draw (A)--(A1)--(B1)--(C1)--(A1);
+\draw (B1)--(B)--(C)--(C1);
+\draw (A1)--(C1);
+\fill (58,26) circle (1.6bp) node[below left]{$P$};
+\draw[dashed] (A)--(D)--(C);
+\draw[dashed] (D)--(D1)--(A1);
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[above right] at (B1){$B_1$};
+\node[above] at (C1){$C_1$};
+\node[above left] at (D1){$D_1$};
+\end{tikzpicture}
