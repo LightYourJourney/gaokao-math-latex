@@ -1,0 +1,43 @@
+% 2014 浙江卷（理科）第 7 题 四候选图象：y=x^a 与 y=log_a x
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% (A) 两条递减曲线，均在 x=0 处取有限值
+\begin{scope}
+\draw[->] (0,0)--(46,0) node[right]{$x$};
+\draw[->] (0,-14)--(0,40) node[above]{$y$};
+\draw[dashed] (0,26)--(46,26); \draw[dashed] (26,-8)--(26,40);
+\node[left] at (-2,26){$1$}; \node[below] at (26,-3){$1$}; \node[below] at (0,0){$O$};
+\draw (0,26) .. controls (8,14) and (18,8) .. (26,0) .. controls (32,-5) and (38,-8) .. (44,-11);
+\draw (0,26) .. controls (5,22) and (14,14) .. (26,2) .. controls (33,-2) and (40,-4) .. (46,-6);
+\node at (23,-24){(A)};
+\end{scope}
+% (B) 递增凹曲线过原点与 (1,1)，递减曲线过 (1,0)
+\begin{scope}[xshift=70bp]
+\draw[->] (0,0)--(46,0) node[right]{$x$};
+\draw[->] (0,-14)--(0,40) node[above]{$y$};
+\draw[dashed] (0,26)--(46,26); \draw[dashed] (26,-8)--(26,40);
+\node[left] at (-2,26){$1$}; \node[below] at (26,-3){$1$}; \node[below] at (0,0){$O$};
+\draw (0,0) .. controls (10,14) and (19,23) .. (26,26) .. controls (34,29) and (40,31) .. (46,33);
+\draw (9,40) .. controls (13,24) and (19,10) .. (26,0) .. controls (32,-5) and (38,-9) .. (44,-12);
+\node at (23,-24){(B)};
+\end{scope}
+% (C) 递增曲线与递增的对数曲线
+\begin{scope}[xshift=140bp]
+\draw[->] (0,0)--(46,0) node[right]{$x$};
+\draw[->] (0,-14)--(0,40) node[above]{$y$};
+\draw[dashed] (0,26)--(46,26); \draw[dashed] (26,-8)--(26,40);
+\node[left] at (-2,26){$1$}; \node[below] at (26,-3){$1$}; \node[below] at (0,0){$O$};
+\draw (0,0) .. controls (12,12) and (20,22) .. (26,26) .. controls (34,31) and (40,34) .. (46,36);
+\draw (8,-14) .. controls (13,-6) and (19,-2) .. (26,0) .. controls (33,3) and (40,5) .. (46,7);
+\node at (23,-24){(C)};
+\end{scope}
+% (D) 递增凹曲线与由 (0,1) 递减的曲线
+\begin{scope}[xshift=210bp]
+\draw[->] (0,0)--(46,0) node[right]{$x$};
+\draw[->] (0,-14)--(0,40) node[above]{$y$};
+\draw[dashed] (0,26)--(46,26); \draw[dashed] (26,-8)--(26,40);
+\node[left] at (-2,26){$1$}; \node[below] at (26,-3){$1$}; \node[below] at (0,0){$O$};
+\draw (0,0) .. controls (10,14) and (19,23) .. (26,26) .. controls (34,29) and (40,31) .. (46,33);
+\draw (0,26) .. controls (9,18) and (19,6) .. (26,0) .. controls (32,-5) and (38,-9) .. (44,-12);
+\node at (23,-24){(D)};
+\end{scope}
+\end{tikzpicture}

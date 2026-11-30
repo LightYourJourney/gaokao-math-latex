@@ -1,0 +1,26 @@
+% 2014 浙江卷（理科）第 3 题 三视图（正视图梯形、侧视图 6×3、俯视图 L 形）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 正视图：底 8、高 3，左侧 4 宽斜坡
+\draw (0,0)--(84,0)--(84,32)--(42,32)--cycle;
+\draw (42,0)--(42,32);
+\draw[<->] (0,40)--(42,40) node[midway,above]{$4$};
+\draw[<->] (42,40)--(84,40) node[midway,above]{$4$};
+\draw[<->] (92,0)--(92,32) node[midway,right]{$3$};
+\node at (42,-12){正视图};
+% 侧视图：6×3，竖向分隔
+\begin{scope}[xshift=130bp]
+\draw (0,0) rectangle (64,32);
+\draw (32,0)--(32,32);
+\draw[<->] (0,40)--(32,40) node[midway,above]{$3$};
+\draw[<->] (32,40)--(64,40) node[midway,above]{$3$};
+\draw[<->] (72,0)--(72,32) node[midway,right]{$3$};
+\node at (32,-12){侧视图};
+\end{scope}
+% 俯视图：L 形，左半深 3、右半深 6
+\begin{scope}[xshift=55bp,yshift=-90bp]
+\draw (0,0)--(84,0)--(84,-64)--(42,-64)--(42,-32)--(0,-32)--cycle;
+\draw[<->] (92,0)--(92,-32) node[midway,right]{$3$};
+\draw[<->] (92,-32)--(92,-64) node[midway,right]{$3$};
+\node at (42,-78){俯视图};
+\end{scope}
+\end{tikzpicture}

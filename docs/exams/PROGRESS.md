@@ -1,3 +1,12 @@
+### 2014 浙江卷（理科）：phase8-b46 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2014-regular-zhejiang-science`，22 题（**选择 1—10、填空 11—17、解答 18—22**）；固定源 `src-45ff46ad…`，2 页 A3 三栏合排，印面 927、928，**PDF 不附答案**。
+- 答案（等级 **D**，独立推导）：1 B；2 A；3 D；4 C；5 C；6 C；7 B；8 D；9 A；10 B；11 $6$；12 $\\frac25$；13 $\\left[1,\\frac32\\right]$；14 $60$；15 $(-\\infty,\\sqrt2]$；16 $\\frac{\\sqrt5}2$；17 $\\frac{5\\sqrt3}9$；18 (1) $\\frac\\pi3$、(2) $\\frac{8\\sqrt3+18}{25}$；19 (1) $a_n=2^n,b_n=n(n+1)$、(2)① $S_n=\\frac1{n+1}-2^{-n}$、② $k=4$；20 (1) 证明、(2) $\\frac\\pi6$；21 (1) $P\\left(-\\frac{a^2k}{\\sqrt{a^2k^2+b^2}},\\frac{b^2}{\\sqrt{a^2k^2+b^2}}\\right)$、(2) 证明；22 (1) 分段 $8/4-3a-a^3/3a+2-a^3/4$、(2) $[-2,0]$。
+- 复算要点：第 3 题按「$4\\times6\\times3$ 长方体 + $4\\times3\\times3$ 楔形」逐面求和 $36+24+18+12+6+18+9+15=138$；第 6 题 $f=(x+1)(x+2)(x+3)+k$ 得 $c=6+k\\in(6,9]$；第 8 题用 $|a+b|^2+|a-b|^2=2(|a|^2+|b|^2)$；第 10 题数值 $I_1=1.000000$、$I_2=0.999898$、$I_3=1.968020$；第 11 题 $S:0\\to1\\to4\\to11\\to26\\to57$、$i:1\\to2\\to3\\to4\\to5\\to6$；第 17 题令 $P(20-\\frac{\\sqrt3}2s,0,\\frac s2)$ 得 $\\tan\\theta$ 最大值 $\\frac{5\\sqrt3}9$（数值扫描 0.962250）；第 20 题建系得 $\\cos\\theta=\\frac{\\sqrt3}2$；第 21 题 $t=k^2$ 时 $t=\\frac ba$ 取 $d=a-b$；第 22 题分段解析式经 $a=-2,-0.5,0.2,0.4,0.8,1$ 数值复核一致。
+- **自查纠错**：第 7 题按 350 dpi 读四图定 B——(A)(D) 的递减曲线在 $x=0$ 处取有限值 $1$，与 $\\log_a x$ 在 $0^+$ 趋于 $+\\infty$ 不符；(C) 把 $x^a$ 画成凹而 $a>1$ 时应为凸；(B) 的 $f$ 由原点起增且凹、$g$ 由 $+\\infty$ 递减过 $(1,0)$ 并在 $(a,1)$ 内相交，符合 $0<a<1$。图稿首版把四幅小图的曲线都画在 (A) 面板、程序框图上下颠倒、第 17 题墙面透视失真，均已重绘（程序框图改用 $y=-1\\mathrm{bp}$，第 17 题改为正视墙面 + 视线/投影虚线）。
+- 图稿：6 幅 TikZ（第 3 题三视图、第 7 题四候选图象、第 11 题程序框图、第 17 题墙面射击、第 20 题四棱锥、第 21 题椭圆与切线）。
+- 验收：四版 5/20/7/17 页（共 49 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，49 页 pass 392；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **734 卷 / 775 来源 / 580 批次**，complete **616**、blocked 118，未绑定 **42**；revision 12497。
+
 ### 清理 LaTeX 中间产物与栅格缓存（2026-11-30）
 - 范围：全仓库（`.git`、`gaokaomath-src` 除外）。删除 LaTeX 中间产物 **607** 个（`.aux/.log/.out/.toc/.fls/.xdv/.fdb_latexmk/.bbl/.blg/.nav/.snm/.vrb/.lof/.lot/.bcf/.idx/.ilg/.ind/.dvi/.run.xml`，39.4 MB）；删除 `.work`、`docs/exams/.work` 及各项目 `build/` 下的栅格缓存 **2357** 个（`.png/.jpg/.jpeg`，366.2 MB）；删除 `.DS_Store`、`__pycache__`/`*.pyc`、`*.bak`/`*~`/`*.orig`/`*.swp` 等 **15** 个（0.9 MB）；清理空目录 **822** 个。
 - 保留：全部 **2932** 份 `build/*.pdf`（回执按 sha256 引用）；`docs/exams/2018_上海春季卷/assets/f2018_shanghai_spring_q19_photo.png`（唯一被 dependency_tree 引用的栅格构建输入，该卷题面为实景照片）；仓库根被跟踪的 `q12f.png`。

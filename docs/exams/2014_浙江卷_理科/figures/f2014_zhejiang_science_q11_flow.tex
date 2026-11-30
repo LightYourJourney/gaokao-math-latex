@@ -1,0 +1,14 @@
+% 2014 浙江卷（理科）第 11 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,trapezium] (in) at (0,28){输入 $n$};
+\node[draw,minimum width=64bp] (i) at (0,58){$S=0,\ i=1$};
+\node[draw,minimum width=74bp] (k) at (0,90){$S=2S+i$};
+\node[draw,minimum width=64bp] (n) at (0,120){$i=i+1$};
+\node[draw,diamond,aspect=2.6] (d) at (0,158){$S>n$};
+\node[draw,trapezium] (o) at (0,196){输出 $i$};
+\node[draw,rounded corners=3bp] (e) at (0,226){结束};
+\draw[->](s)--(in); \draw[->](in)--(i); \draw[->](i)--(k); \draw[->](k)--(n); \draw[->](n)--(d);
+\draw[->](d)--node[right]{是}(o); \draw[->](o)--(e);
+\draw[->](d.east)--(66,158)--(66,90)--(k.east); \node at (74,154){否};
+\end{tikzpicture}

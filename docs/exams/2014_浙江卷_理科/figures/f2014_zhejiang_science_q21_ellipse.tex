@@ -1,0 +1,18 @@
+% 2014 浙江卷（理科）第 21 题 椭圆与切线 l、垂线 l1
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-80,0)--(86,0) node[right]{$x$};
+\draw[->] (0,-52)--(0,58) node[above]{$y$};
+\draw (0,0) ellipse (62 and 36);
+\coordinate (P) at (31,31.2);
+\coordinate (Q) at (12.54,37.39);
+% 切线 l
+\draw (-2.0,42.3)--(80.0,14.8) node[right]{$l$};
+% 垂线 l1
+\draw (-18.0,-53.7)--(20.0,59.6) node[above right]{$l_1$};
+% 垂足与直角标记
+\fill (Q) circle (1.3bp);
+\draw[dashed] (P)--(Q);
+\draw (17.28,35.80)--(15.69,31.06)--(10.95,32.65);
+\fill (P) circle (1.5bp) node[above right]{$P$};
+\node[below left] at (-3,-3){$O$};
+\end{tikzpicture}

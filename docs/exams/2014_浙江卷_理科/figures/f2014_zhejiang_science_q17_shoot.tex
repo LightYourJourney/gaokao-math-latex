@@ -1,0 +1,36 @@
+% 2014 浙江卷（理科）第 17 题 墙面射击：B 为 A 在墙面上的垂足，P 在射线 CM 上
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (B) at (0,0);
+\coordinate (C) at (140,0);
+\coordinate (M) at (0,80);
+\coordinate (T) at (140,80);
+\coordinate (A) at (-34,-52);
+\coordinate (P) at (63,44);
+\coordinate (P0) at (63,0);
+% 墙面
+\draw (B)--(C)--(T)--(M)--cycle;
+% 砖缝
+\foreach \y in {20,40,60}{\draw (0,\y)--(140,\y);}
+\foreach \x in {18,42,66,90,114}{\draw (\x,0)--(\x,20);}
+\foreach \x in {30,54,78,102,126}{\draw (\x,20)--(\x,40);}
+\foreach \x in {18,42,66,90,114}{\draw (\x,40)--(\x,60);}
+\foreach \x in {30,54,78,102,126}{\draw (\x,60)--(\x,80);}
+% 射线 CM 与目标点 P
+\draw (C)--(M);
+\fill (P) circle (1.5bp);
+% 视线与投影
+\draw (A)--(B);
+\draw (A)--(P);
+\draw[dashed] (P)--(P0);
+\draw[dashed] (A)--(P0);
+% 直角标记（AB 垂直于墙面底边）
+\draw (5,0)--(5,5)--(0,5);
+% 仰角 theta
+\draw ([shift={(28.2:34)}]A) arc[start angle=28.2, end angle=44.7, radius=34];
+\node at ([shift={(36.4:46)}]A){$\theta$};
+\node[below left] at (B){$B$};
+\node[below right] at (C){$C$};
+\node[above left] at (M){$M$};
+\node[right] at (P){$P$};
+\node[below left] at (A){$A$};
+\end{tikzpicture}
