@@ -1,0 +1,27 @@
+% 2024 天津卷 第 3 题 四幅散点图（(A) 线性最紧密，(B) 竖直散布，(C) 斜向带状，(D) 随机散布）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+\foreach \ox/\oy/\lab in {0/0/(A),110/0/(B),0/82/(C),110/82/(D)}{
+  \begin{scope}[shift={(\ox,\oy)}]
+  \draw[->](0,0)--(0,-64) node[above]{$y$};
+  \draw[->](0,0)--(64,0) node[right]{$x$};
+  \node[below left] at (0,0){$O$};
+  \node at (-16,4){\lab};
+  \end{scope}
+}
+% (A) 近似直线（正相关，最紧密）
+\foreach \px/\py in {10/14,16/20,23/26,29/31,35/36,41/41,47/46,53/51,58/56,44/39}{
+  \fill (0+\px,0-\py) circle (1.7bp);
+}
+% (B) 竖直方向散开，线性关系弱
+\foreach \px/\py in {28/14,36/22,30/34,40/28,26/44,38/40,34/50,42/16,24/24,44/34,32/56,46/46,22/52,48/24,36/8}{
+  \fill (110+\px,0-\py) circle (1.7bp);
+}
+% (C) 斜向带状，中等相关
+\foreach \px/\py in {8/14,14/22,18/18,22/30,26/26,30/36,34/32,38/44,42/40,46/50,50/46,54/56,36/48,24/42,44/52}{
+  \fill (0+\px,82-\py) circle (1.7bp);
+}
+% (D) 随机散布，无明显关系
+\foreach \px/\py in {10/20,18/48,26/26,34/54,42/30,50/44,56/12,14/34,30/10,46/56,22/16,38/42,52/52,6/44,48/6}{
+  \fill (110+\px,82-\py) circle (1.7bp);
+}
+\end{tikzpicture}

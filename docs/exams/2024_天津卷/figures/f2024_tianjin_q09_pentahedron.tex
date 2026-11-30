@@ -1,0 +1,23 @@
+% 2024 天津卷 第 9 题 五面体（棱 AD∥BE∥CF，两两距离 1）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,70);
+\coordinate (B) at (30,86);
+\coordinate (C) at (72,74);
+\coordinate (D) at (12,34);
+\coordinate (E) at (36,46);
+\coordinate (F) at (64,6);
+\draw (A)--(B)--(C);
+\draw (D)--(E)--(F);
+\draw (A)--(D); \draw (B)--(E); \draw (C)--(F);
+\draw (A)--(C);
+\draw[dashed] (A)--(B);
+\draw (D)--(F);
+\draw[dashed] (D)--(E);
+\draw (E)--(F);
+\node[left] at (A){$A$};
+\node[right] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[above right] at (E){$E$};
+\node[right] at (F){$F$};
+\end{tikzpicture}
