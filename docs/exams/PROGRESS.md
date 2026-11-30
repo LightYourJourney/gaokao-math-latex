@@ -5,7 +5,7 @@
 - **自查纠错**：第 13 题题面系数为 $3\sin\alpha$（非 $\sqrt3$），按 $3\sin\alpha-\cos\alpha=\sqrt{10}$ 取等得 $\sin\alpha=\frac{3\sqrt{10}}{10}$，$\cos2\beta=\frac45$；第 22(2)② 上界题面为 $\frac2a-\frac{e-a}{6e^2}$（初读误作 $\frac1a+\frac2e-\cdots$），已按原图更正；第 8 题初版仅比较 $\alpha,\beta$，补入 $\gamma$ 的法向量与 $L$ 的下界估计。
 - 图稿：4 幅 TikZ（第 5 题三视图、第 8 题正三棱柱、第 19 题两个直角梯形、第 21 题椭圆）。
 - 验收：四版 6/28/8/21 页（共 63 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，63 页 pass 504；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
-- 全库：manifest **754 卷 / 775 来源 / 600 批次**，complete **636**、blocked 118，未绑定 **22**；revision 12681。
+- 全库：manifest **754 卷 / 775 来源 / 600 批次**，complete **636**、blocked 118，未绑定 **22**；revision 12685。
 
 ### 2022 天津卷：phase8-b65 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2022-tianjin`，20 题（**选择 1—9、填空 10—15、解答 16—20**，满分 150）；固定源 `src-1de42ad6…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
