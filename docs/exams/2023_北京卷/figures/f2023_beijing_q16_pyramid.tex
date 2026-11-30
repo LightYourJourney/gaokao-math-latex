@@ -1,0 +1,16 @@
+% 2023 北京卷 第 16 题 三棱锥
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (100,0);
+\coordinate (B) at (0,0);
+\coordinate (C) at (0,60);
+\coordinate (P) at (100,90);
+\draw (A)--(B)--(C)--cycle;
+\draw (P)--(A);
+\draw (P)--(B);
+\draw (P)--(C);
+\draw (A)--(C);
+\node[below] at (A){$A$};
+\node[below left] at (B){$B$};
+\node[left] at (C){$C$};
+\node[above] at (P){$P$};
+\end{tikzpicture}

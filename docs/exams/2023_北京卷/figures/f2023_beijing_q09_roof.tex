@@ -1,0 +1,19 @@
+% 2023 北京卷 第 9 题 坡屋顶五面体
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (-110,0);
+\coordinate (B) at (110,0);
+\coordinate (C) at (105,45);
+\coordinate (D) at (-105,45);
+\coordinate (E) at (-30,95);
+\coordinate (F) at (30,95);
+\draw (A)--(B)--(C)--(F)--(E)--(D)--cycle;
+\draw (E)--(A);
+\draw (F)--(B);
+\draw[dashed] (D)--(C);
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[above left] at (E){$E$};
+\node[above right] at (F){$F$};
+\end{tikzpicture}

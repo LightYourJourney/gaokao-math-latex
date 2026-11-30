@@ -4956,6 +4956,14 @@
         "gk-2022-zhejiang"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b67",
+      "issues": [],
+      "paper_ids": [
+        "gk-2023-beijing"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4965,7 +4973,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "351a981e-e321-4eec-add7-f8636c2d5143",
+  "last_transaction_id": "2ff4082c-b1c6-4eb3-a9d2-dd13f9af5136",
   "papers": [
     {
       "blocked_from": null,
@@ -56437,9 +56445,74 @@
       "title": "2022 年·浙江卷",
       "track": "none",
       "year": 2022
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2023_北京卷/figures/f2023_beijing_q09_roof.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2023_北京卷/figures/f2023_beijing_q16_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2023_北京卷/figures/f2023_beijing_q18_table.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2023_gaokao_beijing",
+        "id": "gk-2023-beijing",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—10（40 分）、填空 11—15（25 分）、解答 16—21（13+14+13+15+15+15=85 分），满分 150。原页图共 3 幅（第 9 题坡屋顶、第 16 题三棱锥、第 18 题价格变化表），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "北京卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "不分文理",
+        "variant": "北京卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2023-beijing",
+      "production_state": "complete",
+      "project_dir": "2023_北京卷",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2023/2023_数学真题_北京_答案要点.md",
+        "combined_rendered": "2023/2023_数学真题_北京_含解析.md",
+        "questions": "2023/2023_数学真题_北京_试题.md",
+        "solution_body": "2023/2023_数学真题_北京_解析正文.md"
+      },
+      "source_ids": [
+        "src-ca30c11d622593a2090be0188dc2dcb94b3af45160d32183a1d6decc2e58c0a3"
+      ],
+      "title": "2023 年·北京卷",
+      "track": "none",
+      "year": 2023
     }
   ],
-  "revision": 12685,
+  "revision": 12690,
   "schema_version": 1,
   "sources": [
     {
@@ -74556,8 +74629,8 @@
       "exam_type": "regular",
       "git_blob_oid": "3abf358b9557c1801a30e621a5d4c79f25be9b70",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2023-beijing",
+      "paper_relation": "canonical",
       "raw_paper_name": "2023北京.pdf",
       "regions": [],
       "source_id": "src-ca30c11d622593a2090be0188dc2dcb94b3af45160d32183a1d6decc2e58c0a3",
