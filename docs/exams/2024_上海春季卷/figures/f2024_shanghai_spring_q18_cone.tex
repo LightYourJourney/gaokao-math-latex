@@ -1,0 +1,21 @@
+% 2024 上海春季卷 第 18 题 圆锥 PA、PB、PC 三条母线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (P) at (52,86);
+\coordinate (O) at (52,18);
+% 底面椭圆：前半个实线、后半个虚线
+\draw (0,18) arc[start angle=180, end angle=360, x radius=52, y radius=14];
+\draw[dashed] (0,18) arc[start angle=180, end angle=0, x radius=52, y radius=14];
+% 母线
+\draw (P)--(0,18);
+\draw (P)--(104,18);
+\draw (P)--(52,4);
+% 底面直径 BC 与轴 PO（均为内部，虚线）
+\draw[dashed] (0,18)--(104,18);
+\draw[dashed] (52,86)--(52,18);
+\fill (52,4) circle (1.4bp);
+\node[above] at (P){$P$};
+\node[left] at (0,18){$B$};
+\node[right] at (104,18){$C$};
+\node[below] at (52,2){$A$};
+\node[below left] at (52,17){$O$};
+\end{tikzpicture}
