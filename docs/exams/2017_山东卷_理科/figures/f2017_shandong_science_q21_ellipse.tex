@@ -1,0 +1,26 @@
+% 2017 山东卷（理科）第 21 题 椭圆 E、直线 l 与圆 M 的两条切线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-80,0)--(86,0) node[right]{$x$};
+\draw[->] (0,-52)--(0,74) node[above]{$y$};
+% 椭圆 x^2/2+y^2=1：rx=60，ry=42
+\draw (0,0) ellipse (60 and 42);
+% 直线 l 与弦 AB
+\draw (-22,-6)--(30,14.4) node[right]{$l$};
+\coordinate (A) at (-20.2,0.2);
+\coordinate (B) at (26.4,12.3);
+\fill (A) circle (1.3bp) node[below left]{$A$};
+\fill (B) circle (1.3bp) node[above right]{$B$};
+% C、M 与圆
+\coordinate (C) at (42,29.4);
+\coordinate (M) at (60,42);
+\draw (M) circle (17.1);
+\fill (C) circle (1.3bp) node[left]{$C$};
+\fill (M) circle (1.3bp) node[right]{$M$};
+\draw (0,0)--(M);
+% 两条切线 OS、OT，切点 S、T
+\draw (0,0)--(47.2,53.3);
+\draw (0,0)--(66.3,26.1);
+\fill (47.2,53.3) circle (1.2bp) node[above left]{$S$};
+\fill (66.3,26.1) circle (1.2bp) node[below right]{$T$};
+\node[below left] at (-3,-3){$O$};
+\end{tikzpicture}

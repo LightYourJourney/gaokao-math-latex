@@ -1,0 +1,19 @@
+% 2017 山东卷（理科）第 19 题 折线 P1P2...Pn+1 与所围面积
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-6,0)--(120,0) node[right]{$x$};
+\draw[->] (0,-6)--(0,86) node[above]{$y$};
+\node[below left] at (0,0){$O$};
+\coordinate (P1) at (14,20);
+\coordinate (P2) at (40,40);
+\coordinate (P3) at (78,60);
+\coordinate (P4) at (112,80);
+\draw (P1)--(P2)--(P3)--(P4);
+\foreach \p/\lab in {P1/P_1,P2/P_2,P3/P_3,P4/P_4}{
+  \fill (\p) circle (1.3bp);
+  \node[above left] at (\p){$\lab$};
+}
+\draw[dashed] (P1)--(14,0) node[below]{$x_1$};
+\draw[dashed] (P2)--(40,0) node[below]{$x_2$};
+\draw[dashed] (P3)--(78,0) node[below]{$x_3$};
+\draw[dashed] (P4)--(112,0) node[below]{$x_4$};
+\end{tikzpicture}

@@ -4804,6 +4804,14 @@
         "gk-2014-regular-jiangxi-science"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b48",
+      "issues": [],
+      "paper_ids": [
+        "gk-2017-regular-shandong-science"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4813,7 +4821,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "0609d96c-5f1b-4cf8-bd7c-0c689d1b8290",
+  "last_transaction_id": "c3664757-782a-4158-84b9-6e8c8c7910eb",
   "papers": [
     {
       "blocked_from": null,
@@ -54965,9 +54973,82 @@
       "title": "2014 年·江西卷·理科",
       "track": "science",
       "year": 2014
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_理科/figures/f2017_shandong_science_q06_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_理科/figures/f2017_shandong_science_q13_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_理科/figures/f2017_shandong_science_q17_cylinder.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_理科/figures/f2017_shandong_science_q19_polyline.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_山东卷_理科/figures/f2017_shandong_science_q21_ellipse.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2017_shandong_science",
+        "id": "gk-2017-regular-shandong-science",
+        "note": "固定源 2 页 A3 三栏合排，印面 1049、1050，PDF 不附答案。山东卷（理）题号：选择 1—10、填空 11—15、解答 16—21，共 21 题。答案由本库独立推导（等级 D，非官方）。第 6 题程序框图为素数判定（b²>x 输出 a=1、可被 b 整除输出 a=0），第 13 题为长方体 2×1×1 与两个四分之一圆柱拼接，第 17 题为矩形绕 AB 旋转 120° 的扇形柱，第 21 题按 k1k2=√2/4 与 |MC|:|AB|=2:3 求解。原页图共 5 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "山东卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "理科",
+        "variant": "山东理科 2017"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2017-regular-shandong-science",
+      "production_state": "complete",
+      "project_dir": "2017_山东卷_理科",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2017_数学真题_山东理_答案要点.md",
+        "combined_rendered": "2012/2017_数学真题_山东理_含解析.md",
+        "questions": "2012/2017_数学真题_山东理_试题.md",
+        "solution_body": "2012/2017_数学真题_山东理_解析正文.md"
+      },
+      "source_ids": [
+        "src-5447eebd761b236246a8eff678b660903e8867747e7b9136b34ebd42a9d8a75f"
+      ],
+      "title": "2017 年·山东卷·理科",
+      "track": "science",
+      "year": 2017
     }
   ],
-  "revision": 12508,
+  "revision": 12518,
   "schema_version": 1,
   "sources": [
     {
@@ -71476,8 +71557,8 @@
       "exam_type": "regular",
       "git_blob_oid": "d27d63ec4297fd075ce5f165a4d6db8995a9f6d1",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2017-regular-shandong-science",
+      "paper_relation": "canonical",
       "raw_paper_name": "2017山东理.pdf",
       "regions": [],
       "source_id": "src-5447eebd761b236246a8eff678b660903e8867747e7b9136b34ebd42a9d8a75f",

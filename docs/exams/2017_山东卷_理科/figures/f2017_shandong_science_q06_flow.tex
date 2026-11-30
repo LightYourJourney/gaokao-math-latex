@@ -1,0 +1,23 @@
+% 2017 山东卷（理科）第 6 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,trapezium] (in) at (0,30){输入正整数 $x$};
+\node[draw,minimum width=40bp] (b) at (0,60){$b=2$};
+\node[draw,diamond,aspect=2.4] (d1) at (0,96){$b^2>x$};
+\node[draw,minimum width=40bp] (a1) at (80,132){$a=1$};
+\node[draw,diamond,aspect=2.6] (d2) at (0,142){$x$ 能被 $b$ 整除};
+\node[draw,minimum width=40bp] (a0) at (0,180){$a=0$};
+\node[draw,trapezium] (o) at (0,214){输出 $a$};
+\node[draw,rounded corners=3bp] (e) at (0,244){结束};
+\draw[->](s)--(in); \draw[->](in)--(b); \draw[->](b)--(d1);
+\draw[->](d1)--node[above]{是}(a1);
+\draw[->](d1)--node[right]{否}(d2);
+\draw[->](d2)--node[right]{是}(a0);
+\draw[->](a1)|-(o.east);
+\draw[->](a0)--(o);
+\draw[->](o)--(e);
+% 否：b=b+1 后回到 b^2>x
+\node[draw,minimum width=48bp] (inc) at (-70,142){$b=b+1$};
+\draw[->](d2.west)--node[above]{否}(inc.east);
+\draw[->](inc.north)--(-70,96)--(d1.west);
+\end{tikzpicture}

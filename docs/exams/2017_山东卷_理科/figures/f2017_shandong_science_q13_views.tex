@@ -1,0 +1,32 @@
+% 2017 山东卷（理科）第 13 题 三视图（长方体 + 两个四分之一圆柱）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 正视图：1+2+1 宽、1 高
+\draw (0,0) rectangle (80,20);
+\draw (20,0)--(20,20);
+\draw (60,0)--(60,20);
+\draw[<->] (0,-10)--(20,-10) node[midway,below]{$1$};
+\draw[<->] (20,-10)--(60,-10) node[midway,below]{$2$};
+\draw[<->] (60,-10)--(80,-10) node[midway,below]{$1$};
+\draw[<->] (88,0)--(88,20) node[midway,right]{$1$};
+\node at (40,-26){正视图（主视图）};
+% 侧视图：1×1
+\begin{scope}[xshift=125bp]
+\draw (0,0) rectangle (20,20);
+\draw[<->] (0,-10)--(20,-10) node[midway,below]{$1$};
+\draw[<->] (28,0)--(28,20) node[midway,right]{$1$};
+\node at (10,-26){侧视图（左视图）};
+\end{scope}
+% 俯视图：左四分之一圆 + 2×1 矩形 + 右四分之一圆
+\begin{scope}[yshift=-95bp]
+\draw (0,0)--(80,0);
+\draw (20,0)--(20,20);
+\draw (60,0)--(60,20);
+\draw (20,20)--(60,20);
+\draw (20,20) arc[start angle=90, end angle=180, radius=20];
+\draw (60,20) arc[start angle=90, end angle=0, radius=20];
+\draw[<->] (0,32)--(20,32) node[midway,above]{$1$};
+\draw[<->] (20,-12)--(60,-12) node[midway,below]{$2$};
+\draw[<->] (60,32)--(80,32) node[midway,above]{$1$};
+\node at (40,-26){俯视图};
+\end{scope}
+\end{tikzpicture}

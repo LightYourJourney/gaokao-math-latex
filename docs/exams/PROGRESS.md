@@ -1,3 +1,12 @@
+### 2017 山东卷（理科）：phase8-b48 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2017-regular-shandong-science`，21 题（**选择 1—10、填空 11—15、解答 16—21**）；固定源 `src-5447eebd…`，2 页 A3 三栏合排，印面 1049、1050，**PDF 不附答案**。
+- 答案（等级 **D**，独立推导）：1 D；2 A；3 B；4 C；5 C；6 D；7 B；8 C；9 A；10 B；11 $4$；12 $\\frac{2\\sqrt3}3$；13 $2+\\frac\\pi2$；14 $y=\\pm\\frac{\\sqrt2}2x$；15 ①④；16 (1) $\\omega=2$、(2) 最小 $-\\frac32$；17 (1) $30^\\circ$、(2) $60^\\circ$；18 (1) $\\frac5{18}$、(2) 分布 $\\frac1{42},\\frac5{21},\\frac{10}{21},\\frac5{21},\\frac1{42}$、$EX=2$；19 (1) $x_n=2^{n-1}$、(2) $T_n=(2n-1)2^{n-1}+\\frac12$；20 (1) $y=2\\pi x-\\pi^2-2$、(2) $a\\le0$ 增无极值，$a>0$ 在 $x=\\ln a$ 取极小 $a(2\\ln a-2-(\\ln a)^2-\\sin\\ln a-\\cos\\ln a)$；21 (1) $\\frac{x^2}2+y^2=1$、(2) $\\angle SOT_{\\max}=60^\\circ$、$k_1=\\pm\\frac{\\sqrt2}2$。
+- 复算要点：第 7 题由 $\\frac b{2^a}<b<1<\\log_2(a+b)$ 与 $\\log_2(a+b)<\\log_2(2a)=1+\\log_2a<2a=a+\\frac1b$ 定序；第 10 题用 $f''>0$（凸）分三段讨论，端点值 $f(0)=1-m$、$f(1)=m(m-3)$ 给出 $(0,1]\\cup[3,+\\infty)$，并以数值扫描复核（$m=0.5,1$ 各 1 根；$1.2\\sim2$ 无根；$m=3,4,10$ 各 1 根）；第 19(2) $T_n=(2n-1)2^{n-1}+\\frac12$，$n=1$ 给 $\\frac32$ 与梯形面积一致；第 20(2) $h'=2(x-\\sin x)(\\mathrm e^x-a)$；第 21(2) $(|AB|/|OC|)^2=2(4u^2+5u+1)/(4u^2+4u+1)$ 在 $u=\\tan^2\\theta=\\frac12$ 取最大值 $\\frac94$，$t=1+\\frac23\\cdot\\frac32=2$，$\\sin\\alpha=\\frac12$。
+- **自查纠错**：第 18(1) 解析首版把人数枚举写成一句长句，导致解析版 Overfull 8.43pt，已改写为两句并重建（四版 log 复归 0）；第 17 题点 $P$ 首版画在 $30^\\circ$ 处与 $C$ 标签重叠，移绘至 $55^\\circ$ 并改标签方位。
+- 图稿：5 幅 TikZ（第 6 题程序框图、第 13 题三视图、第 17 题扇形柱、第 19 题折线、第 21 题椭圆与圆）。
+- 验收：四版 5/21/7/15 页（共 48 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，48 页 pass 384；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **736 卷 / 775 来源 / 582 批次**，complete **618**、blocked 118，未绑定 **40**；revision 12518。
+
 ### 2014 湖北卷（理科）：转录可行性核查（未登记，2026-11-30）
 - 对象：`普通高考/2014/2014湖北理.pdf`（`src-1342a86e…`），22 题（选择 1—10、填空 11—16、解答 17—22），印面 881、882，无卷内答案。**本卷本轮未登记、未入库**，manifest 不变。
 - 已独立解出 21 题（等级 D）：1 A；2 C；3 C；4 B；6 C；7 D；8 B；9 A；11 $\\pm3$；12 $2$；13 $495$；14 (1) $\\sqrt x$、(2) $x$；15 $4$；16 $(\\sqrt3,1)$；17 (1) $4$℃、(2) $10<t<18$；18 (1) $a_n=2$ 或 $4n-2$、(2) $n_{\\min}=41$；19 (1) 证明、(2) $\\lambda=1\\pm\\frac{\\sqrt2}2$；20 (1) $0.9477$、(2) 装 2 台；22 (1) 增 $(0,\\mathrm e)$、减 $(\\mathrm e,+\\infty)$、(2) 最大 $3^\\pi$、最小 $3^\\mathrm e$、(3) $3^{\\mathrm e}<\\mathrm e^3<\\pi^{\\mathrm e}<\\mathrm e^\\pi<\\pi^3<3^\\pi$（数值 19.81<20.09<22.46<23.14<31.01<31.54）。

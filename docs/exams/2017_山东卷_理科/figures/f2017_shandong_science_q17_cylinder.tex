@@ -1,0 +1,34 @@
+% 2017 山东卷（理科）第 17 题 圆柱的一部分（120° 扇形柱）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 底面椭圆中心 B(55,18)，顶面中心 A(55,88)
+\coordinate (A) at (55,88);
+\coordinate (B) at (55,18);
+% 极角位置：0° = C/D，120° = E/F，60° = G，30° = P
+\coordinate (C) at (100,18);
+\coordinate (D) at (100,88);
+\coordinate (E) at (32.5,28.4);
+\coordinate (F) at (32.5,98.4);
+\coordinate (G) at (77.5,98.4);
+\coordinate (P) at (80.8,27.8);
+% 底面扇形
+\draw (B)--(C);
+\draw (B)--(E);
+\draw (C) arc[start angle=0, end angle=120, x radius=45, y radius=12];
+% 顶面扇形
+\draw (A)--(D);
+\draw (A)--(F);
+\draw (D) arc[start angle=0, end angle=120, x radius=45, y radius=12];
+% 母线
+\draw (C)--(D);
+\draw (E)--(F);
+% G、P
+\fill (G) circle (1.2bp); \fill (P) circle (1.2bp);
+\node[above right] at (G){$G$};
+\node[below left] at (P){$P$};
+\node[above] at (A){$A$};
+\node[below] at (54,16){$B$};
+\node[right] at (C){$C$};
+\node[right] at (D){$D$};
+\node[left] at (E){$E$};
+\node[left] at (F){$F$};
+\end{tikzpicture}
