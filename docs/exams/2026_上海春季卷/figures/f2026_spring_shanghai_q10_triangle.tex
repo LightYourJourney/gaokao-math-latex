@@ -1,0 +1,19 @@
+% 2026 上海春季卷 第 10 题 D、E 三等分 BC 的三角形示意图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (35,-4);
+\coordinate (B) at (0,52);
+\coordinate (D) at (23,52);
+\coordinate (E) at (47,52);
+\coordinate (C) at (70,52);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(D); \draw (A)--(E);
+% 等长记号：BD、DE、EC 各加一道短竖线
+\draw (11.5,49.5)--(11.5,54.5);
+\draw (35,49.5)--(35,54.5);
+\draw (58.5,49.5)--(58.5,54.5);
+\node[above] at (A){$A$};
+\node[left] at (B){$B$};
+\node[below] at (D){$D$};
+\node[below] at (E){$E$};
+\node[right] at (C){$C$};
+\end{tikzpicture}

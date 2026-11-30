@@ -1,0 +1,49 @@
+% 2026 上海春季卷 第 15 题 平移对称后的四个候选图象
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% ---- (A) 直线型 ----
+\begin{scope}[shift={(0,0)}]
+\draw[->](-10,0)--(44,0) node[right]{$x$};
+\draw[->](0,30)--(0,-30) node[above]{$y$};
+\draw (-2,-18)--(2,-18); \node[left] at (-3,-18){$1$};
+\draw (-2,18)--(2,18); \node[left] at (-3,18){$-1$};
+\node[below left] at (29,2){$1$}; \node[below left] at (0,0){$O$};
+\draw (0,-9)--(30,-27); \draw (0,9)--(30,27); \draw (30,-27)--(30,27);
+\node at (-15,-6){(A)};
+\end{scope}
+% ---- (B) 强凸弧型 ----
+\begin{scope}[shift={(105,0)}]
+\draw[->](-10,0)--(44,0) node[right]{$x$};
+\draw[->](0,30)--(0,-30) node[above]{$y$};
+\draw (-2,-18)--(2,-18); \node[left] at (-3,-18){$1$};
+\draw (-2,18)--(2,18); \node[left] at (-3,18){$-1$};
+\node[below left] at (29,2){$1$}; \node[below left] at (0,0){$O$};
+\draw[domain=0:30,samples=50] plot ({\x},{-24.3+21.6*(1-\x/30)^2});
+\draw[domain=0:30,samples=50] plot ({\x},{24.3-21.6*(1-\x/30)^2});
+\draw (30,-24.3)--(30,24.3);
+\node at (-15,-6){(B)};
+\end{scope}
+% ---- (C) 反向凸弧型 ----
+\begin{scope}[shift={(0,100)}]
+\draw[->](-10,0)--(44,0) node[right]{$x$};
+\draw[->](0,30)--(0,-30) node[above]{$y$};
+\draw (-2,-18)--(2,-18); \node[left] at (-3,-18){$1$};
+\draw (-2,18)--(2,18); \node[left] at (-3,18){$-1$};
+\node[below left] at (29,2){$1$}; \node[below left] at (0,0){$O$};
+\draw[domain=0:30,samples=50] plot ({\x},{-9-18*(\x/30)^2});
+\draw[domain=0:30,samples=50] plot ({\x},{9+18*(\x/30)^2});
+\draw (30,-27)--(30,27);
+\node at (-15,-6){(C)};
+\end{scope}
+% ---- (D) 缓凸弧型 ----
+\begin{scope}[shift={(105,100)}]
+\draw[->](-10,0)--(44,0) node[right]{$x$};
+\draw[->](0,30)--(0,-30) node[above]{$y$};
+\draw (-2,-18)--(2,-18); \node[left] at (-3,-18){$1$};
+\draw (-2,18)--(2,18); \node[left] at (-3,18){$-1$};
+\node[below left] at (29,2){$1$}; \node[below left] at (0,0){$O$};
+\draw[domain=0:30,samples=50] plot ({\x},{-25.2+18.9*(1-\x/30)^3});
+\draw[domain=0:30,samples=50] plot ({\x},{25.2-18.9*(1-\x/30)^3});
+\draw (30,-25.2)--(30,25.2);
+\node at (-15,-6){(D)};
+\end{scope}
+\end{tikzpicture}

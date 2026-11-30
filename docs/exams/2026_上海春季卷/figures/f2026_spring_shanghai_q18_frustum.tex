@@ -1,0 +1,24 @@
+% 2026 上海春季卷 第 18 题 正四棱台 ABCD-A1B1C1D1
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,60);
+\coordinate (B) at (58,60);
+\coordinate (C) at (84,42);
+\coordinate (D) at (26,42);
+\coordinate (A1) at (16,26);
+\coordinate (B1) at (54,26);
+\coordinate (C1) at (72,14);
+\coordinate (D1) at (34,14);
+\draw (A)--(B)--(C);
+\draw (A)--(D);
+\draw (A)--(A1); \draw (B)--(B1); \draw (C)--(C1); \draw (D)--(D1);
+\draw (A1)--(B1)--(C1)--(D1)--cycle;
+\draw[dashed] (D)--(C);
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[below right] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above left] at (D1){$D_1$};
+\end{tikzpicture}

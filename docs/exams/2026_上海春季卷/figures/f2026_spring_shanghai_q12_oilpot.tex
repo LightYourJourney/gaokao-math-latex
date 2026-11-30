@@ -1,0 +1,26 @@
+% 2026 上海春季卷 第 12 题 油壶示意图与轴截面
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{8pt}{9.6pt}\selectfont},line width=0.6bp]
+% ---- 左：油壶 ----
+\draw (0,0) ellipse (22 and 6);
+\draw (7,0) ellipse (15 and 4.2);
+\draw (0,0)--(0,64); \draw (44,0)--(44,64);
+\draw (0,64) .. controls (0,70) and (44,70) .. (44,64);
+\draw[dashed] (0,64) .. controls (0,58) and (44,58) .. (44,64);
+\draw (0,22) .. controls (-17,20) and (-17,10) .. (0,8);
+\draw (-3,8)--(-3,10);
+% ---- 箭头 ----
+\draw[->] (58,32)--(84,32);
+% ---- 右：轴截面 ----
+\draw (96,0) rectangle (121.6,64);
+\draw (96,15.6)--(121.6,15.6);
+\draw[<->] (90,15.6)--(90,64);
+\node[rotate=90,above] at (78,39.8){$12.1\,\mathrm{cm}$};
+\draw[<->] (96,72)--(121.6,72);
+\node[below] at (108.8,74){$6.4\,\mathrm{cm}$};
+% 壶嘴：自壶壁 (121.6,25.2) 向右下 30°
+\draw (121.6,25.2)--(168,52);
+\node at (130,16.4){$30^\circ$};
+\node[rotate=-30] at (157,37){$13.4\,\mathrm{cm}$};
+\draw[<->] (176,52)--(176,64);
+\node[right] at (177,58){$3\,\mathrm{cm}$};
+\end{tikzpicture}
