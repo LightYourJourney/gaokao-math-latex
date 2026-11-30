@@ -4916,6 +4916,14 @@
         "gk-2021-tianjin"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b62",
+      "issues": [],
+      "paper_ids": [
+        "gk-2021-regular-zhejiang"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4925,7 +4933,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "3bb49b29-1c24-4552-8629-4e8f9a3cae92",
+  "last_transaction_id": "1204f427-170f-4d1f-b554-60ac4beeea46",
   "papers": [
     {
       "blocked_from": null,
@@ -56056,9 +56064,86 @@
       "title": "2021 年·天津卷",
       "track": "none",
       "year": 2021
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2021_浙江卷/figures/f2021_zhejiang_q04_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_浙江卷/figures/f2021_zhejiang_q06_cube.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_浙江卷/figures/f2021_zhejiang_q07_graph.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_浙江卷/figures/f2021_zhejiang_q11_xian.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_浙江卷/figures/f2021_zhejiang_q19_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_浙江卷/figures/f2021_zhejiang_q21_parabola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2021_gaokao_zhejiang",
+        "id": "gk-2021-regular-zhejiang",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—10（40 分）、填空 11—17（11—14 各 4 分、15—17 各 6 分，共 36 分）、解答 18—22（14+15+15+15+15=74 分），满分 150。原页图共 6 幅（第 4 题三视图、第 6 题正方体、第 7 题函数图象、第 11 题赵爽弦图、第 19 题四棱锥、第 21 题抛物线），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "浙江卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "不分文理",
+        "variant": "浙江卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2021-regular-zhejiang",
+      "production_state": "complete",
+      "project_dir": "2021_浙江卷",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2021/2021_数学真题_浙江_答案要点.md",
+        "combined_rendered": "2021/2021_数学真题_浙江_含解析.md",
+        "questions": "2021/2021_数学真题_浙江_试题.md",
+        "solution_body": "2021/2021_数学真题_浙江_解析正文.md"
+      },
+      "source_ids": [
+        "src-dcdb6602d0933fed4ff5af719a6fa04132d331f5a9dc99916c238f3ff8fead7b"
+      ],
+      "title": "2021 年·浙江卷",
+      "track": "none",
+      "year": 2021
     }
   ],
-  "revision": 12635,
+  "revision": 12645,
   "schema_version": 1,
   "sources": [
     {
@@ -73791,8 +73876,8 @@
       "exam_type": "regular",
       "git_blob_oid": "6eaa4467044e08aacde2fbcecf7e502748cd4397",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2021-regular-zhejiang",
+      "paper_relation": "canonical",
       "raw_paper_name": "2021浙江.pdf",
       "regions": [],
       "source_id": "src-dcdb6602d0933fed4ff5af719a6fa04132d331f5a9dc99916c238f3ff8fead7b",

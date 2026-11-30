@@ -1,0 +1,34 @@
+% 2021 浙江卷 第 6 题 正方体与中点 M、N
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (80,0);
+\coordinate (C) at (105,22);
+\coordinate (D) at (25,22);
+\coordinate (A1) at (0,80);
+\coordinate (B1) at (80,80);
+\coordinate (C1) at (105,102);
+\coordinate (D1) at (25,102);
+\coordinate (M) at (12.5,51);
+\coordinate (N) at (65,51);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(A1)--(B1)--(C1)--(D1)--(A1);
+\draw (B)--(B1);
+\draw (C)--(C1);
+\draw (B1)--(C1);
+\draw (D1)--(C1);
+\draw[dashed] (A1)--(D);
+\draw[dashed] (D1)--(B);
+\draw (M)--(N);
+\fill (M) circle (1.4bp);
+\fill (N) circle (1.4bp);
+\node[below left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above] at (D1){$D_1$};
+\node[left] at (M){$M$};
+\node[right] at (N){$N$};
+\end{tikzpicture}

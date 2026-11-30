@@ -1,0 +1,28 @@
+% 2021 浙江卷 第 19 题 四棱锥 P-ABCD
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (-15,18);
+\coordinate (B) at (0,0);
+\coordinate (C) at (85,0);
+\coordinate (D) at (70,18);
+\coordinate (P) at (40,78);
+\coordinate (M) at (42.5,0);
+\coordinate (N) at (62.5,39);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A);
+\draw (P)--(B);
+\draw (P)--(C);
+\draw[dashed] (P)--(D);
+\draw[dashed] (A)--(C);
+\draw (P)--(M);
+\draw (D)--(M);
+\draw (A)--(N);
+\fill (M) circle (1.3bp);
+\fill (N) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[below left] at (B){$B$};
+\node[below right] at (C){$C$};
+\node[right] at (D){$D$};
+\node[above] at (P){$P$};
+\node[below] at (M){$M$};
+\node[right] at (N){$N$};
+\end{tikzpicture}

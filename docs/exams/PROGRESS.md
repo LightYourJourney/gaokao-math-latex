@@ -1,3 +1,12 @@
+### 2021 浙江卷：phase8-b62 转录与四版封账（2026-12-01；`closed`）
+- 对象：`gk-2021-regular-zhejiang`，22 题（**选择 1—10、填空 11—17、解答 18—22**，满分 150）；固定源 `src-dcdb6602…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
+- 答案：1 D；2 C；3 B；4 A；5 B；6 A；7 A；8 C；9 C；10 A；11 $25$；12 $2$；13 $5$、$10$；14 $2\\sqrt{13}$、$\\frac{2\\sqrt{39}}{13}$；15 $1$、$\\frac89$；16 $\\frac{2\\sqrt5}5$、$\\frac{\\sqrt5}5$；17 $\\frac{16}{37}$；18 (1) $\\pi$、(2) $1+\\frac{\\sqrt2}2$；19 (1) 证明、(2) $\\frac{\\sqrt{15}}6$；20 (1) $a_n=-\\frac{3^{n+1}}{4^n}$、(2) $[-3,1]$；21 (1) $y^2=4x$、(2) $(-\\infty,-7-4\\sqrt3]\\cup[-(7-4\\sqrt3),0)\\cup(0,+\\infty)$；22 (1) 单调区间、(2) $(1,\\mathrm e^2]$、(3) 证明。
+- 复算要点：第 21(2) 令 $A=(u^2,2u),B=(v^2,2v)$，$uv=-1$，$N(-t/2,0)$，得 $|x_P-x_N||x_Q-x_N|=\\frac{(2-t)^2}{4(u^2-u+1)(v^2-v+1)}$、$|x_R-x_N|=\\frac{|2+t|}{2|u+v-1|}$，化为 $(2+t)A_0=\\pm(2-t)B_0$，截距 $x_1=(A_0-B_0)/(A_0+B_0)$ 与 $x_2=1/x_1$，值域合并得上述区间；第 22(2) 令 $t=b/\\ln a$，$h(t)=t(1-\\ln t)+\\mathrm e^2$，$h(t)<0\\iff t>\\mathrm e^2$，得 $a\\le\\mathrm e^2$；第 22(3) 用 $x_1<2\\mathrm e^2/b$ 与 $f(\\ln b+\\mathrm e^2/b)<0$ 得 $x_2>\\ln b+\\mathrm e^2/b$。
+- **自查纠错**：第 8 题乘积公式一行过长触发 Overfull 42.5pt，拆为两行；第 21 题图初版 $B$ 坐标与 $l$ 的交点计算不符，重取 $t=-3$ 的一组交点并重绘；第 21(2) 首版只给出 $(-\\infty,-7-4\\sqrt3]\\cup(0,+\\infty)$，复核 $x_2=1/x_1$ 分支后补入 $[-(7-4\\sqrt3),0)$。
+- 图稿：6 幅 TikZ（第 4 题三视图、第 6 题正方体、第 7 题函数图象、第 11 题赵爽弦图、第 19 题四棱锥、第 21 题抛物线）。
+- 验收：四版 5/25/7/19 页（共 56 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，56 页 pass 448；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **750 卷 / 775 来源 / 596 批次**，complete **632**、blocked 118，未绑定 **26**；revision 12645。
+
 ### 2021 天津卷：phase8-b61 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2021-tianjin`，20 题（**选择 1—9、填空 10—15、解答 16—20**，满分 150）；固定源 `src-bd4a979b…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
 - 答案：1 C；2 A；3 B；4 D；5 D；6 B；7 C；8 A；9 A；10 $4-\\mathrm i$；11 $160$；12 $\\sqrt3$；13 $2\\sqrt2$；14 $\\frac13$、$\\frac7{27}$；15 $1$、$\\frac{11}{20}$；16 (1) $2\\sqrt2$、(2) $\\frac34$、(3) $\\frac{3\\sqrt{21}-1}{16}$；17 (1) 证明、(2) $\\frac{\\sqrt3}9$、(3) $\\frac13$；18 (1) $\\frac{x^2}5+y^2=1$、(2) $y=x+\\sqrt6$；19 (1) $a_n=2n-1$、$b_n=4^n$、(2)① 公比 $4$、② 证明；20 (1) $y=(a-1)x$、(2) 证明、(3) $b\\in[-\\mathrm e,+\\infty)$。

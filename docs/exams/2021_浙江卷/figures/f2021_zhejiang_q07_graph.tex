@@ -1,0 +1,9 @@
+% 2021 浙江卷 第 7 题 函数图象 y=x^2+sin x
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-70,0)--(70,0) node[below right]{$x$};
+\draw[->] (0,-22)--(0,55) node[above]{$y$};
+\draw[domain=-0.785:0.785,samples=160,smooth] plot ({70*\x},{30*(\x*\x+sin(deg(\x)))});
+\draw (-55,0)--(-55,-2) node[below]{$-\dfrac\pi4$};
+\draw (55,0)--(55,-2) node[below]{$\dfrac\pi4$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}
