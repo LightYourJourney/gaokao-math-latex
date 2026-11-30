@@ -1,0 +1,26 @@
+% 2024 北京卷 第 17 题 四棱锥
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (30,25);
+\coordinate (C) at (80,40);
+\coordinate (D) at (150,15);
+\coordinate (E) at (50,5);
+\coordinate (P) at (50,95);
+\coordinate (F) at (50,50);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A);
+\draw (P)--(B);
+\draw (P)--(C);
+\draw (P)--(D);
+\draw[dashed] (A)--(D);
+\draw[dashed] (P)--(E);
+\fill (E) circle (1.3bp);
+\fill (F) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[left] at (B){$B$};
+\node[right] at (C){$C$};
+\node[right] at (D){$D$};
+\node[above] at (P){$P$};
+\node[below] at (E){$E$};
+\node[right] at (F){$F$};
+\end{tikzpicture}

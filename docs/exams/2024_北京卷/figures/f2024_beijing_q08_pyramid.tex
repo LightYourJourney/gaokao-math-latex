@@ -1,0 +1,19 @@
+% 2024 北京卷 第 8 题 四棱锥
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (100,0);
+\coordinate (C) at (120,45);
+\coordinate (D) at (20,45);
+\coordinate (P) at (60,110);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A);
+\draw (P)--(B);
+\draw (P)--(C);
+\draw (P)--(D);
+\draw[dashed] (A)--(D);
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[above] at (P){$P$};
+\end{tikzpicture}
