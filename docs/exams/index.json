@@ -29527,6 +29527,51 @@
       "track": "普通高考",
       "variant": "上海春季 2012",
       "year": 2012
+    },
+    {
+      "base": "gk_2014_shanghai_spring",
+      "dir": "2014_上海春季卷",
+      "figures": [
+        "f2014_shanghai_spring_q15_sine.tex",
+        "f2014_shanghai_spring_q24_cone.tex",
+        "f2014_shanghai_spring_q27_tetrahedron.tex",
+        "f2014_shanghai_spring_q29_hyperbola.tex",
+        "f2014_shanghai_spring_q30_triangle.tex"
+      ],
+      "id": "gk-2014-regular-shanghai-spring",
+      "legacy_ids": [],
+      "note": "固定源 10 页 A4：题面第 1—6 页，第 7—10 页为《参考答案》与详解——答案等级 B（来自固定源），逐题与本库独立复算核对。题号：填空 1—12、选择 13—24、解答 25—32，共 32 题；上游为「两考合一」卷（春季高考 150 分 / 学业水平考 120 分，第 30—32 题为附加题），本库按整卷 32 题收录。原页图共 5 幅（第 15 题正弦型曲线、第 24 题圆锥截线、第 27 题三棱锥、第 29 题双曲线与渐近线、第 30 题直角三角形等分线），均以 TikZ 重绘。第 32 题上游排印作「若函数 g(x)=ax³+bx² 时“Z 函数”」，其中「时」为「是」之误植，本库按文意录为「是」并在解析中说明。",
+      "paper": "上海春季卷",
+      "paper_id": "gk-2014-regular-shanghai-spring",
+      "pdf_pages": {
+        "questions": [
+          1,
+          6
+        ],
+        "solutions": [
+          7,
+          10
+        ]
+      },
+      "questions": 32,
+      "structure": {
+        "填空题": [
+          1,
+          12
+        ],
+        "解答题": [
+          25,
+          32
+        ],
+        "选择题": [
+          13,
+          24
+        ]
+      },
+      "title": "2014 年·上海春季卷",
+      "track": "普通高考",
+      "variant": "上海春季 2014",
+      "year": 2014
     }
   ],
   "source_pdf": "../math-gaokao-2017-2026/main.pdf",

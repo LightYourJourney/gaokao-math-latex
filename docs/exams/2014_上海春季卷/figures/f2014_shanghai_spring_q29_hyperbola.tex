@@ -1,0 +1,21 @@
+% 2014 上海春季卷 第 29 题 双曲线、渐近线与 P_n、Q_n
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-112,0)--(120,0) node[below right]{$x$};
+\draw[->] (0,-98)--(0,103) node[above]{$y$};
+% 渐近线
+\draw (-92,-92)--(92,92);
+\draw (-92,92)--(92,-92);
+% 双曲线两支 x^2-y^2=1，按 38bp/单位
+\draw[domain=-2.3:2.3,samples=120,smooth] plot ({38*sqrt(1+\x*\x)},{38*\x});
+\draw[domain=-2.3:2.3,samples=120,smooth] plot ({-38*sqrt(1+\x*\x)},{38*\x});
+% P_n 与 Q_n
+\coordinate (Q) at (55,55);
+\coordinate (P) at (68.1,55);
+\draw (Q)--(P);
+\draw (0,0)--(P);
+\fill (P) circle (1.5bp);
+\fill (Q) circle (1.2bp);
+\node[below left] at (0,0){$O$};
+\node[above left] at (Q){$Q_n$};
+\node[right] at (P){$P_n$};
+\end{tikzpicture}

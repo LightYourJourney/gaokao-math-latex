@@ -1,0 +1,32 @@
+% 2014 上海春季卷 第 24 题 圆锥与过 CD、E 的截面交线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (P) at (0,115);
+\coordinate (A) at (-95,0);
+\coordinate (B) at (95,0);
+\coordinate (C) at (-47.5,26);
+\coordinate (D) at (47.5,-26);
+\coordinate (E) at (47.5,57.5);
+\coordinate (O) at (0,0);
+% 底面椭圆：后半虚线、前半实线
+\draw[dashed] (95,0) arc[start angle=0,end angle=180,x radius=95,y radius=30];
+\draw (-95,0) arc[start angle=180,end angle=360,x radius=95,y radius=30];
+% 母线
+\draw (P)--(A);
+\draw (P)--(B);
+% 底面直径（隐藏）
+\draw[dashed] (A)--(B);
+\draw[dashed] (C)--(D);
+% 截线：抛物线弧 E 到 D
+\draw (E) .. controls (30,42) and (40,-8) .. (D);
+% 辅助线
+\draw[dashed] (E)--(C);
+\fill (E) circle (1.4bp);
+\fill (D) circle (1.4bp);
+\node[above] at (P){$P$};
+\node[below left] at (A){$A$};
+\node[below right] at (B){$B$};
+\node[above left] at (C){$C$};
+\node[below right] at (D){$D$};
+\node[right] at (E){$E$};
+\node[below] at (O){$O$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% 2014 上海春季卷 第 27 题 三棱锥 P-ABC，E、F 分别为 PB、AB 中点
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (P) at (45,125);
+\coordinate (A) at (45,45);
+\coordinate (B) at (0,0);
+\coordinate (C) at (155,28);
+\coordinate (E) at (22.5,62.5);
+\coordinate (F) at (22.5,22.5);
+% 可见棱
+\draw (P)--(B);
+\draw (P)--(C);
+\draw (B)--(C);
+% 隐藏棱
+\draw[dashed] (P)--(A);
+\draw[dashed] (A)--(B);
+\draw[dashed] (A)--(C);
+% 中位线 EF
+\draw (E)--(F);
+\fill (E) circle (1.4bp);
+\fill (F) circle (1.4bp);
+\node[above] at (P){$P$};
+\node[right] at (A){$A$};
+\node[below left] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (E){$E$};
+\node[left] at (F){$F$};
+\end{tikzpicture}

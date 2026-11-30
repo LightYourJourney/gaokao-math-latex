@@ -1,0 +1,28 @@
+% 2014 上海春季卷 第 30 题 直角三角形与 n 等分线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (C) at (190,0);
+\coordinate (B) at (190,120);
+\draw (A)--(C)--(B)--cycle;
+% 直角标记
+\draw (181,0)--(181,9)--(190,9);
+% 等分点、竖线 d_i、连线 l_i 与交点 P_i（n=4，i=1,2,3）
+\foreach \i in {1,2,3}{
+  \coordinate (Bi) at (190,{30*\i});
+  \coordinate (Pi) at ({47.5*\i},{7.5*\i*\i});
+  \draw[line width=0.45bp] ({47.5*\i},0)--({47.5*\i},{30*\i});
+  \draw[line width=0.45bp] (A)--(Bi);
+  \fill (Pi) circle (1.4bp);
+}
+\node[below left] at (A){$A$};
+\node[below] at (47.5,0){$A_1$};
+\node[below] at (95,0){$A_2$};
+\node[below] at (142.5,0){$A_i$};
+\node[below] at (170,0){$\cdots$};
+\node[below right] at (C){$C$};
+\node[right] at (190,30){$B_1$};
+\node[right] at (190,60){$B_2$};
+\node[right] at (190,90){$B_i$};
+\node[right] at (190,120){$B$};
+\node[right] at (190,75){$\vdots$};
+\end{tikzpicture}
