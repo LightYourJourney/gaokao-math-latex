@@ -5,7 +5,7 @@
 - **自查纠错**：第 6 题初版误记系数得 $5/4$，按题面 $2\log_43$ 改为 $2$（C）；第 9 题初版误判④正确，改判仅②正确（A）；第 8 题修正体积分解为两棱柱各高 $3$、$V=2\cdot\frac{9\sqrt3}4\cdot3=\frac{27\sqrt3}2$；第 18(3) 删除占位式并补全求和推导；第 20(2)② 重写为可核验的凸性论证。
 - 图稿：4 幅 TikZ（第 3 题四候选图象、第 4 题频率分布直方图、第 8 题十字歇山顶、第 17 题直三棱柱）。
 - 验收：四版 4/22/6/17 页（共 49 页），Overfull 0、Underfull 0、missing characters 0、 undefined references 0，无豁免；`FINALIZED`，49 页 pass 392；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
-- 全库：manifest **753 卷 / 775 来源 / 599 批次**，complete **635**、blocked 118，未绑定 **23**；revision 12673。
+- 全库：manifest **753 卷 / 775 来源 / 599 批次**，complete **635**、blocked 118，未绑定 **23**；revision 12676。
 
 ### 2022 北京卷：phase8-b64 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2022-beijing`，21 题（**选择 1—10、填空 11—15、解答 16—21**，满分 150）；固定源 `src-7e23ece9…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
