@@ -1,0 +1,44 @@
+% 2014 福建卷（理科）第 4 题 四个候选图象（a=3）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{7.5pt}{9pt}\selectfont},line width=0.6bp]
+% (A) 画成 y=3^x（与 a^{-x} 不符）
+\begin{scope}[shift={(0,0)}]
+\draw[->](-12,0)--(46,0) node[right]{$x$};
+\draw[->](0,26)--(0,-30) node[above]{$y$};
+\node[below left] at (0,0){$O$};
+\draw (30,0)--(30,3); \node[below] at (34,8){$1$};
+\draw[domain=-22:22,samples=40] plot ({\x},{8-2.2*exp(\x/11)});
+\node[above] at (18,-34){$y=a^{-x}$};
+\node at (-8,20){(A)};
+\end{scope}
+% (B) y=x^3
+\begin{scope}[shift={(105,0)}]
+\draw[->](-12,0)--(46,0) node[right]{$x$};
+\draw[->](0,26)--(0,-30) node[above]{$y$};
+\node[below left] at (0,0){$O$};
+\draw (30,0)--(30,-8); \node[below] at (32,4){$1$}; \draw (30,-8) circle(0.8bp);
+\draw[domain=-24:24,samples=50] plot ({\x},{8-0.0016*\x*\x*\x});
+\node[above] at (18,-34){$y=x^{a}$};
+\node at (-8,20){(B)};
+\end{scope}
+% (C) y=(-x)^3 画成递增（错）
+\begin{scope}[shift={(0,92)}]
+\draw[->](-12,0)--(46,0) node[right]{$x$};
+\draw[->](0,26)--(0,-30) node[above]{$y$};
+\node[below left] at (0,0){$O$};
+\draw (30,0)--(30,3); \node[below] at (34,8){$1$};
+\draw[domain=-24:24,samples=50] plot ({\x},{8-0.0016*\x*\x*\x});
+\node[above] at (18,-34){$y=(-x)^{a}$};
+\node at (-8,20){(C)};
+\end{scope}
+% (D) y=log_a(-x) 画成递增（错）
+\begin{scope}[shift={(105,92)}]
+\draw[->](-42,0)--(14,0) node[right]{$x$};
+\draw[->](0,26)--(0,-30) node[above]{$y$};
+\node[below right] at (0,0){$O$};
+\draw (-30,0)--(-30,4); \node[above] at (-30,-2){$-1$};
+\draw (-42,0)--(-42,4);
+\draw[domain=-40:-2,samples=60] plot ({\x},{12+9*ln(-\x/40)});
+\node[above] at (-14,-34){$y=\log_a(-x)$};
+\node at (-8,20){(D)};
+\end{scope}
+\end{tikzpicture}

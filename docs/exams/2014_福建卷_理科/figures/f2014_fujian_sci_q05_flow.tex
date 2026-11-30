@@ -1,0 +1,13 @@
+% 2014 福建卷（理科）第 5 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp,scale=0.86]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,minimum width=70bp] (i) at (0,30){$S=0,\ n=1$};
+\node[draw,minimum width=80bp] (k) at (0,62){$S=S+2^n+n$};
+\node[draw,minimum width=70bp] (n) at (0,92){$n=n+1$};
+\node[draw,diamond,aspect=2.6] (d) at (0,128){$S\geqslant15$};
+\node[draw,trapezium] (o) at (0,166){输出 $S$};
+\node[draw,rounded corners=3bp] (e) at (0,196){结束};
+\draw[->](s)--(i); \draw[->](i)--(k); \draw[->](k)--(n); \draw[->](n)--(d);
+\draw[->](d)--node[right]{是}(o); \draw[->](o)--(e);
+\draw[->](d.east)--(74,128)--(74,62)--(k.east); \node at (82,124){否};
+\end{tikzpicture}

@@ -4756,6 +4756,14 @@
         "gk-2014-regular-fujian-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b42",
+      "issues": [],
+      "paper_ids": [
+        "gk-2014-regular-fujian-science"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4765,7 +4773,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "9ef26ac3-af63-44f6-a4d7-121106eb7e31",
+  "last_transaction_id": "5f189ad3-0821-45ef-a755-6cfdd0aeeb6d",
   "papers": [
     {
       "blocked_from": null,
@@ -54495,9 +54503,82 @@
       "title": "2014 年·福建卷·文科",
       "track": "arts",
       "year": 2014
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2014_福建卷_理科/figures/f2014_fujian_sci_q04_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_福建卷_理科/figures/f2014_fujian_sci_q05_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_福建卷_理科/figures/f2014_fujian_sci_q14_square.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_福建卷_理科/figures/f2014_fujian_sci_q17_fold.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_福建卷_理科/figures/f2014_fujian_sci_q19_hyperbola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2014_fujian_science",
+        "id": "gk-2014-regular-fujian-science",
+        "note": "固定源 2 页 A3 三栏合排，印面 873、874，PDF 不附答案。福建卷（理）题号：选择 1—10、填空 11—15、解答 16—21（21 为三选二，本卷按一个题号内设【A】【B】【C】处理），共 21 题。答案由本库独立推导（等级 D，非官方）。原页图：第 4 题四候选图象、第 5 题程序框图、第 14 题正方形与两曲线、第 17 题折叠后四边形、第 19 题渐近线与直线，共 5 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "福建卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "理科",
+        "variant": "福建理科 2014"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2014-regular-fujian-science",
+      "production_state": "complete",
+      "project_dir": "2014_福建卷_理科",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2014_数学真题_福建理_答案要点.md",
+        "combined_rendered": "2012/2014_数学真题_福建理_含解析.md",
+        "questions": "2012/2014_数学真题_福建理_试题.md",
+        "solution_body": "2012/2014_数学真题_福建理_解析正文.md"
+      },
+      "source_ids": [
+        "src-b047b34743c87d96a4b52deb9360118255ebf970a4e6a841d23677dc190abbce"
+      ],
+      "title": "2014 年·福建卷·理科",
+      "track": "science",
+      "year": 2014
     }
   ],
-  "revision": 12457,
+  "revision": 12466,
   "schema_version": 1,
   "sources": [
     {
@@ -69350,8 +69431,8 @@
       "exam_type": "regular",
       "git_blob_oid": "143fe7327870031139b7a401e4d33a58fc5fd7e2",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2014-regular-fujian-science",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014福建理.pdf",
       "regions": [],
       "source_id": "src-b047b34743c87d96a4b52deb9360118255ebf970a4e6a841d23677dc190abbce",

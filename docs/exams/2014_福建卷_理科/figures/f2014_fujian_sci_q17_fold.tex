@@ -1,0 +1,19 @@
+% 2014 福建卷（理科）第 17 题 折叠后的四边形 ABCD（平面 ABD⊥平面 BCD）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (30,6);
+\coordinate (B) at (10,70);
+\coordinate (D) at (86,80);
+\coordinate (C) at (78,120);
+\coordinate (M) at (58,43);
+\draw (A)--(B)--(D)--(C)--(A);
+\draw (A)--(D);
+\draw (B)--(C);
+\draw (M)--(B);
+\draw (M)--(C);
+\draw[dashed] (B)--(M);
+\node[above] at (A){$A$};
+\node[left] at (B){$B$};
+\node[right] at (D){$D$};
+\node[right] at (C){$C$};
+\node[right] at (M){$M$};
+\end{tikzpicture}

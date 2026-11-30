@@ -1,3 +1,11 @@
+### 2014 福建卷（理科）：phase8-b42 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2014-regular-fujian-science`，21 题（**选择 1—10、填空 11—15、解答 16—21**，其中 21 为三选二，按一个题号内设【A】【B】【C】处理）；固定源 `src-b047b347…`，2 页 A3 三栏合排，印面 873、874，**PDF 不附答案**。
+- 答案（等级 **D**，独立推导）：1 C；2 A；3 C；4 B；5 B；6 A；7 D；8 B；9 C；10 A；11 $1$；12 $2\sqrt3$；13 $160$；14 $1-\frac{2}{\mathrm e^2}$；15 $6$；16 (1) $\frac12$、(2) $T=\pi$、增区间 $[-\frac{3\pi}8+k\pi,\frac\pi8+k\pi]$；17 (2) $\frac{\sqrt6}3$；18 (1)① $\frac12$、② $P(X=20)=P(X=60)=\frac12$、$E=40$、(2) 取 $2$ 个 $20$ 元与 $2$ 个 $40$ 元；19 (1) $\sqrt5$、(2) $\frac{x^2}4-\frac{y^2}{16}=1$；20 (1) $a=2$、极小 $2-2\ln2$、(2)(3) 证明；21【A】$A=\begin{pmatrix}\frac23&-\frac13\\-\frac13&\frac23\end{pmatrix}$、特征值 $1,3$、特征向量 $(1,-1)^{\mathrm T},(1,1)^{\mathrm T}$；【B】$l:2x-y-2a=0$、$C:x^2+y^2=16$、$a\in[-2\sqrt5,2\sqrt5]$；【C】$a=3$、$p^2+q^2+r^2\geqslant3$。
+- 复算要点：第 5 题逐轮追踪 $S=3,9,20$（$n=2,3,4$），$S\geqslant15$ 时输出 $20$；第 6 题 $S_{\triangle OAB}=\frac{|k|}{1+k^2}=\frac12\iff k=\pm1$，故「充分不必要」；第 9 题用 $|PQ|\leqslant|PC_1|+|C_1Q|\leqslant\sqrt2+7$，等号在 $P(0,6+\sqrt2)$、$Q(0,-1)$ 取到；第 14 题阴影为正方形挖去 $y>\mathrm e^x$、$y<\ln x$ 两块（各 $1$），概率 $1-2/\mathrm e^2$（数值积分校对 $0.729329$）；第 15 题穷举 $24$ 个排列得 $6$ 个（已列出全部）；第 19(2) 由 $S_{\triangle OAB}=8$ 得 $m^2=4|4-k^2|$，切线条件给 $m^2=a^2(k^2-4)$，两者相容当且仅当 $k^2>4$ 且 $a^2=4$。
+- 图稿：5 幅 TikZ（第 4 题四候选图象、第 5 题程序框图、第 14 题正方形与两曲线、第 17 题折叠后四边形、第 19 题渐近线与直线）。修复：第 5 题首版节点框宽度不足、文字溢出到框外，改 `minimum width` 并缩至 $0.86$；第 4 题函数名标注压在 $y$ 轴箭头，改为置于各面板上方。
+- 验收：四版 5/20/7/15 页（共 47 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，47 页 pass 376；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **730 卷 / 775 来源 / 576 批次**，complete **612**、blocked 118，未绑定 **46**；revision 12466。
+
 ### 2014 福建卷（文科）：phase8-b41 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2014-regular-fujian-arts`，22 题（**选择 1—12、填空 13—16、解答 17—22**）；固定源 `src-d0001f6f…`，2 页 A3 三栏合排，印面 875、876，**PDF 不附答案**。
 - 答案（等级 **D**，独立推导）：1 A；2 B；3 A；4 B；5 C；6 C；7 D；8 B；9 C；10 D；11 C；12 A；13 $0.18$；14 $1$；15 $2$；16 $201$；17 (1) $a_n=3^{n-1}$、(2) $S_n=\frac{n(n-1)}2$；18 (1) $2$、(2) $T=\pi$、增区间 $\left[-\frac{3\pi}8+k\pi,\frac\pi8+k\pi\right]$；19 (2) $\frac1{12}$；20 (1) 人均 $6400$ 美元、达到中等偏上收入国家标准、(2) $\frac3{10}$；21 (1) $x^2=4y$、(2) $|AB|=\sqrt6$ 不变；22 (1) $a=2$、极小值 $2-2\ln2$、(2)(3) 证明。

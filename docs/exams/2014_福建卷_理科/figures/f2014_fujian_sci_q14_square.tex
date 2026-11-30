@@ -1,0 +1,17 @@
+% 2014 福建卷（理科）第 14 题 边长 e 的正方形，阴影为 y=e^x 与 y=ln x 之间的部分
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 整块涂灰，再挖去左上、右下两块（各为 1 个单位面积）
+\fill[gray!25] (0,0) rectangle (100,100);
+\fill[white] plot[domain=0:1,samples=40] ({36.79*\x},{100-36.79*exp(\x)}) -- (36.79,0) -- (0,0) -- cycle;
+\fill[white] plot[domain=1:2.71828,samples=40] ({36.79*\x},{100-36.79*ln(\x)}) -- (100,100) -- (36.79,100) -- cycle;
+\draw (0,0) rectangle (100,100);
+% y=e^x（x∈[0,1]）
+\draw[domain=0:1,samples=50] plot ({36.79*\x},{100-36.79*exp(\x)});
+% y=ln x（x∈[1,e]）
+\draw[domain=1:2.71828,samples=50] plot ({36.79*\x},{100-36.79*ln(\x)});
+\node[below left] at (0,0){$O$};
+\node[right] at (30,20){$y=\mathrm e^{\,x}$};
+\node[right] at (56,8){$y=\ln x$};
+\node[below] at (100,2){$e$};
+\node[left] at (0,100){$e$};
+\end{tikzpicture}
