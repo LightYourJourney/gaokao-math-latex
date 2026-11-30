@@ -1,0 +1,22 @@
+% 2021 北京卷 第 4 题 四面体三视图
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 正视图
+\begin{scope}
+\draw (0,0)--(50,0)--(0,50)--cycle;
+\draw[<->] (-8,0)--(-8,50) node[midway,left]{$1$};
+\draw[<->] (0,-8)--(50,-8) node[midway,below]{$1$};
+\node at (25,-24){正（主）视图};
+\end{scope}
+% 侧视图
+\begin{scope}[shift={(100,0)}]
+\draw (0,0)--(50,0)--(0,50)--cycle;
+\draw[<->] (0,-8)--(50,-8) node[midway,below]{$1$};
+\node at (25,-24){侧（左）视图};
+\end{scope}
+% 俯视图
+\begin{scope}[shift={(0,-90)}]
+\draw (0,0)--(50,0)--(50,50)--cycle;
+\draw[<->] (0,-8)--(50,-8) node[midway,below]{$1$};
+\node at (25,-24){俯视图};
+\end{scope}
+\end{tikzpicture}

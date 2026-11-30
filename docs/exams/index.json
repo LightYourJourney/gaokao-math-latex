@@ -29734,6 +29734,47 @@
       "track": "普通高考",
       "variant": "上海卷",
       "year": 2021
+    },
+    {
+      "base": "2021_gaokao_beijing",
+      "dir": "2021_北京卷",
+      "figures": [
+        "f2021_beijing_q04_views.tex",
+        "f2021_beijing_q08_cone.tex",
+        "f2021_beijing_q13_vectors.tex",
+        "f2021_beijing_q17_cube.tex"
+      ],
+      "id": "gk-2021-beijing",
+      "legacy_ids": [],
+      "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—10（各 4 分，共 40 分）、填空 11—15（各 5 分，共 25 分）、解答 16—21（13+14+14+15+14+15=85 分），满分 150。原页图共 4 幅（第 4 题三视图、第 8 题圆锥雨量器、第 13 题网格向量、第 17 题正方体），均以 TikZ 重绘。第 16(2) 为“三选一”开放题：条件①不能使三角形存在，条件②、③各自给出唯一三角形与不同中线长，答案并列。",
+      "paper": "北京卷",
+      "paper_id": "gk-2021-beijing",
+      "pdf_pages": {
+        "questions": [
+          1,
+          2
+        ],
+        "solutions": null
+      },
+      "questions": 21,
+      "structure": {
+        "填空题": [
+          11,
+          15
+        ],
+        "解答题": [
+          16,
+          21
+        ],
+        "选择题": [
+          1,
+          10
+        ]
+      },
+      "title": "2021 年·北京卷",
+      "track": "不分文理",
+      "variant": "北京卷",
+      "year": 2021
     }
   ],
   "source_pdf": "../math-gaokao-2017-2026/main.pdf",

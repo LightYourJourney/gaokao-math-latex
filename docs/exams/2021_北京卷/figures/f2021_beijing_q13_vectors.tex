@@ -1,0 +1,13 @@
+% 2021 北京卷 第 13 题 网格中的向量
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 5 x 5 网格，格边长 26bp
+\foreach \i in {0,...,5}{
+  \draw[dashed,gray] (\i*26,0)--(\i*26,130);
+  \draw[dashed,gray] (0,\i*26)--(130,\i*26);
+}
+% 原点 O 在 (2.5,2.5) 格点
+\coordinate (O) at (65,65);
+\draw[->,line width=0.8bp] (O)--++(52,26) node[above left]{$\boldsymbol a$};
+\draw[->,line width=0.8bp] (O)--++(52,-26) node[below left]{$\boldsymbol b$};
+\draw[->,line width=0.8bp] (117,91)--++(0,52) node[right]{$\boldsymbol c$};
+\end{tikzpicture}

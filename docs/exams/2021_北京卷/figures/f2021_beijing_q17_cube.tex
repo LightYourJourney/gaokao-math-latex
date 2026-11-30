@@ -1,0 +1,45 @@
+% 2021 北京卷 第 17 题 正方体与截面
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (80,0);
+\coordinate (C) at (105,22);
+\coordinate (D) at (25,22);
+\coordinate (A1) at (0,85);
+\coordinate (B1) at (80,85);
+\coordinate (C1) at (105,107);
+\coordinate (D1) at (25,107);
+\coordinate (E) at (12.5,96);
+\coordinate (F) at (92.5,96);
+\coordinate (M) at (45,85);
+% 底面与侧面
+\draw (A)--(B)--(C);
+\draw (A)--(A1)--(B1)--(C1)--(D1)--(A1);
+\draw (B)--(B1);
+\draw (C)--(C1);
+\draw (B1)--(C1);
+\draw (D1)--(C1);
+\draw[dashed] (A)--(D)--(C);
+\draw[dashed] (D)--(D1);
+% 截面 CDE 与交点 F
+\draw[dashed] (C)--(E);
+\draw[dashed] (D)--(E);
+\draw (E)--(F);
+\draw[dashed] (C)--(F);
+% 点 M
+\draw[dashed] (M)--(F);
+\draw[dashed] (M)--(C);
+\fill (E) circle (1.4bp);
+\fill (F) circle (1.4bp);
+\fill (M) circle (1.4bp);
+\node[below left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above] at (D1){$D_1$};
+\node[left] at (E){$E$};
+\node[right] at (F){$F$};
+\node[below] at (M){$M$};
+\end{tikzpicture}

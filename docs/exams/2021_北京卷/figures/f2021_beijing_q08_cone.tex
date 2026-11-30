@@ -1,0 +1,16 @@
+% 2021 北京卷 第 8 题 圆锥形雨量器
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 圆锥：上口直径 200（60bp），高 300（90bp），顶点在下
+\draw (0,-95)--(-60,0);
+\draw (0,-95)--(60,0);
+\draw (-60,0) arc[start angle=180,end angle=360,x radius=60,y radius=12];
+\draw[dashed] (60,0) arc[start angle=0,end angle=180,x radius=60,y radius=12];
+% 水面（距底 150 → y=-47.5）
+\draw (-30,-47.5) arc[start angle=180,end angle=360,x radius=30,y radius=6];
+\draw[dashed] (30,-47.5) arc[start angle=0,end angle=180,x radius=30,y radius=6];
+\draw[dashed] (0,-95)--(0,-47.5);
+\node[right] at (4,-70){$150$ mm};
+\draw[<->] (72,0)--(72,-95) node[midway,right]{$300$ mm};
+\draw[<->] (-60,14)--(60,14) node[midway,above]{$200$ mm};
+\node at (0,-110){雨水};
+\end{tikzpicture}
