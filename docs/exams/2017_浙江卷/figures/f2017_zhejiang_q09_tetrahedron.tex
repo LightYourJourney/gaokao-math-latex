@@ -1,0 +1,23 @@
+% 2017 浙江卷 第 9 题 正四面体 D-ABC 与 P、Q、R
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (76,0);
+\coordinate (C) at (38,-30);
+\coordinate (D) at (44,72);
+\coordinate (P) at (38,0);
+\coordinate (Q) at (57,-20);
+\coordinate (R) at (19,-20);
+\draw (A)--(B)--(C)--cycle;
+\draw (D)--(A); \draw (D)--(B); \draw (D)--(C);
+\draw[dashed] (A)--(C);
+\draw (P)--(R); \draw (P)--(Q); \draw (Q)--(R);
+\draw[dashed] (D)--(P); \draw[dashed] (D)--(Q); \draw[dashed] (D)--(R);
+\fill (P) circle (1.3bp); \fill (Q) circle (1.3bp); \fill (R) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[right] at (B){$B$};
+\node[below] at (C){$C$};
+\node[above] at (D){$D$};
+\node[above] at (P){$P$};
+\node[below right] at (Q){$Q$};
+\node[below left] at (R){$R$};
+\end{tikzpicture}

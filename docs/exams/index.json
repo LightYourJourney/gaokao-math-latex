@@ -29315,6 +29315,49 @@
       "track": "文科",
       "variant": "山东文科 2017",
       "year": 2017
+    },
+    {
+      "base": "gk_2017_zhejiang",
+      "dir": "2017_浙江卷",
+      "figures": [
+        "f2017_zhejiang_q03_views.tex",
+        "f2017_zhejiang_q07_graphs.tex",
+        "f2017_zhejiang_q09_tetrahedron.tex",
+        "f2017_zhejiang_q10_quad.tex",
+        "f2017_zhejiang_q19_pyramid.tex",
+        "f2017_zhejiang_q21_parabola.tex"
+      ],
+      "id": "gk-2017-regular-zhejiang",
+      "legacy_ids": [],
+      "note": "固定源 2 页 A3 三栏合排，印面 1059、1060，PDF 不附答案。浙江卷题号：选择 1—10、填空 11—17、解答 18—22，共 22 题。答案由本库独立推导（等级 D，非官方）。第 3 题按三视图还原为「半圆 + 三角形」底面、高 3 的锥体（V=π/2+1）；第 9 题用重心到 PQR 三边距离比较二面角；第 10 题建系算出 I1≈-0.389、I2≈0.669、I3≈-0.911；第 21 题 |PA||PQ|=-x⁴+1.5x²+x+3/16 在 x=1 取 27/16；第 22 题用 φ(t)=t+ln(1+t) 与倒数递推给出两类界。原页图共 6 幅，均以 TikZ 重绘。",
+      "paper": "浙江卷",
+      "paper_id": "gk-2017-regular-zhejiang",
+      "pdf_pages": {
+        "questions": [
+          1,
+          2
+        ],
+        "solutions": null
+      },
+      "questions": 22,
+      "structure": {
+        "填空题": [
+          11,
+          17
+        ],
+        "解答题": [
+          18,
+          22
+        ],
+        "选择题": [
+          1,
+          10
+        ]
+      },
+      "title": "2017 年·浙江卷",
+      "track": "普通高考",
+      "variant": "浙江 2017",
+      "year": 2017
     }
   ],
   "source_pdf": "../math-gaokao-2017-2026/main.pdf",

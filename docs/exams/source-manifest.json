@@ -4820,6 +4820,14 @@
         "gk-2017-regular-shandong-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b50",
+      "issues": [],
+      "paper_ids": [
+        "gk-2017-regular-zhejiang"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4829,7 +4837,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "d0e30710-171d-4cb6-8713-0523aa2820a7",
+  "last_transaction_id": "27c36e54-c742-4ccd-8e08-ef25f87521a8",
   "papers": [
     {
       "blocked_from": null,
@@ -55128,9 +55136,86 @@
       "title": "2017 年·山东卷·文科",
       "track": "arts",
       "year": 2017
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2017_浙江卷/figures/f2017_zhejiang_q03_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_浙江卷/figures/f2017_zhejiang_q07_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_浙江卷/figures/f2017_zhejiang_q09_tetrahedron.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_浙江卷/figures/f2017_zhejiang_q10_quad.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_浙江卷/figures/f2017_zhejiang_q19_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2017_浙江卷/figures/f2017_zhejiang_q21_parabola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2017_zhejiang",
+        "id": "gk-2017-regular-zhejiang",
+        "note": "固定源 2 页 A3 三栏合排，印面 1059、1060，PDF 不附答案。浙江卷题号：选择 1—10、填空 11—17、解答 18—22，共 22 题。答案由本库独立推导（等级 D，非官方）。第 3 题按三视图还原为「半圆 + 三角形」底面、高 3 的锥体（V=π/2+1）；第 9 题用重心到 PQR 三边距离比较二面角；第 10 题建系算出 I1≈-0.389、I2≈0.669、I3≈-0.911；第 21 题 |PA||PQ|=-x⁴+1.5x²+x+3/16 在 x=1 取 27/16；第 22 题用 φ(t)=t+ln(1+t) 与倒数递推给出两类界。原页图共 6 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "浙江卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "普通高考",
+        "variant": "浙江 2017"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2017-regular-zhejiang",
+      "production_state": "complete",
+      "project_dir": "2017_浙江卷",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2017_数学真题_浙江_答案要点.md",
+        "combined_rendered": "2012/2017_数学真题_浙江_含解析.md",
+        "questions": "2012/2017_数学真题_浙江_试题.md",
+        "solution_body": "2012/2017_数学真题_浙江_解析正文.md"
+      },
+      "source_ids": [
+        "src-211cb9c8657a9da4b650c4ddb5f03e5cfda730d4295244a16102a5ea25645cbb"
+      ],
+      "title": "2017 年·浙江卷",
+      "track": "none",
+      "year": 2017
     }
   ],
-  "revision": 12534,
+  "revision": 12544,
   "schema_version": 1,
   "sources": [
     {
@@ -71687,8 +71772,8 @@
       "exam_type": "regular",
       "git_blob_oid": "901355779e5ad94fb7b2ccdf3d7b9ae387535915",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2017-regular-zhejiang",
+      "paper_relation": "canonical",
       "raw_paper_name": "2017浙江.pdf",
       "regions": [],
       "source_id": "src-211cb9c8657a9da4b650c4ddb5f03e5cfda730d4295244a16102a5ea25645cbb",

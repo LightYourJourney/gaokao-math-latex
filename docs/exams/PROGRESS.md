@@ -1,3 +1,12 @@
+### 2017 浙江卷：phase8-b50 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2017-regular-zhejiang`，22 题（**选择 1—10、填空 11—17、解答 18—22**）；固定源 `src-211cb9c8…`，2 页 A3 三栏合排，印面 1059、1060，**PDF 不附答案**。
+- 答案（等级 **D**，独立推导）：1 A；2 B；3 A；4 D；5 B；6 C；7 B；8 A；9 B；10 C；11 $\\frac{3\\sqrt3}2$；12 $a^2+b^2=5$、$ab=2$；13 $a_4=16,a_5=4$；14 面积 $\\frac{\\sqrt{15}}2$、$\\cos\\angle BDC=\\frac{\\sqrt{10}}4$；15 最小 $4$、最大 $2\\sqrt5$；16 $660$；17 $\\left(-\\infty,\\frac92\\right]$；18 (1) $2$、(2) $T=\\pi$、增区间 $\\left[\\frac\\pi6+k\\pi,\\frac{2\\pi}3+k\\pi\\right]$；19 (1) 证明、(2) $\\frac{\\sqrt2}8$；20 $f'=\\mathrm e^{-x}\\left(1-\\frac1{\\sqrt{2x-1}}-x+\\sqrt{2x-1}\\right)$、值域 $\\left[0,\\frac1{2\\sqrt{\\mathrm e}}\\right]$；21 (1) $k\\in(-1,1)$、(2) $\\frac{27}{16}$；22 三问证明。
+- 复算要点：第 3 题按「半圆 + 三角形」底面、高 3 得 $V=\\frac13(\\frac\\pi2+1)\\cdot3=\\frac\\pi2+1$；第 9 题用重心到 $PQ,QR,PR$ 的距离 $0.160<0.333<0.436$ 判二面角大小得 $\\alpha<\\gamma<\\beta$；第 10 题建系算 $I_1\\approx-0.389,I_2\\approx0.669,I_3\\approx-0.911$，得 $I_3<I_1<I_2$；第 17 题 $t=x+\\frac4x\\in[4,5]$，分 $a\\le4$、$4<a\\le\\frac92$、$a>\\frac92$ 讨论；第 21(2) $|PA||PQ|=-x^4+\\frac32x^2+x+\\frac3{16}$，导数 $-(x-1)(2x+1)^2$，$x=1$ 取 $\\frac{27}{16}$（数值扫描 1.6875 复核）。
+- **自查纠错**：第 18(1) 初稿误算为 $-1$，复算 $f(\\frac{2\\pi}3)=-2\\sin\\frac{3\\pi}2=2$，答案要点与解析同步改正；第 3 题三视图首版把正、侧视图画成直角三角形，改为等腰三角形加中线；第 21 题题干与第 10 题解析显示行过长（Overfull 17.5/31.8pt），改写题干并拆分行间公式后四版 log 归零。
+- 图稿：6 幅 TikZ（第 3 题三视图、第 7 题导函数与四候选图象、第 9 题正四面体、第 10 题平面四边形、第 19 题四棱锥、第 21 题抛物线）。
+- 验收：四版 4/19/6/15 页（共 44 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，44 页 pass 352；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **738 卷 / 775 来源 / 584 批次**，complete **620**、blocked 118，未绑定 **38**；revision 12539。
+
 ### 2017 山东卷（文科）：phase8-b49 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2017-regular-shandong-arts`，21 题（**选择 1—10、填空 11—15、解答 16—21**）；固定源 `src-fcc15b3b…`，2 页 A3 三栏合排，印面 1051、1052，**PDF 不附答案**。
 - 答案（等级 **D**，独立推导）：1 C；2 A；3 D；4 D；5 B；6 B；7 C；8 A；9 C；10 A；11 $-3$；12 $8$；13 $2+\\frac\\pi2$；14 $6$；15 $y=\\pm\\frac{\\sqrt2}2x$；16 (1) $\\frac15$、(2) $\\frac29$；17 $A=\\frac{3\\pi}4$、$a=\\sqrt{29}$；18 (1)(2) 证明；19 (1) $a_n=2^n$、(2) $b_n=2n+1$、$T_n=5-\\frac{2n+5}{2^n}$；20 (1) $y=3x-9$、(2) $a>0$ 时在 $x=a$ 取极小 $-\\frac{a^3}6-\\sin a$；21 (1) $\\frac{x^2}4+\\frac{y^2}2=1$、(2) $\\angle EDF_{\\min}=60^\\circ$。

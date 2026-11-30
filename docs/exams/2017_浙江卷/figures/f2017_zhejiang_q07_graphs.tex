@@ -1,0 +1,35 @@
+% 2017 浙江卷 第 7 题 导函数图象与四个候选原函数图象
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 导函数图象（题给）
+\begin{scope}[xshift=40bp,yshift=-8bp]
+\draw[->] (-34,0)--(38,0) node[right]{$x$};
+\draw[->] (0,-26)--(0,30) node[above]{$y$};
+\node[below left] at (-2,-2){$O$};
+\draw (-30,-22) .. controls (-22,-4) and (-14,16) .. (-2,22) .. controls (8,26) and (12,10) .. (14,-6) .. controls (16,-14) and (20,-12) .. (24,2) .. controls (28,14) and (30,22) .. (32,30);
+\end{scope}
+% (A)-(D)
+\foreach \dx/\dy/\tag in {0/-80/(A),90/-80/(B),0/-160/(C),90/-160/(D)}{
+  \begin{scope}[xshift=\dx bp,yshift=\dy bp]
+  \draw[->] (-34,0)--(38,0) node[right]{$x$};
+  \draw[->] (0,-26)--(0,26) node[above]{$y$};
+  \node[below left] at (-2,-2){$O$};
+  \node at (0,-34){\tag};
+  \end{scope}
+}
+% (A) 极大—极小—极大（极小在 y 轴附近）
+\begin{scope}[yshift=-80bp]
+\draw (-30,4) .. controls (-22,12) and (-14,12) .. (-8,4) .. controls (-2,-6) and (4,-6) .. (10,6) .. controls (16,18) and (20,18) .. (24,6) .. controls (28,-6) and (30,-14) .. (32,-20);
+\end{scope}
+% (B) 极小—极大（在 y 轴右侧）—极小
+\begin{scope}[xshift=90bp,yshift=-80bp]
+\draw (-30,-6) .. controls (-24,-14) and (-18,-10) .. (-12,2) .. controls (-6,14) and (2,20) .. (8,16) .. controls (14,12) and (16,0) .. (18,-12) .. controls (20,-22) and (26,-18) .. (32,-2);
+\end{scope}
+% (C) 极大—极小—极大
+\begin{scope}[yshift=-160bp]
+\draw (-32,18) .. controls (-24,8) and (-16,4) .. (-8,-4) .. controls (0,-10) and (4,-2) .. (8,8) .. controls (14,20) and (20,20) .. (26,8) .. controls (30,0) and (32,-6) .. (34,-12);
+\end{scope}
+% (D) 极小—极大（在 y 轴）—极小
+\begin{scope}[xshift=90bp,yshift=-160bp]
+\draw (-32,-18) .. controls (-26,-6) and (-20,0) .. (-14,4) .. controls (-6,10) and (0,14) .. (6,10) .. controls (12,6) and (14,-4) .. (18,-14) .. controls (22,-22) and (28,-18) .. (34,-2);
+\end{scope}
+\end{tikzpicture}

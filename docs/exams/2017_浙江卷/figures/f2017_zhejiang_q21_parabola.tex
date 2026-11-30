@@ -1,0 +1,18 @@
+% 2017 浙江卷 第 21 题 抛物线 x^2=y 与点 A、B、P、Q
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-46,0)--(58,0) node[right]{$x$};
+\draw[->] (0,-16)--(0,58) node[above]{$y$};
+\draw[domain=-45:46,samples=90] plot ({\x},{\x*\x/34});
+\coordinate (A) at (-17,8.5);
+\coordinate (B) at (51,56);
+\coordinate (P) at (20,20);
+\coordinate (Q) at (42,30);
+\fill (A) circle (1.4bp) node[left]{$A$};
+\fill (B) circle (1.4bp) node[right]{$B$};
+\fill (P) circle (1.3bp) node[below right]{$P$};
+\fill (Q) circle (1.3bp) node[right]{$Q$};
+\draw (A)--(P);
+\draw (B)--(Q);
+\draw (P)--(Q);
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}

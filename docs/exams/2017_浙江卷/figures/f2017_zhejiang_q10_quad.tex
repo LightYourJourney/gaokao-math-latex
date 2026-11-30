@@ -1,0 +1,16 @@
+% 2017 浙江卷 第 10 题 平面四边形 ABCD 与交点 O
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (B) at (0,0);
+\coordinate (A) at (0,48);
+\coordinate (C) at (52,0);
+\coordinate (D) at (44,62);
+\coordinate (O) at (19,30);
+\draw (A)--(B)--(C);
+\draw (A)--(D)--(C);
+\draw (A)--(C); \draw (B)--(D);
+\fill (O) circle (1.3bp) node[below right]{$O$};
+\node[left] at (A){$A$};
+\node[below left] at (B){$B$};
+\node[below right] at (C){$C$};
+\node[above right] at (D){$D$};
+\end{tikzpicture}

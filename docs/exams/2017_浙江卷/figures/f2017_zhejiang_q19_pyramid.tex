@@ -1,0 +1,19 @@
+% 2017 浙江卷 第 19 题 四棱锥 P-ABCD（E 为 PD 中点）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (D) at (84,12);
+\coordinate (B) at (30,-16);
+\coordinate (C) at (74,-8);
+\coordinate (P) at (42,60);
+\coordinate (E) at (63,36);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A); \draw (P)--(B); \draw (P)--(C); \draw (P)--(D);
+\draw (C)--(E);
+\fill (E) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[below] at (C){$C$};
+\node[right] at (D){$D$};
+\node[above] at (P){$P$};
+\node[right] at (E){$E$};
+\end{tikzpicture}
