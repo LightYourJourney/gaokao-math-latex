@@ -1,0 +1,29 @@
+% 2022 浙江卷 第 19 题 两个直角梯形构成的空间图形
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (B) at (0,0);
+\coordinate (A) at (115,0);
+\coordinate (C) at (40,28);
+\coordinate (D) at (109,28);
+\coordinate (F) at (20,83);
+\coordinate (E) at (-3,83);
+\coordinate (M) at (56,42);
+\coordinate (N) at (20,14);
+% 底面梯形 ABCD
+\draw (A)--(B)--(C)--(D)--cycle;
+% 侧面梯形 CDEF
+\draw (C)--(F)--(E)--(D);
+% 辅助线
+\draw (B)--(M);
+\draw (F)--(N);
+\draw[dashed] (C)--(N);
+\fill (M) circle (1.3bp);
+\fill (N) circle (1.3bp);
+\node[below left] at (B){$B$};
+\node[below right] at (A){$A$};
+\node[right] at (C){$C$};
+\node[right] at (D){$D$};
+\node[above left] at (E){$E$};
+\node[above right] at (F){$F$};
+\node[right] at (M){$M$};
+\node[below] at (N){$N$};
+\end{tikzpicture}

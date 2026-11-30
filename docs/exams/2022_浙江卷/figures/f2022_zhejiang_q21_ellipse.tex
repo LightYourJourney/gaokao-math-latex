@@ -1,0 +1,24 @@
+% 2022 浙江卷 第 21 题 椭圆与直线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-170,0)--(230,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,180) node[right]{$y$};
+\draw (0,0) ellipse (138.6 and 80);
+% 直线 y=-x/2+3（比例 x:40, y:80）
+\draw (-30,270)--(215,20);
+% 弦 AB 过 Q，斜率 3/16（y=kx+1/2）
+\draw (-160,-12)--(100,68);
+% PA、PB 的延长线
+\draw (-137,-11)--(110,162);
+\draw (74,68)--(200,38);
+\fill (0,80) circle (1.4bp);
+\fill (0,40) circle (1.4bp);
+\fill (-137,-11) circle (1.4bp);
+\fill (74,68) circle (1.4bp);
+\node[left] at (0,80){$P$};
+\node[left] at (0,40){$Q$};
+\node[left] at (-140,-11){$A$};
+\node[above] at (74,68){$B$};
+\node[above] at (100,150){$C$};
+\node[right] at (200,38){$D$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}

@@ -4948,6 +4948,14 @@
         "gk-2022-tianjin"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b66",
+      "issues": [],
+      "paper_ids": [
+        "gk-2022-zhejiang"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4957,7 +4965,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "20046b4c-79d4-4548-ab08-6946a833aeed",
+  "last_transaction_id": "df1e9b9c-761b-4e15-a4c7-68cf1cb6774e",
   "papers": [
     {
       "blocked_from": null,
@@ -56360,9 +56368,78 @@
       "title": "2022 年·天津卷",
       "track": "none",
       "year": 2022
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2022_浙江卷/figures/f2022_zhejiang_q05_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_浙江卷/figures/f2022_zhejiang_q08_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_浙江卷/figures/f2022_zhejiang_q19_solid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_浙江卷/figures/f2022_zhejiang_q21_ellipse.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2022_gaokao_zhejiang",
+        "id": "gk-2022-zhejiang",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—10（40 分）、填空 11—17（36 分，单空 4 分、多空每空 3 分）、解答 18—22（14+15+15+15+15=74 分），满分 150。原页图共 4 幅（第 5 题三视图、第 8 题正三棱柱、第 19 题两个直角梯形、第 21 题椭圆），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "浙江卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "不分文理",
+        "variant": "浙江卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2022-zhejiang",
+      "production_state": "complete",
+      "project_dir": "2022_浙江卷",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2022/2022_数学真题_浙江_答案要点.md",
+        "combined_rendered": "2022/2022_数学真题_浙江_含解析.md",
+        "questions": "2022/2022_数学真题_浙江_试题.md",
+        "solution_body": "2022/2022_数学真题_浙江_解析正文.md"
+      },
+      "source_ids": [
+        "src-923546211e4c8fe70d84f37b4d4b27db7600fca54f80a0bad6d70169b7d30d88"
+      ],
+      "title": "2022 年·浙江卷",
+      "track": "none",
+      "year": 2022
     }
   ],
-  "revision": 12676,
+  "revision": 12681,
   "schema_version": 1,
   "sources": [
     {
@@ -74335,8 +74412,8 @@
       "exam_type": "regular",
       "git_blob_oid": "754cf398b650e7148a5b5cd66118113271d8abb8",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2022-zhejiang",
+      "paper_relation": "canonical",
       "raw_paper_name": "2022浙江.pdf",
       "regions": [],
       "source_id": "src-923546211e4c8fe70d84f37b4d4b27db7600fca54f80a0bad6d70169b7d30d88",
