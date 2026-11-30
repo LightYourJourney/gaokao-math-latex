@@ -1,0 +1,23 @@
+% 2020 浙江卷 第 21 题 椭圆与抛物线
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-66,0)--(72,0) node[below right]{$x$};
+\draw[->] (0,-38)--(0,42) node[above]{$y$};
+% 椭圆 x^2/2+y^2=1（横 55bp、纵 32bp）
+\draw (0,0) ellipse (55 and 32);
+% 抛物线 y^2=2px（p 取使图象经过 A）
+\draw[domain=-32:32,samples=160,smooth] plot ({\x*\x/17.86},{\x});
+% A、B、M 与直线 l
+\coordinate (A) at (35,25);
+\coordinate (B) at (-2.1,-32);
+\coordinate (M) at (10,-13.4);
+\draw (A)--(B);
+\draw (0,0)--(A);
+\draw (0,0)--(M);
+\fill (A) circle (1.5bp);
+\fill (B) circle (1.3bp);
+\fill (M) circle (1.3bp);
+\node[above right] at (A){$A$};
+\node[below left] at (B){$B$};
+\node[right] at (M){$M$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}

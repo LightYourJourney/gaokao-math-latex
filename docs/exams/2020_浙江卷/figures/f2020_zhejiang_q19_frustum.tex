@@ -1,0 +1,29 @@
+% 2020 浙江卷 第 19 题 三棱台 DEF-ABC
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (-62,0);
+\coordinate (B) at (0,-20);
+\coordinate (C) at (72,0);
+\coordinate (D) at (-44,58);
+\coordinate (E) at (0,42);
+\coordinate (F) at (54,60);
+% 可见棱
+\draw (A)--(D);
+\draw (D)--(F)--(C);
+\draw (C)--(B);
+\draw (F)--(E);
+% 隐藏棱
+\draw[dashed] (A)--(B);
+\draw[dashed] (A)--(C);
+\draw[dashed] (B)--(E);
+\draw[dashed] (D)--(E);
+\draw[dashed] (D)--(B);
+\fill (D) circle (1.3bp);
+\fill (E) circle (1.3bp);
+\fill (F) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (D){$D$};
+\node[below right] at (E){$E$};
+\node[right] at (F){$F$};
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+% 2020 浙江卷 第 4 题 四个候选图象
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% (A) y=x cos x + sin x
+\begin{scope}
+\draw[->] (-38,0)--(38,0) node[below right]{$x$};
+\draw[->] (0,-32)--(0,36) node[above]{$y$};
+\draw[dashed] (-30,0)--(-30,28.3);
+\draw[dashed] (30,-28.3)--(30,0);
+\draw[domain=-180:180,samples=220,smooth] plot ({30*(\x/180)},{9*((\x*pi/180)*cos(\x)+sin(\x))});
+\node[below left] at (0,0){$O$};
+\node[below] at (-30,-1){$-\pi$};
+\node[below] at (30,-1){$\pi$};
+\node at (0,-44){(A)};
+\end{scope}
+% (B) 相反数图象
+\begin{scope}[shift={(88,0)}]
+\draw[->] (-38,0)--(38,0) node[below right]{$x$};
+\draw[->] (0,-32)--(0,36) node[above]{$y$};
+\draw[dashed] (-30,0)--(-30,-28.3);
+\draw[dashed] (30,28.3)--(30,0);
+\draw[domain=-180:180,samples=220,smooth] plot ({30*(\x/180)},{-9*((\x*pi/180)*cos(\x)+sin(\x))});
+\node[below right] at (0,0){$O$};
+\node[below] at (-30,-1){$-\pi$};
+\node[below] at (30,-1){$\pi$};
+\node at (0,-44){(B)};
+\end{scope}
+% (C) 偶函数型
+\begin{scope}[shift={(0,-112)}]
+\draw[->] (-38,0)--(38,0) node[below right]{$x$};
+\draw[->] (0,-28)--(0,34) node[above]{$y$};
+\draw[dashed] (-30,-20)--(-30,0);
+\draw[dashed] (30,-20)--(30,0);
+\draw[smooth] plot coordinates {(-30,-20) (-24,-2) (-17,13) (-9,7) (0,0) (9,7) (17,13) (24,-2) (30,-20)};
+\node[below left] at (0,0){$O$};
+\node[below] at (-30,-1){$-\pi$};
+\node[below] at (30,-1){$\pi$};
+\node at (0,-36){(C)};
+\end{scope}
+% (D) 偶函数型
+\begin{scope}[shift={(88,-112)}]
+\draw[->] (-38,0)--(38,0) node[below right]{$x$};
+\draw[->] (0,-28)--(0,34) node[above]{$y$};
+\draw[dashed] (-30,0)--(-30,20);
+\draw[dashed] (30,20)--(30,0);
+\draw[smooth] plot coordinates {(-30,20) (-24,6) (-15,-9) (-7,-4) (0,0) (7,-4) (15,-9) (24,6) (30,20)};
+\node[below left] at (0,0){$O$};
+\node[below] at (-30,-1){$-\pi$};
+\node[below] at (30,-1){$\pi$};
+\node at (0,-36){(D)};
+\end{scope}
+\end{tikzpicture}
