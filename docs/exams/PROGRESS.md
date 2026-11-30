@@ -1,3 +1,12 @@
+### 2022 天津卷：phase8-b65 转录与四版封账（2026-12-01；`closed`）
+- 对象：`gk-2022-tianjin`，20 题（**选择 1—9、填空 10—15、解答 16—20**，满分 150）；固定源 `src-1de42ad6…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
+- 答案：1 A；2 A；3 D；4 B；5 D；6 C；7 D；8 B；9 A；10 $1-5\mathrm i$；11 $15$；12 $2$；13 $\frac1{221}$、$\frac1{17}$；14 $\frac{3\boldsymbol b-\boldsymbol a}2$、$\frac\pi6$；15 $[10,+\infty)$；16 (1) $1$、(2) $\frac{\sqrt{10}}4$、(3) $\frac{\sqrt{10}}8$；17 (1) 证明、(2) $\frac45$、(3) $\frac{\sqrt{10}}{10}$；18 (1) $a_n=2n-1$、$b_n=2^{n-1}$、(2) 证明、(3) $\frac{8[1+(3n-1)4^n]}9$；19 (1) $\frac{\sqrt6}3$、(2) $\frac{x^2}6+\frac{y^2}2=1$；20 (1) $y=(1-a)x+1$、(2) ① $[\sqrt{2\mathrm e},+\infty)$、② 证明。
+- 复算要点：第 6 题 $2\log_43+\log_83=\frac43\log_23$，$\log_32+\log_92=\frac32\log_32$，乘积为 $2$；第 9 题仅②正确，③在 $[-\frac\pi6,\frac\pi3]$ 上值域为 $[-\frac{\sqrt3}4,\frac12]$，④左移得 $\frac12\cos2x$；第 14 题 $4ab\cos\theta=3b^2+a^2\ge2\sqrt3ab$ 得 $\theta\le\frac\pi6$；第 15 题 $a\ge10$ 时 $h$ 的两根均 $\ge3$，连同 $\pm2$ 至少 3 个零点，$a<10$ 时至多 2 个；第 18(3) 奇偶项合并为 $2\sum j4^j$；第 20(2)② 由 $\sin^2x\le x^2$ 与 $\mathrm e^{2x-1}>x^2+x$（分段用凸性与单调性）得 $a^2+b^2>\mathrm e$。
+- **自查纠错**：第 6 题初版误记系数得 $5/4$，按题面 $2\log_43$ 改为 $2$（C）；第 9 题初版误判④正确，改判仅②正确（A）；第 8 题修正体积分解为两棱柱各高 $3$、$V=2\cdot\frac{9\sqrt3}4\cdot3=\frac{27\sqrt3}2$；第 18(3) 删除占位式并补全求和推导；第 20(2)② 重写为可核验的凸性论证。
+- 图稿：4 幅 TikZ（第 3 题四候选图象、第 4 题频率分布直方图、第 8 题十字歇山顶、第 17 题直三棱柱）。
+- 验收：四版 4/22/6/17 页（共 49 页），Overfull 0、Underfull 0、missing characters 0、 undefined references 0，无豁免；`FINALIZED`，49 页 pass 392；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **753 卷 / 775 来源 / 599 批次**，complete **635**、blocked 118，未绑定 **24**；revision 12672。
+
 ### 2022 北京卷：phase8-b64 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2022-beijing`，21 题（**选择 1—10、填空 11—15、解答 16—21**，满分 150）；固定源 `src-7e23ece9…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
 - 答案：1 D；2 B；3 A；4 C；5 C；6 C；7 D；8 B；9 B；10 D；11 $(-\\infty,0)\\cup(0,1]$；12 $-3$；13 $1$、$-\\sqrt2$；14 $0$、$1$；15 ①③④；16 (1) $\\frac\\pi6$、(2) $6+6\\sqrt3$；17 (1) 证明、(2) $\\frac23$；18 (1) $\\frac25$、(2) $\\frac75$、(3) 丙；19 (1) $\\frac{x^2}4+y^2=1$、(2) $k=-4$；20 (1) $y=x$、(2) $g$ 递增、(3) 证明；21 (1) 是 5-连续、不是 6-连续、(2) 证明、(3) 证明。

@@ -1,0 +1,32 @@
+% 2022 天津卷 第 17 题 直三棱柱
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (65,0);
+\coordinate (C) at (22,22);
+\coordinate (A1) at (0,65);
+\coordinate (B1) at (65,65);
+\coordinate (C1) at (22,87);
+\coordinate (D) at (32.5,65);
+\coordinate (E) at (0,32.5);
+\coordinate (F) at (27.25,43.5);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(A1)--(B1)--(C1)--cycle;
+\draw (B)--(B1);
+\draw (C)--(C1);
+\draw (B1)--(C1);
+\draw (A1)--(C1);
+\draw (C)--(D);
+\draw (E)--(F);
+\fill (D) circle (1.3bp);
+\fill (E) circle (1.3bp);
+\fill (F) circle (1.3bp);
+\node[below left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above right] at (D){$D$};
+\node[left] at (E){$E$};
+\node[right] at (F){$F$};
+\end{tikzpicture}

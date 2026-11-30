@@ -4940,6 +4940,14 @@
         "gk-2022-beijing"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b65",
+      "issues": [],
+      "paper_ids": [
+        "gk-2022-tianjin"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4949,7 +4957,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "ca451424-5876-43be-bd67-f686578b5ed9",
+  "last_transaction_id": "8fcb3313-bfbf-471d-8ee5-9fb6b78ffbbe",
   "papers": [
     {
       "blocked_from": null,
@@ -56283,9 +56291,78 @@
       "title": "2022 年·北京卷",
       "track": "none",
       "year": 2022
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2022_天津卷/figures/f2022_tianjin_q03_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_天津卷/figures/f2022_tianjin_q04_histogram.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_天津卷/figures/f2022_tianjin_q08_roof.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_天津卷/figures/f2022_tianjin_q17_prism.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2022_gaokao_tianjin",
+        "id": "gk-2022-tianjin",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—9（45 分）、填空 10—15（30 分）、解答 16—20（14+15+15+15+16=75 分），满分 150。原页图共 4 幅（第 3 题四候选图象、第 4 题频率分布直方图、第 8 题十字歇山顶、第 17 题直三棱柱），均以 TikZ 重绘。第 8 题按两棱柱交叠后公共部分与超出部分等积处理，体积等于单个棱柱。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "天津卷",
+        "structure": {
+          "填空题": [
+            10,
+            15
+          ],
+          "解答题": [
+            16,
+            20
+          ],
+          "选择题": [
+            1,
+            9
+          ]
+        },
+        "track": "不分文理",
+        "variant": "天津卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2022-tianjin",
+      "production_state": "complete",
+      "project_dir": "2022_天津卷",
+      "question_count": 20,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2022/2022_数学真题_天津_答案要点.md",
+        "combined_rendered": "2022/2022_数学真题_天津_含解析.md",
+        "questions": "2022/2022_数学真题_天津_试题.md",
+        "solution_body": "2022/2022_数学真题_天津_解析正文.md"
+      },
+      "source_ids": [
+        "src-1de42ad6ae9b1305a48d70b5e53e6997be73199f169b12274af48dc12fcbde10"
+      ],
+      "title": "2022 年·天津卷",
+      "track": "none",
+      "year": 2022
     }
   ],
-  "revision": 12663,
+  "revision": 12672,
   "schema_version": 1,
   "sources": [
     {
@@ -74186,8 +74263,8 @@
       "exam_type": "regular",
       "git_blob_oid": "31cf72b6a37a3550b0e9c25fa9c26103d044c4fe",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2022-tianjin",
+      "paper_relation": "canonical",
       "raw_paper_name": "2022天津.pdf",
       "regions": [],
       "source_id": "src-1de42ad6ae9b1305a48d70b5e53e6997be73199f169b12274af48dc12fcbde10",

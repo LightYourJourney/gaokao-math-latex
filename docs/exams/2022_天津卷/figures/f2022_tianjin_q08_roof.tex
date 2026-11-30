@@ -1,0 +1,23 @@
+% 2022 天津卷 第 8 题 十字歇山顶示意
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (B) at (0,20);
+\coordinate (C) at (120,20);
+\coordinate (E) at (60,70);
+\coordinate (A) at (40,90);
+\coordinate (D) at (140,90);
+\coordinate (F) at (160,45);
+\coordinate (G) at (-20,45);
+\draw (B)--(C)--(E)--cycle;
+\draw (B)--(G)--(F)--(C);
+\draw (G)--(A)--(D)--(F);
+\draw (A)--(E)--(D);
+\draw[dashed] (B)--(A);
+\draw[dashed] (C)--(D);
+\draw[dashed] (E)--(A);
+\draw[dashed] (E)--(D);
+\node[below left] at (B){$B$};
+\node[below right] at (C){$C$};
+\node[above left] at (E){$E$};
+\node[above] at (A){$A$};
+\node[above] at (D){$D$};
+\end{tikzpicture}

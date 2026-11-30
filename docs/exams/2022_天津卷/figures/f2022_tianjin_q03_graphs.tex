@@ -1,0 +1,43 @@
+% 2022 天津卷 第 3 题 四个候选图象（示意图）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% (A)
+\begin{scope}
+\draw[->] (-55,0)--(55,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,40) node[above]{$y$};
+\draw[smooth] plot coordinates {(-45,-25) (-20,-5) (0,0) (15,-20)};
+\draw[smooth] plot coordinates {(5,35) (20,0) (35,25)};
+\node[below left] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node at (0,-50){(A)};
+\end{scope}
+% (B)
+\begin{scope}[shift={(110,0)}]
+\draw[->] (-55,0)--(55,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,40) node[above]{$y$};
+\draw[smooth] plot coordinates {(-45,25) (-20,0) (-5,-20)};
+\draw[smooth] plot coordinates {(5,30) (20,0) (35,-25)};
+\node[below left] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node at (0,-50){(B)};
+\end{scope}
+% (C)
+\begin{scope}[shift={(0,-100)}]
+\draw[->] (-55,0)--(55,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,40) node[above]{$y$};
+\draw[smooth] plot coordinates {(-45,25) (-20,0) (-5,20)};
+\draw[smooth] plot coordinates {(5,20) (20,0) (35,25)};
+\node[below left] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node at (0,-50){(C)};
+\end{scope}
+% (D)
+\begin{scope}[shift={(110,-100)}]
+\draw[->] (-55,0)--(55,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,40) node[above]{$y$};
+\draw[smooth] plot coordinates {(-45,-25) (-22,0) (-5,-25)};
+\draw[smooth] plot coordinates {(5,25) (22,0) (45,25)};
+\node[below left] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node at (0,-50){(D)};
+\end{scope}
+\end{tikzpicture}
