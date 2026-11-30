@@ -4796,6 +4796,14 @@
         "gk-2014-regular-zhejiang-science"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b47",
+      "issues": [],
+      "paper_ids": [
+        "gk-2014-regular-jiangxi-science"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4805,7 +4813,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "1ddf9f92-97bb-4921-984d-eac83d047de0",
+  "last_transaction_id": "0609d96c-5f1b-4cf8-bd7c-0c689d1b8290",
   "papers": [
     {
       "blocked_from": null,
@@ -54884,9 +54892,82 @@
       "title": "2014 年·浙江卷·理科",
       "track": "science",
       "year": 2014
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2014_江西卷_理科/figures/f2014_jiangxi_science_q05_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_江西卷_理科/figures/f2014_jiangxi_science_q07_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_江西卷_理科/figures/f2014_jiangxi_science_q10_reflect.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_江西卷_理科/figures/f2014_jiangxi_science_q20_pyramid.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_江西卷_理科/figures/f2014_jiangxi_science_q21_hyperbola.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2014_jiangxi_science",
+        "id": "gk-2014-regular-jiangxi-science",
+        "note": "固定源 2 页 A3 三栏合排，印面 891、892，PDF 不附答案。江西卷（理）题号：选择 1—12、填空 13—16、解答 17—22，共 22 题。答案由本库独立推导（等级 D，非官方）。第 10 题为反射路径图形判读，按展开法算得 l1=l2=13、l3=13/3、l4=65/12，据此取 (C)；第 22(3) 结论分 n=2 与 n≥3 两种情形（n=2 时 P(C)=2/3>1/2，n≥3 时 P(C)<1/2），已以 n=2..5 全枚举核对。原页图：第 5 题直观图与四俯视图、第 7 题程序框图、第 10 题长方体与四候选线段、第 20 题四棱锥、第 21 题双曲线，共 5 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "江西卷",
+        "structure": {
+          "填空题": [
+            13,
+            16
+          ],
+          "解答题": [
+            17,
+            22
+          ],
+          "选择题": [
+            1,
+            12
+          ]
+        },
+        "track": "理科",
+        "variant": "江西理科 2014"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2014-regular-jiangxi-science",
+      "production_state": "complete",
+      "project_dir": "2014_江西卷_理科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2014_数学真题_江西理_答案要点.md",
+        "combined_rendered": "2012/2014_数学真题_江西理_含解析.md",
+        "questions": "2012/2014_数学真题_江西理_试题.md",
+        "solution_body": "2012/2014_数学真题_江西理_解析正文.md"
+      },
+      "source_ids": [
+        "src-934ec72fca13772655214be0cc33c33d949df198d98c31d16fb4d394ad338bcd"
+      ],
+      "title": "2014 年·江西卷·理科",
+      "track": "science",
+      "year": 2014
     }
   ],
-  "revision": 12497,
+  "revision": 12508,
   "schema_version": 1,
   "sources": [
     {
@@ -69547,8 +69628,8 @@
       "exam_type": "regular",
       "git_blob_oid": "9cfa957577298b68aa41595b7d04f7cfddae12f1",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2014-regular-jiangxi-science",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014江西理.pdf",
       "regions": [],
       "source_id": "src-934ec72fca13772655214be0cc33c33d949df198d98c31d16fb4d394ad338bcd",

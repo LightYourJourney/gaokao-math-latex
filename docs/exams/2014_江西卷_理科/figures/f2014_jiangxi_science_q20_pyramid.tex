@@ -1,0 +1,17 @@
+% 2014 江西卷（理科）第 20 题 四棱锥 P-ABCD
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (B) at (70,0);
+\coordinate (C) at (95,18);
+\coordinate (D) at (25,18);
+\coordinate (P) at (12,52);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A); \draw (P)--(B); \draw (P)--(C);
+\draw[dashed] (P)--(D);
+\draw[dashed] (A)--(D);
+\node[below] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[above] at (P){$P$};
+\end{tikzpicture}

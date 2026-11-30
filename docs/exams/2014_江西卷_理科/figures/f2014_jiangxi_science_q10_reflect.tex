@@ -1,0 +1,56 @@
+% 2014 江西卷（理科）第 10 题 长方体中的反射与四个候选图形
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 长方体（斜二测）
+\coordinate (A) at (0,0);
+\coordinate (B) at (70,0);
+\coordinate (C) at (95,18);
+\coordinate (D) at (25,18);
+\coordinate (A1) at (0,55);
+\coordinate (B1) at (70,55);
+\coordinate (C1) at (95,73);
+\coordinate (D1) at (25,73);
+\coordinate (E) at (36.2,47.3);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(A1) (B)--(B1) (C)--(C1) (D)--(D1);
+\draw (A1)--(B1)--(C1)--(D1)--cycle;
+\draw[dashed] (A1)--(D1) (D)--(D1) (A)--(D);
+\draw[->] (A)--(E);
+\fill (E) circle (1.3bp);
+\node[below] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above left] at (D){$D$};
+\node[left] at (A1){$A_1$};
+\node[above] at (B1){$B_1$};
+\node[right] at (C1){$C_1$};
+\node[above] at (D1){$D_1$};
+\node[right] at (E){$E$};
+% (A) l1=l2=46, l3=l4=23
+\begin{scope}[xshift=150bp,yshift=-30bp]
+\draw (0,0)--(56,0);
+\draw (8,0)--(8,46); \draw (20,0)--(20,46); \draw (32,0)--(32,23); \draw (44,0)--(44,23);
+\node[above] at (8,46){$l_1$}; \node[above] at (20,46){$l_2$}; \node[above] at (32,23){$l_3$}; \node[above] at (44,23){$l_4$};
+\node at (28,-10){(A)};
+\end{scope}
+% (B) 四段等长
+\begin{scope}[xshift=236bp,yshift=-30bp]
+\draw (0,0)--(56,0);
+\draw (6,0)--(6,46); \draw (18,0)--(18,46); \draw (30,0)--(30,46); \draw (42,0)--(42,46);
+\node[above] at (6,46){$l_1$}; \node[above] at (18,46){$l_2$}; \node[above] at (30,46){$l_3$}; \node[above] at (42,46){$l_4$};
+\node at (28,-10){(B)};
+\end{scope}
+% (C) l1=l2=46, l3=28, l4=35
+\begin{scope}[xshift=150bp,yshift=-96bp]
+\draw (0,0)--(56,0);
+\draw (6,0)--(6,46); \draw (18,0)--(18,46); \draw (30,0)--(30,28); \draw (42,0)--(42,35);
+\node[above] at (6,46){$l_1$}; \node[above] at (18,46){$l_2$}; \node[above] at (30,28){$l_3$}; \node[above] at (42,35){$l_4$};
+\node at (28,-10){(C)};
+\end{scope}
+% (D) l1=l2=46, l3=28, l4=19
+\begin{scope}[xshift=236bp,yshift=-96bp]
+\draw (0,0)--(56,0);
+\draw (6,0)--(6,46); \draw (18,0)--(18,46); \draw (30,0)--(30,28); \draw (42,0)--(42,19);
+\node[above] at (6,46){$l_1$}; \node[above] at (18,46){$l_2$}; \node[above] at (30,28){$l_3$}; \node[above] at (42,19){$l_4$};
+\node at (28,-10){(D)};
+\end{scope}
+\end{tikzpicture}

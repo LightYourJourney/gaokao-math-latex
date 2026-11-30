@@ -1,0 +1,22 @@
+% 2014 江西卷（理科）第 21 题 双曲线、渐近线、A、B、F
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-70,0)--(78,0) node[right]{$x$};
+\draw[->] (0,-52)--(0,58) node[above]{$y$};
+% 渐近线 y=±x/sqrt3
+\draw[dashed] (-66,38.1)--(66,-38.1);
+\draw[dashed] (-66,-38.1)--(66,38.1);
+% 双曲线 x^2/3 - y^2 = 1
+\draw[domain=-1.55:1.55,samples=120] plot ({30*cosh(\x)},{17.32*sinh(\x)});
+\draw[domain=-1.55:1.55,samples=120] plot ({-30*cosh(\x)},{17.32*sinh(\x)});
+% 点 F、A、B
+\coordinate (F) at (34.6,0);
+\coordinate (A) at (34.6,20);
+\coordinate (B) at (17.3,-10);
+\fill (F) circle (1.4bp) node[below]{$F$};
+\fill (A) circle (1.4bp) node[right]{$A$};
+\fill (B) circle (1.4bp) node[right]{$B$};
+\draw (A)--(B);
+\draw (B)--(F);
+\draw (0,0)--(A);
+\node[below left] at (-3,-3){$O$};
+\end{tikzpicture}

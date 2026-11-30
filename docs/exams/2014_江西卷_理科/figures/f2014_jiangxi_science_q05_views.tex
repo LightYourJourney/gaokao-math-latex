@@ -1,0 +1,45 @@
+% 2014 江西卷（理科）第 5 题 直观图（坡顶体）与四个俯视图
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 直观图：矩形底 + 四坡顶（屋脊居中抬高）
+\coordinate (A) at (0,0);
+\coordinate (B) at (84,0);
+\coordinate (C) at (114,26);
+\coordinate (D) at (30,26);
+\coordinate (A1) at (0,26);
+\coordinate (B1) at (84,26);
+\coordinate (C1) at (114,52);
+\coordinate (D1) at (30,52);
+\coordinate (R1) at (40,72);
+\coordinate (R2) at (74,72);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(A1) (B)--(B1) (C)--(C1) (D)--(D1);
+\draw (A1)--(B1)--(C1)--(D1)--cycle;
+\draw (A1)--(R1) (D1)--(R1) (B1)--(R2) (C1)--(R2) (R1)--(R2);
+\draw[->] (57,100)--(57,86);
+\node at (57,106){俯视};
+% 四个俯视图（2×2）
+\foreach \dx/\dy/\tag in {0/-52/(A),76/-52/(B),0/-118/(C),76/-118/(D)}{
+  \begin{scope}[xshift=\dx bp,yshift=\dy bp]
+  \draw (0,0) rectangle (66,40);
+  \node at (33,-9){\tag};
+  \end{scope}
+}
+% (A) 四棱锥：对角线交于一点
+\begin{scope}[yshift=-52bp]
+\draw (0,0)--(66,40) (0,40)--(66,0);
+\end{scope}
+% (B) 坡顶：居中短屋脊 + 四条斜脊
+\begin{scope}[xshift=76bp,yshift=-52bp]
+\draw (22,20)--(44,20);
+\draw (0,0)--(22,20) (0,40)--(22,20) (66,0)--(44,20) (66,40)--(44,20);
+\end{scope}
+% (C) 一条水平线 + 右端斜线
+\begin{scope}[yshift=-118bp]
+\draw (0,20)--(33,20);
+\draw (33,20)--(66,0) (33,20)--(66,40);
+\end{scope}
+% (D) 两条斜线构成梯形
+\begin{scope}[xshift=76bp,yshift=-118bp]
+\draw (0,0)--(22,40) (66,0)--(44,40);
+\end{scope}
+\end{tikzpicture}

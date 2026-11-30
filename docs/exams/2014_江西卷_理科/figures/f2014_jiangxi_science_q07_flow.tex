@@ -1,0 +1,13 @@
+% 2014 江西卷（理科）第 7 题 程序框图
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,minimum width=84bp] (i) at (0,32){$i=1,\ S=0$};
+\node[draw,minimum width=110bp] (k) at (0,66){$S=S+\lg\dfrac i{i+2}$};
+\node[draw,minimum width=64bp] (n) at (0,100){$i=i+2$};
+\node[draw,diamond,aspect=2.6] (d) at (0,138){$S<-1$};
+\node[draw,trapezium] (o) at (0,176){输出 $i$};
+\node[draw,rounded corners=3bp] (e) at (0,206){结束};
+\draw[->](s)--(i); \draw[->](i)--(k); \draw[->](k)--(n); \draw[->](n)--(d);
+\draw[->](d)--node[right]{是}(o); \draw[->](o)--(e);
+\draw[->](d.east)--(72,138)--(72,66)--(k.east); \node at (80,134){否};
+\end{tikzpicture}
