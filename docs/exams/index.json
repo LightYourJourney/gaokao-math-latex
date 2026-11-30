@@ -29775,6 +29775,46 @@
       "track": "不分文理",
       "variant": "北京卷",
       "year": 2021
+    },
+    {
+      "base": "2021_gaokao_tianjin",
+      "dir": "2021_天津卷",
+      "figures": [
+        "f2021_tianjin_q03_graphs.tex",
+        "f2021_tianjin_q04_histogram.tex",
+        "f2021_tianjin_q17_cube.tex"
+      ],
+      "id": "gk-2021-tianjin",
+      "legacy_ids": [],
+      "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—9（各 5 分，共 45 分）、填空 10—15（各 5 分，共 30 分）、解答 16—20（14+15+15+15+16=75 分），满分 150。原页图共 3 幅（第 3 题四候选图象、第 4 题频率分布直方图、第 17 题正方体），均以 TikZ 重绘。第 9 题为含参分段函数零点计数，端点处余弦零点与二次根是否计入按开区间逐段核对。",
+      "paper": "天津卷",
+      "paper_id": "gk-2021-tianjin",
+      "pdf_pages": {
+        "questions": [
+          1,
+          2
+        ],
+        "solutions": null
+      },
+      "questions": 20,
+      "structure": {
+        "填空题": [
+          10,
+          15
+        ],
+        "解答题": [
+          16,
+          20
+        ],
+        "选择题": [
+          1,
+          9
+        ]
+      },
+      "title": "2021 年·天津卷",
+      "track": "不分文理",
+      "variant": "天津卷",
+      "year": 2021
     }
   ],
   "source_pdf": "../math-gaokao-2017-2026/main.pdf",

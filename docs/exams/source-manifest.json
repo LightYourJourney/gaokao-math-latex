@@ -4908,6 +4908,14 @@
         "gk-2021-beijing"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b61",
+      "issues": [],
+      "paper_ids": [
+        "gk-2021-tianjin"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4917,7 +4925,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "4a558223-0cfd-4e15-a024-b518b36a5654",
+  "last_transaction_id": "3bb49b29-1c24-4552-8629-4e8f9a3cae92",
   "papers": [
     {
       "blocked_from": null,
@@ -55983,9 +55991,74 @@
       "title": "2021 年·北京卷",
       "track": "none",
       "year": 2021
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2021_天津卷/figures/f2021_tianjin_q03_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_天津卷/figures/f2021_tianjin_q04_histogram.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_天津卷/figures/f2021_tianjin_q17_cube.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2021_gaokao_tianjin",
+        "id": "gk-2021-tianjin",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—9（各 5 分，共 45 分）、填空 10—15（各 5 分，共 30 分）、解答 16—20（14+15+15+15+16=75 分），满分 150。原页图共 3 幅（第 3 题四候选图象、第 4 题频率分布直方图、第 17 题正方体），均以 TikZ 重绘。第 9 题为含参分段函数零点计数，端点处余弦零点与二次根是否计入按开区间逐段核对。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "天津卷",
+        "structure": {
+          "填空题": [
+            10,
+            15
+          ],
+          "解答题": [
+            16,
+            20
+          ],
+          "选择题": [
+            1,
+            9
+          ]
+        },
+        "track": "不分文理",
+        "variant": "天津卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2021-tianjin",
+      "production_state": "complete",
+      "project_dir": "2021_天津卷",
+      "question_count": 20,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2021/2021_数学真题_天津_答案要点.md",
+        "combined_rendered": "2021/2021_数学真题_天津_含解析.md",
+        "questions": "2021/2021_数学真题_天津_试题.md",
+        "solution_body": "2021/2021_数学真题_天津_解析正文.md"
+      },
+      "source_ids": [
+        "src-bd4a979be68e5853e649b05adba0c7a0947742bbfb574d289587ed3549427613"
+      ],
+      "title": "2021 年·天津卷",
+      "track": "none",
+      "year": 2021
     }
   ],
-  "revision": 12626,
+  "revision": 12635,
   "schema_version": 1,
   "sources": [
     {
@@ -73646,8 +73719,8 @@
       "exam_type": "regular",
       "git_blob_oid": "8d182963e401470b3b06123e4194dc186e576328",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2021-tianjin",
+      "paper_relation": "canonical",
       "raw_paper_name": "2021天津.pdf",
       "regions": [],
       "source_id": "src-bd4a979be68e5853e649b05adba0c7a0947742bbfb574d289587ed3549427613",

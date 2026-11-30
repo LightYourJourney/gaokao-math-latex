@@ -1,0 +1,49 @@
+% 2021 天津卷 第 3 题 四个候选函数图象
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\def\f{ln(abs(\x))/(\x*\x+2)}
+\def\yf{200*max(-0.18,min(0.18,(\f)))}
+% (A) 右支 f，左支 -f
+\begin{scope}
+\draw[->] (-75,0)--(80,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,42) node[above]{$y$};
+\draw[domain=-3:-0.06,samples=180,smooth] plot ({22*\x},{-(\yf)});
+\draw[domain=0.06:3,samples=180,smooth] plot ({22*\x},{\yf});
+\node[below left] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node[left] at (0,36){$0.15$};
+\node at (8,-50){(A)};
+\end{scope}
+% (B) 两支均为 f
+\begin{scope}[shift={(125,0)}]
+\draw[->] (-75,0)--(80,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,42) node[above]{$y$};
+\draw[domain=-3:-0.06,samples=180,smooth] plot ({22*\x},{\yf});
+\draw[domain=0.06:3,samples=180,smooth] plot ({22*\x},{\yf});
+\node[below right] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node[left] at (0,36){$0.15$};
+\node at (8,-50){(B)};
+\end{scope}
+% (C) 左支 f，右支 -f
+\begin{scope}[shift={(0,-110)}]
+\draw[->] (-75,0)--(80,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,42) node[above]{$y$};
+\draw[domain=-3:-0.06,samples=180,smooth] plot ({22*\x},{\yf});
+\draw[domain=0.06:3,samples=180,smooth] plot ({22*\x},{-(\yf)});
+\node[below right] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node[left] at (0,36){$0.15$};
+\node at (8,-50){(C)};
+\end{scope}
+% (D) 两支均为 -f
+\begin{scope}[shift={(125,-110)}]
+\draw[->] (-75,0)--(80,0) node[below right]{$x$};
+\draw[->] (0,-40)--(0,42) node[above]{$y$};
+\draw[domain=-3:-0.06,samples=180,smooth] plot ({22*\x},{-(\yf)});
+\draw[domain=0.06:3,samples=180,smooth] plot ({22*\x},{-(\yf)});
+\node[below right] at (0,0){$O$};
+\node[below] at (22,0){$1$};
+\node[left] at (0,36){$0.15$};
+\node at (8,-50){(D)};
+\end{scope}
+\end{tikzpicture}
