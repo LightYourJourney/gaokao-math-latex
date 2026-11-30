@@ -1,0 +1,31 @@
+% 2022 上海卷 第 19 题 五边形 CPMQD
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-100,0);
+\coordinate (B) at (100,0);
+\coordinate (D) at (-130,52);
+\coordinate (C) at (130,52);
+\coordinate (M) at (0,140);
+\coordinate (P) at (100,98);
+\coordinate (Q) at (-100,98);
+\draw (A)--(B);
+\draw (A)--(D);
+\draw (B)--(C);
+\draw (D) arc[start angle=158.2,end angle=21.8,x radius=140,y radius=140];
+\draw[dashed] (O)--(M);
+\draw (C)--(P);
+\draw (P)--(M);
+\draw (M)--(Q);
+\draw (Q)--(D);
+\fill (O) circle (1.3bp);
+\fill (P) circle (1.3bp);
+\fill (Q) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[right] at (B){$B$};
+\node[left] at (D){$D$};
+\node[right] at (C){$C$};
+\node[above] at (M){$M$};
+\node[right] at (P){$P$};
+\node[left] at (Q){$Q$};
+\node[below] at (O){$O$};
+\end{tikzpicture}

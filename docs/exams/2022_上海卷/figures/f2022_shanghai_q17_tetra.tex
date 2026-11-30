@@ -1,0 +1,24 @@
+% 2022 上海卷 第 17 题 三棱锥 P-ABC
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (C) at (90,0);
+\coordinate (B) at (45,-45);
+\coordinate (O) at (45,0);
+\coordinate (P) at (45,85);
+\coordinate (M) at (67.5,-22.5);
+\draw (A)--(C)--(B)--cycle;
+\draw (P)--(A);
+\draw (P)--(B);
+\draw (P)--(C);
+\draw[dashed] (P)--(O);
+\draw (P)--(M);
+\draw[dashed] (B)--(O);
+\fill (O) circle (1.3bp);
+\fill (M) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[right] at (C){$C$};
+\node[below] at (B){$B$};
+\node[above] at (P){$P$};
+\node[below] at (O){$O$};
+\node[right] at (M){$M$};
+\end{tikzpicture}

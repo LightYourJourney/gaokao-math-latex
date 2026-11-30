@@ -4924,6 +4924,14 @@
         "gk-2021-regular-zhejiang"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b63",
+      "issues": [],
+      "paper_ids": [
+        "gk-2022-regular-shanghai"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4933,7 +4941,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "1204f427-170f-4d1f-b554-60ac4beeea46",
+  "last_transaction_id": "18b5b29c-5e60-489d-9c85-92c8550e5933",
   "papers": [
     {
       "blocked_from": null,
@@ -56141,9 +56149,74 @@
       "title": "2021 年·浙江卷",
       "track": "none",
       "year": 2021
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2022_上海卷/figures/f2022_shanghai_q15_cube.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_上海卷/figures/f2022_shanghai_q17_tetra.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_上海卷/figures/f2022_shanghai_q19_curve.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2022_shanghai",
+        "id": "gk-2022-regular-shanghai",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：填空 1—12（1—6 各 4 分，7—12 各 5 分，共 54 分）、选择 13—16（各 5 分，共 20 分）、解答 17—21（14+14+14+16+18=76 分），满分 150。原页图共 3 幅（第 15 题正方体、第 17 题三棱锥、第 19 题五边形），均以 TikZ 重绘。第 19(2) 面积最大值以根式表示；第 21(3) 题面为 $a_{2m}=3^m$，通项分段。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "上海卷",
+        "structure": {
+          "填空题": [
+            1,
+            12
+          ],
+          "解答题": [
+            17,
+            21
+          ],
+          "选择题": [
+            13,
+            16
+          ]
+        },
+        "track": "普通高考",
+        "variant": "上海卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2022-regular-shanghai",
+      "production_state": "complete",
+      "project_dir": "2022_上海卷",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2022/2022_数学真题_上海_答案要点.md",
+        "combined_rendered": "2022/2022_数学真题_上海_含解析.md",
+        "questions": "2022/2022_数学真题_上海_试题.md",
+        "solution_body": "2022/2022_数学真题_上海_解析正文.md"
+      },
+      "source_ids": [
+        "src-a931944695ffa1597cd15e95df7f5a1c023cabb55a665391825d36a290efd069"
+      ],
+      "title": "2022 年·上海卷",
+      "track": "none",
+      "year": 2022
     }
   ],
-  "revision": 12645,
+  "revision": 12650,
   "schema_version": 1,
   "sources": [
     {
@@ -73900,8 +73973,8 @@
       "exam_type": "regular",
       "git_blob_oid": "21e9b91c1505cdec723c492c34758be641080429",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2022-regular-shanghai",
+      "paper_relation": "canonical",
       "raw_paper_name": "2022上海.pdf",
       "regions": [],
       "source_id": "src-a931944695ffa1597cd15e95df7f5a1c023cabb55a665391825d36a290efd069",
