@@ -1,0 +1,17 @@
+% 2022 上海春季卷 第 19 题 矩形与圆 D
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% 矩形 30x15，按 5bp/单位
+\draw (0,0) rectangle (150,75);
+% 圆 D：中心 D(0,75)，半径 75
+\draw (0,0) arc[start angle=270, end angle=360, x radius=75, y radius=75];
+% E 在 AB 上（约 5.46 单位=27bp），F 在 CD 上（约 23.34 单位=117bp）
+\coordinate (E) at (27,0);
+\coordinate (F) at (117,75);
+\draw (E)--(F);
+\fill (E) circle (1.4bp) node[below]{$E$};
+\fill (F) circle (1.4bp) node[above]{$F$};
+\node[above left] at (0,75){$D$};
+\node[above right] at (150,75){$C$};
+\node[below left] at (0,0){$A$};
+\node[below right] at (150,0){$B$};
+\end{tikzpicture}

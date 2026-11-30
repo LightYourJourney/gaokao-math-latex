@@ -1,0 +1,23 @@
+% 2022 上海春季卷 第 17 题 圆柱 OO1 与母线 AA1、中点 M
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (O) at (0,0);
+\coordinate (O1) at (0,80);
+\coordinate (A) at (-34,0);
+\coordinate (A1) at (-34,80);
+\coordinate (M) at (-34,40);
+% 上下底椭圆
+\draw (0,80) ellipse (34 and 10);
+\draw[dashed] (-34,0) arc[start angle=180, end angle=360, x radius=34, y radius=10];
+\draw (-34,0) arc[start angle=180, end angle=0, x radius=34, y radius=10];
+% 母线 AA1 与轴 OO1
+\draw (A)--(A1);
+\draw[dashed] (O)--(O1);
+\draw[dashed] (O1)--(A1);
+\draw[dashed] (O1)--(M);
+\fill (M) circle (1.4bp);
+\node[below left] at (O){$O$};
+\node[below right] at (O1){$O_1$};
+\node[left] at (A){$A$};
+\node[left] at (A1){$A_1$};
+\node[right] at (M){$M$};
+\end{tikzpicture}
