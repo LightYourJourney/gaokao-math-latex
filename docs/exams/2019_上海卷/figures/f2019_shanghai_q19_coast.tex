@@ -1,0 +1,20 @@
+% 2019 上海卷 第 19 题 海岸线（线段 AB 与四分之一圆周 BC）
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (D) at (60,96);
+\coordinate (B) at (60,10);
+\coordinate (C) at (110,26);
+\coordinate (A) at (0,52);
+\coordinate (O) at (85,18);
+\draw (A)--(B);
+\draw (60,10) arc[start angle=135, end angle=45, radius=10.38];
+\draw (A)--(D)--(C);
+\draw (B)--(D);
+\draw[dashed] (B)--(C);
+\node[below] at (D){$D$};
+\node[above] at (B){$B$};
+\node[right] at (C){$C$};
+\node[left] at (A){$A$};
+\node[below left] at (62,44){$58^\circ$};
+\node[above left] at (64,58){$22^\circ$};
+\node[above right] at (72,16){$68^\circ$};
+\end{tikzpicture}

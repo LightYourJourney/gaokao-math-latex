@@ -1,3 +1,12 @@
+### 2019 上海卷：phase8-b44 转录与四版封账（2026-11-30；`closed`）
+- 对象：`gk-2019-regular-shanghai`，21 题（**填空 1—12、选择 13—16、解答 17—21**）；固定源 `src-3de7a8aa…`，2 页 A3 三栏合排，印面 1105、1106，**PDF 不附答案**。
+- 答案（等级 **D**，独立推导）：1 $(2,3)$；2 $5-\mathrm i$；3 $\arccos\frac25$；4 $40$；5 $-6$；6 $1$；7 $\frac98$；8 $\frac{31}{16}$；9 $3$；10 $\frac{27}{100}$；11 $\frac{2\sqrt3}3$；12 $\sqrt2$；13 D；14 B；15 C；16 D；17 (1) $45^\circ$、(2) $\frac{10}3$；18 (1) $(-2,-1)$、(2) $[-\frac12,-\frac16]$；19 (1) $16.310$、(2) $33.917$；20 (1) $2\sqrt2$、(2) $A(0,2),B(\frac83,-\frac23)$、(3) $y=\pm\frac{\sqrt3}3(x-2)$；21 (1) $3,5,7$、(2) 证明、(3) $97a+4656d+c$。
+- 复算要点：第 9 题 $\overrightarrow{OM}=(2\lambda-2,4)$ 与 $y^2=4x$ 联立得 $x_0=4$，故 $\lambda=3$；第 11 题 $a_n^2=\frac{n^2}3-2$，$a_{n+1}-a_n\to\frac1{\sqrt3}$；第 12 题把“任意 $P$ 存在旋转 $90^\circ$ 的 $Q$”化为 $L$ 关于 $A$ 的 $90^\circ$ 旋转不变，比较两条渐近线到 $A$ 的距离得 $a^2=2$；第 16 题令 $p=\tan\alpha,q=\tan\beta$ 得 $pq-p^2q^2=p+q$，① 无解、② 有解；第 20(3) 由 $S_{\triangle F_1MN}=|MN|$、$S_{\triangle F_1AB}=\frac{|P|}2$ 推出 $|(x_1+2)(x_2+2)|=4$，代入 $y=k(x-2)$ 得 $k^2=\frac13$；第 21(3) 由“恰三项具有性质 $P$”知互异取值共 $97$ 个即 $\{0,\dots,96\}$，$\sum a_n=100a+d[4656+\frac{c-3a}d]=97a+4656d+c$。
+- 建模题口径：第 19 题按源图取弧 $BC$ 在直线 $BC$ 的远离 $D$ 一侧（圆心 $(\frac{|BC|}2,-\frac{|BC|}2)$），得 $|BC|=39.2\sin22^\circ\approx14.685$、$R\approx10.384$、弧长 $16.310$、最短桥长 $|DO|-R\approx33.917$；若取另一侧则最短桥长变为 $35.752$（此时最近点落在线段 $AB$ 上）。该读法已写入索引注记。
+- 图稿：2 幅 TikZ（第 17 题长方体、第 19 题海岸线与四分弧）。
+- 验收：四版 3/16/5/13 页（共 37 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，37 页 pass 296；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **732 卷 / 775 来源 / 578 批次**，complete **614**、blocked 118，未绑定 **44**；revision 12476。
+
 ### 2014 浙江卷（文科）：phase8-b43 转录与四版封账（2026-11-30；`closed`）
 - 对象：`gk-2014-regular-zhejiang-arts`，22 题（**选择 1—10、填空 11—17、解答 18—22**）；固定源 `src-c97e6557…`，2 页 A3 三栏合排，印面 929、930，**PDF 不附答案**。
 - 答案（等级 **D**，独立推导）：1 D；2 A；3 B；4 C；5 B；6 C；7 C；8 D；9 B；10 D；11 $-\frac12-\frac12\mathrm i$；12 $[1,3]$；13 $6$；14 $\frac13$；15 $\sqrt2$；16 $\frac{\sqrt6}3$；17 $\frac{\sqrt5}2$；18 (1) $\frac\pi4$、(2) $\sqrt{10}$；19 (1) $d=2,S_n=n^2$、(2) $m=5,k=4$；20 (2) $\frac{\sqrt{13}}{13}$；21 (1) $g(a)=a^3\,(0<a<1),\ 3a-2\,(a\geqslant1)$、(2) 证明；22 (1) $(\pm\frac{2\sqrt2}3,\frac23)$、(2) $\frac{256\sqrt5}{135}$。
