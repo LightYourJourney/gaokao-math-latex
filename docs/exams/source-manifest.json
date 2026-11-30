@@ -4964,6 +4964,14 @@
         "gk-2023-beijing"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b68",
+      "issues": [],
+      "paper_ids": [
+        "gk-2023-tianjin"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4973,7 +4981,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "2ff4082c-b1c6-4eb3-a9d2-dd13f9af5136",
+  "last_transaction_id": "ef35c44e-0513-4bf6-992e-27f2fc887678",
   "papers": [
     {
       "blocked_from": null,
@@ -56510,9 +56518,74 @@
       "title": "2023 年·北京卷",
       "track": "none",
       "year": 2023
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2023_天津卷/figures/f2023_tianjin_q04_graph.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2023_天津卷/figures/f2023_tianjin_q07_scatter.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2023_天津卷/figures/f2023_tianjin_q17_frustum.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2023_gaokao_tianjin",
+        "id": "gk-2023-tianjin",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—9（45 分）、填空 10—15（30 分）、解答 16—20（14+15+15+15+16=75 分），满分 150。原页图共 3 幅（第 4 题函数图象、第 7 题散点图、第 17 题三棱台），均以 TikZ 重绘；第 7 题鸢尾花照片为装饰性图片，从略。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "天津卷",
+        "structure": {
+          "填空题": [
+            10,
+            15
+          ],
+          "解答题": [
+            16,
+            20
+          ],
+          "选择题": [
+            1,
+            9
+          ]
+        },
+        "track": "不分文理",
+        "variant": "天津卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2023-tianjin",
+      "production_state": "complete",
+      "project_dir": "2023_天津卷",
+      "question_count": 20,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2023/2023_数学真题_天津_答案要点.md",
+        "combined_rendered": "2023/2023_数学真题_天津_含解析.md",
+        "questions": "2023/2023_数学真题_天津_试题.md",
+        "solution_body": "2023/2023_数学真题_天津_解析正文.md"
+      },
+      "source_ids": [
+        "src-b73a9e9060086cabad4afc183e233f19f3d98b8a03c0304dea326d2a6c19905f"
+      ],
+      "title": "2023 年·天津卷",
+      "track": "none",
+      "year": 2023
     }
   ],
-  "revision": 12690,
+  "revision": 12695,
   "schema_version": 1,
   "sources": [
     {
@@ -74653,8 +74726,8 @@
       "exam_type": "regular",
       "git_blob_oid": "ba9c93b59d737d76c7fb165001b0bd2c7f78d91e",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2023-tianjin",
+      "paper_relation": "canonical",
       "raw_paper_name": "2023天津.pdf",
       "regions": [],
       "source_id": "src-b73a9e9060086cabad4afc183e233f19f3d98b8a03c0304dea326d2a6c19905f",

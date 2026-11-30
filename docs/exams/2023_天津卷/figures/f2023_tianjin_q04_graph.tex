@@ -1,0 +1,7 @@
+% 2023 天津卷 第 4 题 函数图象（示意）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (-170,0)--(170,0) node[below right]{$x$};
+\draw[->] (0,-55)--(0,160) node[above]{$y$};
+\node[below left] at (0,0){$O$};
+\draw[domain=-5:5,samples=300,smooth] plot ({40*\x},{30*5*cos(\x r)/(\x*\x+1)});
+\end{tikzpicture}

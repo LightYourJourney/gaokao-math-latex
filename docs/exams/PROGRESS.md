@@ -1,3 +1,12 @@
+### 2023 天津卷：phase8-b68 转录与四版封账（2026-12-01；`closed`）
+- 对象：`gk-2023-tianjin`，20 题（**选择 1—9、填空 10—15、解答 16—20**，满分 150）；固定源 `src-b73a9e90…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
+- 答案：1 A；2 B；3 D；4 D；5 C；6 B；7 C；8 B；9 D；10 $4+\mathrm i$；11 $60$；12 $6$；13 $\frac1{20}$、$\frac35$；14 $\frac14\boldsymbol a+\frac12\boldsymbol b$、$\frac{13}{24}$；15 $(-\infty,0)\cup(0,1)\cup(1,+\infty)$；16 (1) $\frac{\sqrt{13}}{13}$、(2) $5$、(3) $-\frac{7\sqrt3}{26}$；17 (1) 证明、(2) $\frac23$、(3) $\frac43$；18 (1) $\frac{x^2}4+\frac{y^2}3=1$、$e=\frac12$、(2) $y=\pm\frac{\sqrt6}2(x-2)$；19 (1) $a_n=2n+1$、$3\cdot4^{n-1}$、(2) ① 证明、② $b_n=2^n$、$2^{n+1}-2$；20 (1) $\frac13-\frac{\ln3}4$、(2) 证明、(3) 证明。
+- 复算要点：第 4 题由偶函数与负值排除 A、B、C，选 D；第 8 题体积比 $\frac{PM}{PB}\cdot\frac{PN}{PC}=\frac29$；第 9 题 $|PF_2|=b=2$，垂足 $\left(\frac{a^2}c,\frac{ab}c\right)$，斜率 $\frac{ab}{a^2+c^2}=\frac{\sqrt2}4$ 得 $a=\sqrt2$；第 14 题 $\overrightarrow{AE}\cdot\overrightarrow{AF}=\frac16+\frac38xy$，$xy\le1$；第 15 题将 $f$ 分解为 $(x+1)[(a-1)x-1]$（$g\ge0$）与 $(x-1)[(a+1)x-1]$（$g<0$）后逐段计数；第 18 题 $u=\frac23$、$v=\pm\frac{2\sqrt6}3$，斜率 $\mp\frac{\sqrt6}2$；第 20(3) 令 $E_n$，用 $\ln(1+t)>\frac{2t}{t+2}$ 证递减，用 $d_k<\frac1{6k(k+1)}$ 证下界。
+- **自查纠错**：第 9 题题面为 $|PF_2|=2$（初读误作 $\sqrt2$），据此得 D；第 18 题初版 $v^2$ 与斜率算错，已改为 $\frac{2\sqrt6}3$ 与 $\pm\frac{\sqrt6}2$；第 15 题初版遗漏 $a=0,1$ 两点退化，补全后答案排除 $0,1$。
+- 图稿：3 幅 TikZ（第 4 题函数图象、第 7 题散点图、第 17 题三棱台）；第 7 题鸢尾花照片为装饰图，从略。
+- 验收：四版 5/23/7/17 页（共 52 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，52 页 pass 416；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **756 卷 / 775 来源 / 602 批次**，complete **638**、blocked 118，未绑定 **20**；revision 12695。
+
 ### 2023 北京卷：phase8-b67 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2023-beijing`，21 题（**选择 1—10、填空 11—15、解答 16—21**，满分 150）；固定源 `src-ca30c11d…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
 - 答案：1 A；2 D；3 B；4 C；5 D；6 D；7 B；8 C；9 C；10 B；11 $1$；12 $\frac{x^2}2-\frac{y^2}2=1$；13 $\frac{9\pi}4$、$\frac\pi4$；14 $48$、$387$；15 ②③；16 (1) 证明、(2) $\frac\pi3$；17 (1) $-\frac\pi3$、(2) 选②，$\omega=1$、$\varphi=-\frac\pi6$；18 (1) $\frac25$、(2) $\frac{21}{125}$、(3) 不变；19 (1) $\frac{x^2}9+\frac{y^2}4=1$、(2) 证明；20 (1) $a=-1,b=1$、(2) 增 $(-\infty,0)$、$(3-\sqrt3,3+\sqrt3)$，减 $(0,3-\sqrt3)$、$(3+\sqrt3,+\infty)$、(3) $3$ 个；21 (1) $0,1,2,3$、(2) $r_n=n$、(3) 证明。
