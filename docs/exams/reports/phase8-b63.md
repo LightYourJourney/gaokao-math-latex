@@ -9,8 +9,8 @@
 
 - 标题：2022 年·上海卷
 - 项目目录：`2022_上海卷`
-- 构建：`succeeded`（attempt `ba391cbe-807a-482c-bf8a-b9546b901cbc`）
-- 审查：`passed`（2026-12-01T03:46:13+08:00）
+- 构建：`succeeded`（attempt `9cd2b041-fa10-4cd5-b07d-41e4aba3ac9c`）
+- 审查：`passed`（2026-12-01T03:49:23+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 4；解析版 19；简答版 6；印刷版 15
 - 警告豁免：0
