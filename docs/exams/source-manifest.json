@@ -4932,6 +4932,14 @@
         "gk-2022-regular-shanghai"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b64",
+      "issues": [],
+      "paper_ids": [
+        "gk-2022-beijing"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4941,7 +4949,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "33caed13-3c36-49b2-ac32-dfbdf3ee509a",
+  "last_transaction_id": "ca451424-5876-43be-bd67-f686578b5ed9",
   "papers": [
     {
       "blocked_from": null,
@@ -56214,9 +56222,70 @@
       "title": "2022 年·上海卷",
       "track": "none",
       "year": 2022
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2022_北京卷/figures/f2022_beijing_q07_phase.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2022_北京卷/figures/f2022_beijing_q17_prism.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2022_gaokao_beijing",
+        "id": "gk-2022-beijing",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—10（40 分）、填空 11—15（25 分）、解答 16—21（13+14+13+15+15+15=85 分），满分 150。原页图共 2 幅（第 7 题二氧化碳状态图、第 17 题三棱柱），均以 TikZ 重绘。第 21(3) 按反证法：k≤6 时连续子列数不足或导出负项位置矛盾。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "北京卷",
+        "structure": {
+          "填空题": [
+            11,
+            15
+          ],
+          "解答题": [
+            16,
+            21
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "不分文理",
+        "variant": "北京卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2022-beijing",
+      "production_state": "complete",
+      "project_dir": "2022_北京卷",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2022/2022_数学真题_北京_答案要点.md",
+        "combined_rendered": "2022/2022_数学真题_北京_含解析.md",
+        "questions": "2022/2022_数学真题_北京_试题.md",
+        "solution_body": "2022/2022_数学真题_北京_解析正文.md"
+      },
+      "source_ids": [
+        "src-7e23ece9570709fe268192a492b45339307243f108942d558828089f857aba6d"
+      ],
+      "title": "2022 年·北京卷",
+      "track": "none",
+      "year": 2022
     }
   ],
-  "revision": 12658,
+  "revision": 12663,
   "schema_version": 1,
   "sources": [
     {
@@ -74093,8 +74162,8 @@
       "exam_type": "regular",
       "git_blob_oid": "ea0ff981a771e78d8da170caf9ff4ad1f281cf68",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2022-beijing",
+      "paper_relation": "canonical",
       "raw_paper_name": "2022北京.pdf",
       "regions": [],
       "source_id": "src-7e23ece9570709fe268192a492b45339307243f108942d558828089f857aba6d",

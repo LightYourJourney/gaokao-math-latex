@@ -1,0 +1,28 @@
+% 2022 北京卷 第 17 题 三棱柱 ABC-A1B1C1
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (B) at (0,0);
+\coordinate (C) at (60,0);
+\coordinate (C1) at (60,60);
+\coordinate (B1) at (0,60);
+\coordinate (A) at (22,20);
+\coordinate (A1) at (22,80);
+\coordinate (M) at (11,70);
+\coordinate (N) at (41,10);
+\draw (B)--(C)--(C1)--(B1)--cycle;
+\draw (A)--(A1);
+\draw (A)--(B);
+\draw (A)--(C);
+\draw (A1)--(B1);
+\draw (A1)--(C1);
+\draw[dashed] (M)--(N);
+\fill (M) circle (1.3bp);
+\fill (N) circle (1.3bp);
+\node[below left] at (B){$B$};
+\node[below right] at (C){$C$};
+\node[right] at (C1){$C_1$};
+\node[left] at (B1){$B_1$};
+\node[left] at (A){$A$};
+\node[left] at (A1){$A_1$};
+\node[above] at (M){$M$};
+\node[below] at (N){$N$};
+\end{tikzpicture}

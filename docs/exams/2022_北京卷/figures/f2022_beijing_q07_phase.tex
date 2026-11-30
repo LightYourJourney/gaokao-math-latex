@@ -1,0 +1,16 @@
+% 2022 北京卷 第 7 题 二氧化碳状态图（示意）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw[->] (0,0)--(150,0) node[below right]{$T$};
+\draw[->] (0,0)--(0,110) node[above]{$\lg P$};
+\foreach \x/\t in {0/200,50/250,100/300,150/400}{\draw (\x,0)--(\x,-2) node[below]{\small \t};}
+\foreach \y/\v in {0/0,27/1,54/2,81/3,108/4}{\draw (0,\y)--(-2,\y) node[left]{\small \v};}
+% 相界线（示意）
+\draw (0,80)..controls (40,70) and (55,60)..(65,45);
+\draw (65,45)..controls (80,35) and (95,32)..(110,30);
+\draw (65,45)--(65,110);
+% 区域标注
+\node at (20,95){固态};
+\node at (30,60){液态};
+\node at (100,20){气态};
+\node at (120,80){超临界};
+\end{tikzpicture}
