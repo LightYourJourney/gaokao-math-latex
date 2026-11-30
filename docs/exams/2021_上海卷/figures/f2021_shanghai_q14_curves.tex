@@ -1,0 +1,54 @@
+% 2021 上海卷 第 14 题 四个候选曲线
+\scalebox{0.92}{%
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+% (A) 圆角正方形
+\begin{scope}
+\draw[->] (-52,0)--(58,0) node[below right]{$x$};
+\draw[->] (0,-52)--(0,58) node[above]{$y$};
+\draw[rounded corners=10] (-40,-40) rectangle (40,40);
+\node[below left] at (0,0){$O$};
+\node[below left] at (-40,0){$-1$};
+\node[below] at (40,0){$1$};
+\node[left] at (0,40){$1$};
+\node[left] at (0,-40){$-1$};
+\node at (10,-62){(A)};
+\end{scope}
+% (B) 参数方程曲线
+\begin{scope}[shift={(105,0)}]
+\draw[->] (-52,0)--(58,0) node[below right]{$x$};
+\draw[->] (0,-52)--(0,58) node[above]{$y$};
+\draw[domain=-1:1,samples=220,smooth] plot ({40*(3*\x-4*\x*\x*\x)},{40*(2*\x*sqrt(1-\x*\x))});
+\node[below left] at (0,0){$O$};
+\node[below left] at (-40,0){$-1$};
+\node[below] at (40,0){$1$};
+\node[left] at (0,40){$1$};
+\node[left] at (0,-40){$-1$};
+\node at (10,-62){(B)};
+\end{scope}
+% (C) 两支抛物线
+\begin{scope}[shift={(0,-120)}]
+\draw[->] (-52,0)--(58,0) node[below right]{$x$};
+\draw[->] (0,-52)--(0,58) node[above]{$y$};
+\draw[domain=-1:1,samples=120,smooth] plot ({40*\x*\x},{40*\x});
+\draw[domain=-1:1,samples=120,smooth] plot ({-40*\x*\x},{40*\x});
+\node[below left] at (0,0){$O$};
+\node[below left] at (-40,0){$-1$};
+\node[below] at (40,0){$1$};
+\node[left] at (0,40){$1$};
+\node[left] at (0,-40){$-1$};
+\node at (10,-62){(C)};
+\end{scope}
+% (D) 两个相切的环
+\begin{scope}[shift={(105,-120)}]
+\draw[->] (-52,0)--(58,0) node[below right]{$x$};
+\draw[->] (0,-52)--(0,58) node[above]{$y$};
+\draw (-20,0) ellipse (20 and 33);
+\draw (20,0) ellipse (20 and 33);
+\node[below left] at (0,0){$O$};
+\node[below left] at (-40,0){$-1$};
+\node[below] at (40,0){$1$};
+\node[left] at (0,40){$1$};
+\node[left] at (0,-40){$-1$};
+\node at (10,-62){(D)};
+\end{scope}
+\end{tikzpicture}}

@@ -4892,6 +4892,14 @@
         "gk-2019-regular-jiangsu"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b59",
+      "issues": [],
+      "paper_ids": [
+        "gk-2021-regular-shanghai"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4901,7 +4909,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "cb09a11b-12f4-4c8f-8a1c-afee82af5f23",
+  "last_transaction_id": "2614a801-6ff2-4c82-9007-bdf4af2b1a3d",
   "papers": [
     {
       "blocked_from": null,
@@ -55829,9 +55837,78 @@
       "title": "2019 年·江苏卷",
       "track": "none",
       "year": 2019
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2021_上海卷/figures/f2021_shanghai_q04_square.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_上海卷/figures/f2021_shanghai_q09_cylinder.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_上海卷/figures/f2021_shanghai_q14_curves.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2021_上海卷/figures/f2021_shanghai_q17_cuboid.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2021_shanghai",
+        "id": "gk-2021-regular-shanghai",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：填空 1—12（1—6 各 4 分，7—12 各 5 分，共 54 分）、选择 13—16（各 5 分，共 20 分）、解答 17—21（14+14+14+16+18=76 分），满分 150。原页图共 4 幅（第 4 题正方形、第 9 题圆柱、第 14 题四候选曲线、第 17 题长方体），均以 TikZ 重绘。第 18(2) 条件下存在两个满足条件的三角形（B 为锐角或钝角），周长有两解，已在答案与解析中并列说明。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "上海卷",
+        "structure": {
+          "填空题": [
+            1,
+            12
+          ],
+          "解答题": [
+            17,
+            21
+          ],
+          "选择题": [
+            13,
+            16
+          ]
+        },
+        "track": "普通高考",
+        "variant": "上海卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2021-regular-shanghai",
+      "production_state": "complete",
+      "project_dir": "2021_上海卷",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2021/2021_数学真题_上海_答案要点.md",
+        "combined_rendered": "2021/2021_数学真题_上海_含解析.md",
+        "questions": "2021/2021_数学真题_上海_试题.md",
+        "solution_body": "2021/2021_数学真题_上海_解析正文.md"
+      },
+      "source_ids": [
+        "src-585c1253082ac341bf07c78030d7355adf0f4e9e4f08b6ec25dff4955c328d46"
+      ],
+      "title": "2021 年·上海卷",
+      "track": "none",
+      "year": 2021
     }
   ],
-  "revision": 12610,
+  "revision": 12617,
   "schema_version": 1,
   "sources": [
     {
@@ -73348,8 +73425,8 @@
       "exam_type": "regular",
       "git_blob_oid": "d3b0f987d6cac4cd5d362d0a34d7ad700dfbc1aa",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2021-regular-shanghai",
+      "paper_relation": "canonical",
       "raw_paper_name": "2021上海.pdf",
       "regions": [],
       "source_id": "src-585c1253082ac341bf07c78030d7355adf0f4e9e4f08b6ec25dff4955c328d46",

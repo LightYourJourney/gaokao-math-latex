@@ -1,0 +1,23 @@
+% 2021 上海卷 第 9 题 圆柱与三角形 ABC
+\scalebox{0.85}{%
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (O1) at (0,130);
+\coordinate (O) at (0,0);
+\draw (O1) ellipse (55 and 15);
+\draw (-55,130)--(-55,0);
+\draw (55,130)--(55,0);
+\draw (-55,0) arc[start angle=180,end angle=360,x radius=55,y radius=15];
+\draw[dashed] (55,0) arc[start angle=0,end angle=180,x radius=55,y radius=15];
+\coordinate (A) at (-55,130);
+\coordinate (B) at (55,130);
+\coordinate (C) at (0,-15);
+\draw (A)--(B);
+\draw[dashed] (C)--(A);
+\draw[dashed] (C)--(B);
+\fill (C) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[right] at (B){$B$};
+\node[below] at (0,-20){$C$};
+\node[above] at (O1){$O_1$};
+\node[right] at (8,0){$O$};
+\end{tikzpicture}}
