@@ -1,0 +1,19 @@
+% 2025 上海春季卷 第 11 题 正方形与抛物线弧 MN、矩形 BQPR
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw (0,0) rectangle (160,160);
+% 抛物线段 MN（单位 40bp）
+\draw[domain=0:3,samples=60] plot ({40*\x},{40+40*\x*\x/3});
+% 阴影（腐蚀区：AD、DM、弧 MN）
+\fill[gray!25] (0,160)--(0,40) .. controls (60,60) and (100,120) .. (120,160) -- cycle;
+% 矩形 BQPR（示意：Q 在 AB 上，P 在抛物线上）
+\draw[dashed] (70,0)--(70,80.8)--(160,80.8);
+\node[below left] at (0,0){$A$};
+\node[below right] at (160,0){$B$};
+\node[above right] at (160,160){$C$};
+\node[above left] at (0,160){$D$};
+\node[left] at (0,40){$M$};
+\node[above] at (120,160){$N$};
+\node[below] at (70,0){$Q$};
+\node[left] at (70,81){$P$};
+\node[right] at (160,81){$R$};
+\end{tikzpicture}

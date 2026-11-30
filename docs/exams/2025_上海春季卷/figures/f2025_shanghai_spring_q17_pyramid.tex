@@ -1,0 +1,18 @@
+% 2025 上海春季卷 第 17 题 三棱锥 P-ABC 与 AC 中点 O
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0);
+\coordinate (C) at (104,10);
+\coordinate (B) at (46,-24);
+\coordinate (P) at (60,72);
+\coordinate (O) at (52,5);
+\draw (A)--(C)--(B)--cycle;
+\draw (P)--(A); \draw (P)--(C); \draw (P)--(B);
+\draw[dashed] (B)--(O);
+\draw[dashed] (P)--(O);
+\fill (O) circle (1.3bp);
+\node[left] at (A){$A$};
+\node[below] at (B){$B$};
+\node[right] at (C){$C$};
+\node[above] at (P){$P$};
+\node[below] at (O){$O$};
+\end{tikzpicture}
