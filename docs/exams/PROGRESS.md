@@ -5,7 +5,7 @@
 - **自查纠错**：第 15 题“可视”按线段相交逐点计算，$D_1P,D_1B,D_1R$ 均与 $A_1S$ 或 $B_1D$ 相交，仅 $D_1Q$ 不相交；第 16 题②用“圆心到直线距离 $O(k^2)$ 对半径 $O(\\sqrt{|k|})$”证明只有有限个交点；第 19 题面积首版按端点估算偏小，改为求导后得上述根式最大值。
 - 图稿：3 幅 TikZ（第 15 题正方体、第 17 题三棱锥、第 19 题五边形）。
 - 验收：四版 4/19/6/15 页（共 44 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，44 页 pass 352；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
-- 全库：manifest **751 卷 / 775 来源 / 597 批次**，complete **633**、blocked 118，未绑定 **25**；revision 12650。
+- 全库：manifest **751 卷 / 775 来源 / 597 批次**，complete **633**、blocked 118，未绑定 **25**；revision 12654。
 
 ### 2021 浙江卷：phase8-b62 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2021-regular-zhejiang`，22 题（**选择 1—10、填空 11—17、解答 18—22**，满分 150）；固定源 `src-dcdb6602…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
