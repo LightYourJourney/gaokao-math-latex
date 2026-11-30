@@ -2,11 +2,11 @@
 
 - 来源总数：**775**（普通高考 734，春季高考 41）。
 - 来源状态：ready 775
-- 试卷总数：**754**；生产状态：blocked 118，complete 636
-- 批次总数：**600**；manifest 状态：closed 503，closed_with_blockers 97
-- 正式复核门禁：FINALIZED 116，INVALID_OR_STALE 484
-- 已编译版本：3016/3016；构建回执状态：succeeded 754
-- review 回执状态：passed 754
+- 试卷总数：**755**；生产状态：blocked 118，complete 637
+- 批次总数：**601**；manifest 状态：closed 504，closed_with_blockers 97
+- 正式复核门禁：FINALIZED 117，INVALID_OR_STALE 484
+- 已编译版本：3020/3020；构建回执状态：succeeded 755
+- review 回执状态：passed 755
 - 问题总账：1547 条，未解决问题：362，阻塞完成 261。
 - 回执日志警告汇总（包含待复核回执）：Overfull 37，Underfull 140，豁免记录 177。
 - 回执完整性：build 缺失 0 / 无效 0；review 缺失 0 / 无效 0。
