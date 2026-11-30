@@ -4972,6 +4972,14 @@
         "gk-2023-tianjin"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b69",
+      "issues": [],
+      "paper_ids": [
+        "gk-2023-shanghai"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -4981,7 +4989,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "ef35c44e-0513-4bf6-992e-27f2fc887678",
+  "last_transaction_id": "73765571-893e-4d86-9d14-e935a64f608e",
   "papers": [
     {
       "blocked_from": null,
@@ -56583,9 +56591,74 @@
       "title": "2023 年·天津卷",
       "track": "none",
       "year": 2023
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2023_上海卷/figures/f2023_shanghai_q14_scatter.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2023_上海卷/figures/f2023_shanghai_q17_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2023_上海卷/figures/f2023_shanghai_q19_table.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2023_gaokao_shanghai",
+        "id": "gk-2023-shanghai",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：填空 1—12（第 1—6 题 4 分、第 7—12 题 5 分，共 54 分）、选择 13—16（20 分）、解答 17—21（14+14+14+16+18=76 分），满分 150。原页图共 3 幅（第 14 题散点图、第 17 题四棱柱、第 19 题颜色分布表），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "上海卷",
+        "structure": {
+          "填空题": [
+            1,
+            12
+          ],
+          "解答题": [
+            17,
+            21
+          ],
+          "选择题": [
+            13,
+            16
+          ]
+        },
+        "track": "不分文理",
+        "variant": "上海卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2023-shanghai",
+      "production_state": "complete",
+      "project_dir": "2023_上海卷",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2023/2023_数学真题_上海_答案要点.md",
+        "combined_rendered": "2023/2023_数学真题_上海_含解析.md",
+        "questions": "2023/2023_数学真题_上海_试题.md",
+        "solution_body": "2023/2023_数学真题_上海_解析正文.md"
+      },
+      "source_ids": [
+        "src-ae5d9a6a7dc752da153ed9c1264e16855f959b984dffe7298cbf53705caf1e97"
+      ],
+      "title": "2023 年·上海卷",
+      "track": "none",
+      "year": 2023
     }
   ],
-  "revision": 12695,
+  "revision": 12700,
   "schema_version": 1,
   "sources": [
     {
@@ -74582,8 +74655,8 @@
       "exam_type": "regular",
       "git_blob_oid": "b9de1366a0c41dd04925c177a4a1c792dbefd692",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2023-shanghai",
+      "paper_relation": "canonical",
       "raw_paper_name": "2023上海.pdf",
       "regions": [],
       "source_id": "src-ae5d9a6a7dc752da153ed9c1264e16855f959b984dffe7298cbf53705caf1e97",
