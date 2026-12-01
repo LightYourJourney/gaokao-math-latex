@@ -1,3 +1,11 @@
+### 来源绑定核对：2012 辽宁文错绑 2014 江西文（2026-12-01）
+- 触发：对全库 770 卷的 canonical 来源按年份与省份交叉核对，发现 `gk-2012-liaoning-arts` 绑定的是 `src-ee2c99e8…`（`2014江西文.pdf`，sha `a07a8766…`）；该卷题面（Q1 向量 $\boldsymbol a=(1,-1)$、Q3 复数 $1/(1+\mathrm i)$、Q17 三角形内角成等差）与 `2012辽宁文.pdf`（sha `5c089ebb…`）逐字一致，与 2014 江西文（Q1 为 $z(1+\mathrm i)=2\mathrm i$，求 $|z|$）无关。其余 769 卷未发现同类错绑（另两处 2007 大纲Ⅱ文件名标 2002，经 PDF 正文核对确为 2007 卷，属上游命名问题）。
+- 处置：用一个 state 事务把双向绑定改回 2012 辽宁文（revision 12837，transaction `6b366f95…`），24 题 `provenance.json` 的 `source_id`/`source_sha256` 同步更新；题面、答案与四版构建/审查回执均未改，`validate-receipts --require-final --require-current-inputs` 仍为 OK。
+- 校验：`source_manifest validate`、`provenance check-batch phase8-b80`、`solution_sources check-batch phase8-b80` 全部通过；题面/答案哈希现场重算与旧值一致（内容未动）；`export_question_ir` 导出 24 题，`source_pdf_sha256` 已为 `5c089ebb…`。
+- 影响：`2014江西文.pdf` 回到未绑定清单，未绑定仍为 6 卷（2014 江西文、2014 湖北文/理、2026 上海/全国1/天津）；试卷 770、complete 652、blocked 118 不变。
+- 修复 `tools/export_question_ir.py` 默认 `--root` 少上溯一层（`parents[2]` → `parents[3]`）导致文档中的示例命令找不到 manifest。
+- 附带：`blocked-ledger.md` 由 107 卷补至 118 卷——新增 2007 四川文、2008 北京文、2009 北京/江苏/辽宁/山东/上海文理/四川理/新课标理共 11 卷，结论全部取自 manifest 的 `resume_action`，未新增判断。
+
 ### 2013 江西卷理科：phase8-b82 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2013-jiangxi-science`，22 题（**选择 1—10、填空 11—16、解答 17—22**）；固定源 `src-e49b3b7b…`，2 页 A3（原卷印刷页 817–818），**卷内无答案**。
 - 答案：1 C；2 B；3 A；4 D；5 C；6 B；7 C；8 B；9 B；10 D；11 $\pi$；12 $\frac52$；13 $2$；14 $6$；15 $\rho\cos^2\theta=\sin\theta$；16 $[0,4]$；17 (1) $B=\frac\pi3$、(2) $b\in[\frac12,1)$；18 (1) $a_n=2n$、(2) $T_n<\frac5{64}$；19 (1) $\frac27$、(2) $E(X)=-\frac3{14}$；20 (1) 证明、(2) $\frac{\sqrt2}4$；21 (1) $\frac{x^2}4+\frac{y^2}3=1$、(2) $\lambda=2$；22 (1) 证明、(2) $a>\frac12$、(3) $S(a)$ 先增后减。
