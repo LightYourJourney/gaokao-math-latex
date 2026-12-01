@@ -9,8 +9,8 @@
 
 - 标题：1977 年·河南卷
 - 项目目录：`1977_河南卷`
-- 构建：`succeeded`（attempt `3f3180fa-837a-48f1-be3c-3d2dce6ef6bd`）
-- 审查：`passed`（2026-11-17T01:46:10+08:00）
+- 构建：`succeeded`（attempt `9c43ffd2-cca8-4e8f-9cf0-f54f6eeaae36`）
+- 审查：`passed`（2026-12-01T20:08:25+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 3；解析版 14；简答版 4；印刷版 11
 - 警告豁免：0

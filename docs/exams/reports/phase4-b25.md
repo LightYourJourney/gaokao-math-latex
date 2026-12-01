@@ -9,8 +9,8 @@
 
 - 标题：1997 年·上海卷·理工农医类
 - 项目目录：`1997_上海卷_理科`
-- 构建：`succeeded`（attempt `adfb4588-f3dc-4fc0-8bbe-34c8e1a5cacf`）
-- 审查：`passed`（2026-11-17T02:42:10+08:00）
+- 构建：`succeeded`（attempt `1f963ca3-5c44-45c1-b310-fcbe5afd6eee`）
+- 审查：`passed`（2026-12-02T04:26:23+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 6；解析版 21；简答版 8；印刷版 15
 - 警告豁免：0

@@ -9,8 +9,8 @@
 
 - 标题：1985 年·全国卷·理科
 - 项目目录：`1985_全国卷_理科`
-- 构建：`succeeded`（attempt `560aab35-5583-40ed-9ace-b6cef9e4145d`）
-- 审查：`passed`（2026-11-17T01:57:06+08:00）
+- 构建：`succeeded`（attempt `ff284776-f8ef-4fd8-afdf-e9ec57cb89fd`）
+- 审查：`passed`（2026-12-01T20:24:25+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 4；解析版 19；简答版 5；印刷版 16
 - 警告豁免：0

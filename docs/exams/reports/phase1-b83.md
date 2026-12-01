@@ -9,8 +9,8 @@
 
 - 标题：2007 年·上海卷·文科
 - 项目目录：`2007_上海卷_文科`
-- 构建：`succeeded`（attempt `9a8adc4f-de05-49c5-a2f4-eeafca7a0fa5`）
-- 审查：`passed`（2026-11-17T03:03:39+08:00）
+- 构建：`succeeded`（attempt `7a5c67b7-bcd2-40a0-92c5-fea75be99b15`）
+- 审查：`passed`（2026-12-01T21:59:07+08:00）
 - 内容候选：`eligible_blocked`
 - 页数：试题版 4；解析版 17；简答版 6；印刷版 15
 - 警告豁免：0

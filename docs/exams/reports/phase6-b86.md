@@ -9,8 +9,8 @@
 
 - 标题：2010 年·普通高等学校招生考试·山东卷·文科
 - 项目目录：`2010_山东卷_文科`
-- 构建：`succeeded`（attempt `1fdf2f3b-eb9a-47ef-9c71-44901bfc2edb`）
-- 审查：`passed`（2026-11-22T22:51:59+08:00）
+- 构建：`succeeded`（attempt `5aae7c80-cfa3-45fa-a3c7-acdd06d532cb`）
+- 审查：`passed`（2026-12-02T05:00:28+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 6；解析版 26；简答版 8；印刷版 21
 - 警告豁免：0

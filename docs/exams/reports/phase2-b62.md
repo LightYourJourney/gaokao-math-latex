@@ -9,8 +9,8 @@
 
 - 标题：1987 年·广东卷·文史类
 - 项目目录：`1987_广东卷_文史类`
-- 构建：`succeeded`（attempt `c56365fe-d499-40bd-a9cb-cfce7a1d1292`）
-- 审查：`passed`（2026-11-17T01:59:27+08:00）
+- 构建：`succeeded`（attempt `98ec047f-ef86-45c4-9dab-19adfc58aecc`）
+- 审查：`passed`（2026-12-01T20:27:24+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 7；解析版 25；简答版 8；印刷版 19
 - 警告豁免：0

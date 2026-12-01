@@ -9,8 +9,8 @@
 
 - 标题：2015 年·上海卷·文科
 - 项目目录：`2015_上海卷_文科`
-- 构建：`succeeded`（attempt `b0f8fa8f-d3f3-489f-a7f0-eb6a5a7b3be0`）
-- 审查：`passed`（2026-11-17T02:29:20+08:00）
+- 构建：`succeeded`（attempt `4ee846aa-b39c-4416-b9c4-c5cf6ab6d52e`）
+- 审查：`passed`（2026-12-02T04:19:38+08:00）
 - 内容候选：`eligible_complete`
 - 页数：试题版 6；解析版 31；简答版 8；印刷版 23
 - 警告豁免：0
