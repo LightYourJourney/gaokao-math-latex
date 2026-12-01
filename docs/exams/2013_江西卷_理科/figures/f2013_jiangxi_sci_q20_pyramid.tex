@@ -1,0 +1,32 @@
+% 2013 江西卷（理科）第 20 题 四棱锥 P-ABCD
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \coordinate (P) at (2.0,5.0);
+  \coordinate (A) at (1.0,1.5);
+  \coordinate (B) at (0.0,0.0);
+  \coordinate (C) at (2.6,0.0);
+  \coordinate (D) at (5.2,1.5);
+  \coordinate (E) at (2.6,0.75);
+  \coordinate (F) at (3.1,1.5);
+  \coordinate (G) at (3.6,3.25);
+  \draw (P)--(A);
+  \draw (P)--(B);
+  \draw (P)--(C);
+  \draw (P)--(D);
+  \draw (A)--(B);
+  \draw (B)--(C);
+  \draw (C)--(D);
+  \draw[dashed] (A)--(D);
+  \draw[dashed] (B)--(D);
+  \draw[dashed] (A)--(C);
+  \draw (C)--(F);
+  \draw[dashed] (F)--(G);
+  \draw[dashed] (P)--(A);
+  \node[above] at (P) {$P$};
+  \node[left] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[below] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[below] at (E) {$E$};
+  \node[right] at (F) {$F$};
+  \node[right] at (G) {$G$};
+\end{tikzpicture}

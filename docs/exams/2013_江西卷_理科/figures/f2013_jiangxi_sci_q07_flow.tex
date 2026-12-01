@@ -1,0 +1,24 @@
+% 2013 江西卷（理科）第 7 题 程序框图
+% 开始 → i=1,S=0 → i=i+1 → 判断 i 是否奇数：是→空白框；否→ S=2i+1
+% 两支汇合于 S<10：是→回到 i=i+1；否→输出 i → 结束
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.5pt,font=\small]
+  \node[draw,rounded corners=3pt,minimum width=1.6cm,minimum height=0.6cm] (s) at (0,7.4) {开始};
+  \node[draw,minimum width=2.6cm,minimum height=0.7cm] (i1) at (0,6.3) {$i=1,\ S=0$};
+  \node[draw,minimum width=1.5cm,minimum height=0.7cm] (inc) at (0,5.2) {$i=i+1$};
+  \node[draw,diamond,aspect=1.9,minimum width=2.9cm,minimum height=1.0cm] (odd) at (0,3.9) {$i$ 是奇数?};
+  \node[draw,minimum width=3.0cm,minimum height=0.8cm] (blank) at (-3.0,2.5) {（空白框）};
+  \node[draw,minimum width=2.4cm,minimum height=0.8cm] (ev) at (3.0,2.5) {$S=2i+1$};
+  \node[draw,diamond,aspect=1.9,minimum width=2.9cm,minimum height=1.0cm] (lt) at (0,1.1) {$S<10$?};
+  \node[draw,minimum width=1.9cm,minimum height=0.8cm] (out) at (0,-0.3) {输出 $i$};
+  \node[draw,rounded corners=3pt,minimum width=1.6cm,minimum height=0.6cm] (e) at (0,-1.4) {结束};
+  \draw[->] (s)--(i1);
+  \draw[->] (i1)--(inc);
+  \draw[->] (inc)--(odd);
+  \draw[->] (odd.west)-|(-3.0,2.5) node[pos=0.25,above]{是} (blank.north);
+  \draw[->] (odd.east)-|(3.0,2.5) node[pos=0.25,above]{否} (ev.north);
+  \draw[->] (blank.south)|-(lt.west);
+  \draw[->] (ev.south)|-(lt.east);
+  \draw[->] (lt.south)--node[right]{否}(out.north);
+  \draw[->] (out)--(e);
+  \draw[->] (lt.west)-|(-4.6,5.2) node[pos=0.2,left]{是} (inc.west);
+\end{tikzpicture}
