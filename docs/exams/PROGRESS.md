@@ -1,3 +1,14 @@
+### 2013 山东卷文科：phase8-b81 转录与四版封账（2026-12-01；`closed`）
+- 对象：`gk-2013-regular-shandong-arts`，22 题（**选择 1—12、填空 13—16、解答 17—22**）；固定源 `src-c62be6fa…`，2 页 A3（原卷印刷页 835–836），**卷内无答案**。
+- 答案：1 C；2 A；3 D；4 B；5 A；6 C；7 B；8 A；9 D；10 B；11 D；12 C；13 $2\sqrt2$；14 $\sqrt2$；15 $5$；16 ①③④；17 (1) $\frac12$、(2) $\frac3{10}$；18 (1) $\omega=1$、(2) 最大值 $\frac{\sqrt3}2$、最小值 $-1$；19 (1)(2) 证明；20 (1) $a_n=2n-1$、(2) $T_n=3-\frac{2n+3}{2^n}$；21 (1) 分段单调区间、(2) $\ln a<-2b$；22 (1) $\frac{x^2}2+y^2=1$、(2) $t=\frac{2\sqrt3}3$ 或 $t=2$。
+- **第 16 题旧阻塞的解决**：按“正对数”定义逐条验证，① 对 $a\ge1$ 与 $0<a<1$ 均成立；② 取 $a=2,b=\frac12$ 即反例；③④ 分情况成立。真命题为 **①③④**，此前常见答案 ③④ 漏掉①，已改正。不是源题歧义。
+- **第 22 题旧阻塞的解决**：设 $A(\sqrt2\cos\alpha,\sin\alpha)$、$B(\sqrt2\cos\beta,\sin\beta)$，面积条件给 $|\sin(\beta-\alpha)|=\frac{\sqrt3}2$，故 $\cos(\beta-\alpha)=\pm\frac12$。由 $P=\frac t2(OA+OB)$ 在椭圆上得 $t^2=2/[1+\cos(\beta-\alpha)]$，于是 $t=\frac{2\sqrt3}3$ 或 $t=2$。题面用“求实数 $t$ 的值”的单数措辞，但条件确实允许两组构型；本库并列记录两组，并在答案要点中注明。
+- 复算要点：第 6 题 $-1.2\to0.8$、$1.2\to0.2$；第 7 题 $B=2A$ 与正弦定理得 $A=30^\circ,C=90^\circ,c=2$；第 10 题剩余分数为 $87,90,90,91,91,94,94$，方差 $36/7$；第 11 题 $p=4\sqrt3/3$；第 12 题 $x=2y$ 时 $z/(xy)$ 最小，$x+2y-z=2-2(y-1)^2\le2$；第 21(1) 题 $f'=(2ax^2+bx-1)/x$，按 $a=0,b\le0$、$a=0,b>0$、$a>0$ 分类。
+- **自查纠错**：草稿第 10 题茎叶图 `array` 少一列，触发 “Extra alignment tab”，已改为 `c|ccccccc`；解析版/印刷版 ①③④ 缺字，显示为空白方框，已将关键答案改为 `\textcircled{1}\textcircled{3}\textcircled{4}` 并复编；第 17(2) 题长行 Underfull，改写为完整句并合并段落后消除。
+- 图稿：4 幅 TikZ（第 4 题正四棱锥正视图、第 6 题程序框图、第 9 题四候选图象、第 19 题四棱锥），坐标取自原页矢量层。
+- 验收：四版 5/23/7/19 页（共 54 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，54 页 pass 432；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **769 卷 / 775 来源 / 615 批次**，complete **651**、blocked 118，未绑定 **7**；revision 12817。
+
 ### 2012 辽宁卷文科：phase8-b80 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2012-liaoning-arts`，24 题（**选择 1—12、填空 13—16、解答 17—21、选做 22—24 三选一全收**）；固定源 `src-ee2c99e8…`，2 页 A3（原卷印刷页 753–754），**卷内无答案**。
 - 答案：1 D；2 B；3 A；4 B；5 C；6 A；7 C；8 B；9 D；10 D；11 C；12 C；13 $12+\pi$；14 $2$；15 $2\sqrt3$；16 $3\sqrt3$；17 (1) $\frac12$、(2) $\frac34$；18 (1) 证明、(2) $\frac16$；19 (1) 无关联（$\chi^2\approx3.03$）、(2) $\frac7{10}$；20 (1) $t=\sqrt5$、$S_{\max}=6$、(2) $\frac{x^2}9-y^2=1$（$x<-3$）；21 证明；22 证明；23 (1) $\rho=2$、$\rho=4\cos\theta$、交点 $(2,\pm\frac\pi3)$、(2) $x=1,y=t,t\in[-\sqrt3,\sqrt3]$；24 (1) $2$、(2) $[1,+\infty)$。

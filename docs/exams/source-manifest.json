@@ -5068,6 +5068,14 @@
         "gk-2012-liaoning-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b81",
+      "issues": [],
+      "paper_ids": [
+        "gk-2013-regular-shandong-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5077,7 +5085,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "0e3b23d4-5d72-4ade-b6b1-9e358351a06e",
+  "last_transaction_id": "b7925f02-7626-4d27-ba8b-9cb3fb3a2937",
   "papers": [
     {
       "blocked_from": null,
@@ -57530,9 +57538,83 @@
       "title": "2012 年·辽宁卷·文科",
       "track": "arts",
       "year": 2012
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_文科/figures/f2013_shandong_arts_q04_pyramid_view.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_文科/figures/f2013_shandong_arts_q06_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_文科/figures/f2013_shandong_arts_q09_graphs.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2013_山东卷_文科/figures/f2013_shandong_arts_q19_pyramid.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2013_gaokao_shandong_arts",
+        "id": "gk-2013-regular-shandong-arts",
+        "note": "批次 phase8-b81；固定源为 2 页 A3 题面，原卷印刷页 835–836，卷内无答案；答案等级 D（独立推导、逐题复算）。题号：选择 1—12、填空 13—16、解答 17—22，共 22 题。源内不印分值。第 16 题按定义逐条验证，真命题为 ①③④（此前常见答案 ③④ 漏 ①）；第 22 题面积条件给 |sin(β−α)|=√3/2，故 t=2√3/3 或 t=2 两组解，题面单数措辞不足以排除其中一组，已并列记录。第 4、6、9、19 题图以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "山东卷",
+        "structure": {
+          "填空题": [
+            13,
+            16
+          ],
+          "解答题": [
+            17,
+            22
+          ],
+          "选择题": [
+            1,
+            12
+          ]
+        },
+        "track": "文科",
+        "variant": "山东文科 2013"
+      },
+      "issue_ids": [
+        "ISSUE-1560",
+        "ISSUE-1561",
+        "ISSUE-1562",
+        "ISSUE-1563"
+      ],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2013-regular-shandong-arts",
+      "production_state": "complete",
+      "project_dir": "2013_山东卷_文科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2013/2013_数学真题_山东文_答案要点.md",
+        "combined_rendered": "2013/2013_数学真题_山东文_含解析.md",
+        "questions": "2013/2013_数学真题_山东文_试题.md",
+        "solution_body": "2013/2013_数学真题_山东文_解析正文.md"
+      },
+      "source_ids": [
+        "src-c62be6fab9e01af965f1a403c85bc7fe583ef9fafc4667eaf7bb49ed3f6009b9"
+      ],
+      "title": "2013 年·山东卷·文科",
+      "track": "arts",
+      "year": 2013
     }
   ],
-  "revision": 12801,
+  "revision": 12817,
   "schema_version": 1,
   "sources": [
     {
@@ -71065,8 +71147,8 @@
       "exam_type": "regular",
       "git_blob_oid": "533b497c5575240fd863d665d5fd69223b0c86f9",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2013-regular-shandong-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2013山东文.pdf",
       "regions": [],
       "source_id": "src-c62be6fab9e01af965f1a403c85bc7fe583ef9fafc4667eaf7bb49ed3f6009b9",
