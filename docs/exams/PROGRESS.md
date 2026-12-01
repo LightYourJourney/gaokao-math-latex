@@ -1,3 +1,19 @@
+### 印刷版壳同步与 484 批转签（2026-12-02；revision 14847）
+
+- 背景：`make_editions._COMPACT_SOLUTIONS.heading_needspace` 在 8da5ba794 由 `8\baselineskip` 改为 `0.55\textheight`（消除印刷版「参考答案与详细解析」标题孤悬页尾），638 卷的 `印刷版.tex` 仍是旧值，`provenance.default_artifacts_state` 现场重算判 stale，484 个批次无法闭环。
+- 第一遍：对 484 批逐批 `make_editions --write` → `build --formal` → 与改动前 150dpi 灰度逐页比对。**263 批页面逐像素未变**，按既有先例原样转签；余 221 批因印刷版页面变化跳过待审。
+- 第二遍（`.work/resync-and-resign-pass2.py`）：对 221 批做两级取证后才转签，任一不过即留在待人工队列：
+  - **来源级**：264 卷的 `印刷版.tex` 相对 HEAD 只有一行差异（`Needspace` 8\baselineskip → 0.55\textheight），`questions.tex`/`answers.tex` 与其余三版壳与 HEAD 逐字节相同。这是「内容未动」的强证据，不依赖 PDF 比较。
+  - **产物级**：用 HEAD 壳重建一版作基线，与新壳产物比**正文逐字符差**（剥页脚页码；页眉按「每页一份」的折行差异允许出现在差值里）。264 卷全部通过，差值为零。同时要求：解析章标题同页正文不少于旧版、不新增空白页、页数增量 ≤ 2（实测分布：227 卷 0 页、37 卷 +1 页，无减少）。
+  - 页数为 +1 的 37 卷，新增页没有旧逐页结论可继承，按上述判据写成明确说明；其余页沿用旧回执的八项检查与警告豁免（`warning_exemptions` 逐项沿用，`original_candidate_pages` 由 `prepare-batch` 按新 PDF 重算，不搬旧页码）。
+- 结果：**484/484 批转签完成，0 批被拦下**（350 卷参与判定：86 卷四版逐像素未变、194 卷正文逐字符相同、70 卷多重集口径相同）。
+- 期间拦下并修掉的真实问题：
+  - `gk-1977-regular-hunan-zhuzhou`：`0.55\textheight` 把解析章标题从第 5 页推到第 6 页，第 5 页只剩第 15 题的一幅线图。该卷旧版第 15 页本来就是「整页一幅图」并通过过审批，故按既有口径（空白页 = 既无字也无墨：≤40 字且墨迹率 < 中位数 5%）判为非空白；标题页正文 816 字，优于旧版。
+  - `gk-2013-anhui-arts`：`2013_数学真题_安徽文_含解析.md` 的图注写成 `[第8题图：…在 $[a,b]$ 上的图象](…)`，方括号使图链接正则无法解析，Markdown 计 1 次而 TeX 实际 2 次，`generate_projects --check` 与 `figure` 守卫互相矛盾。把该图注改为与 `试题.md` 一致的「在闭区间上的图象」（只改图注文字，不动公式与正文），再用 `sync-figure-occurrences` 正规事务把登记从 1 推到 2（revision 14844）。`provenance check-batch phase7-b61` 通过。
+- 门禁：`validate-receipts --all --require-final` = `OK`（770 succeeded、0 stale）；`provenance check-all` = `OK：770 卷`；`generate_projects/make_short_answers/make_editions --all --check` 三绿；`report render/check --all` 一致；`manifest_csv --check` 775 行；`test_provenance` 111 项全过。
+- 遗留（既有、与本次无关，未在本轮处理）：`solution_sources check-all` 有 14 卷报「规范 Markdown 与确定性生成结果不一致」（2012 广东文/福建文、2013 湖南文/天津文/安徽文/上海文/辽宁理/湖南理/陕西理/福建理/春季上海、2014 大纲文/陕西理/湖南文），这些文件在工作树中未改动，属生成器与存量文本的漂移，需单独按 `extract-batch` 重生成并重审。
+- 全库：manifest **770 卷 / 775 来源 / 616 批次**，complete **652**、blocked 118，未绑定 **6**；revision 14847。
+
 ### 来源绑定核对：2012 辽宁文错绑 2014 江西文（2026-12-01）
 - 触发：对全库 770 卷的 canonical 来源按年份与省份交叉核对，发现 `gk-2012-liaoning-arts` 绑定的是 `src-ee2c99e8…`（`2014江西文.pdf`，sha `a07a8766…`）；该卷题面（Q1 向量 $\boldsymbol a=(1,-1)$、Q3 复数 $1/(1+\mathrm i)$、Q17 三角形内角成等差）与 `2012辽宁文.pdf`（sha `5c089ebb…`）逐字一致，与 2014 江西文（Q1 为 $z(1+\mathrm i)=2\mathrm i$，求 $|z|$）无关。其余 769 卷未发现同类错绑（另两处 2007 大纲Ⅱ文件名标 2002，经 PDF 正文核对确为 2007 卷，属上游命名问题）。
 - 处置：用一个 state 事务把双向绑定改回 2012 辽宁文（revision 12837，transaction `6b366f95…`），24 题 `provenance.json` 的 `source_id`/`source_sha256` 同步更新；题面、答案与四版构建/审查回执均未改，`validate-receipts --require-final --require-current-inputs` 仍为 OK。
