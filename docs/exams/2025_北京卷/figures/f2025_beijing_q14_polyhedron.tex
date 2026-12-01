@@ -1,0 +1,16 @@
+% 2025 北京卷 第 14 题 多面体（示意）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0); \coordinate (B) at (80,0);
+\coordinate (C) at (80,60); \coordinate (D) at (40,60);
+\coordinate (E) at (40,30); \coordinate (F) at (0,30);
+\coordinate (R) at (0,55); \coordinate (S) at (40,85); \coordinate (T) at (80,85);
+\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw (A)--(R)--(F);
+\draw (C)--(T)--(D);
+\draw (R)--(S)--(T);
+\draw[dashed] (S)--(E);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$};
+\node[right] at (C){$C$}; \node[above right] at (D){$D$};
+\node[right] at (E){$E$}; \node[left] at (F){$F$};
+\node[left] at (R){$R$}; \node[above] at (S){$S$}; \node[right] at (T){$T$};
+\end{tikzpicture}

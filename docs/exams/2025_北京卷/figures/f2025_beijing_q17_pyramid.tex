@@ -1,0 +1,15 @@
+% 2025 北京卷 第 17 题 四棱锥
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0); \coordinate (B) at (90,0);
+\coordinate (C) at (110,40); \coordinate (D) at (20,40);
+\coordinate (P) at (55,120);
+\coordinate (E) at (100,20); \coordinate (F) at (37.5,80); \coordinate (G) at (72,60);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (P)--(A); \draw (P)--(B); \draw (P)--(C); \draw (P)--(D);
+\draw (F)--(G);
+\fill (E) circle (1.2bp); \fill (F) circle (1.2bp); \fill (G) circle (1.2bp);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$};
+\node[right] at (C){$C$}; \node[left] at (D){$D$};
+\node[above] at (P){$P$}; \node[below right] at (E){$E$};
+\node[left] at (F){$F$}; \node[right] at (G){$G$};
+\end{tikzpicture}
