@@ -2,11 +2,11 @@
 
 - 来源总数：**775**（普通高考 734，春季高考 41）。
 - 来源状态：ready 775
-- 试卷总数：**767**；生产状态：blocked 118，complete 649
-- 批次总数：**613**；manifest 状态：closed 516，closed_with_blockers 97
-- 正式复核门禁：FINALIZED 129，INVALID_OR_STALE 484
-- 已编译版本：3068/3068；构建回执状态：succeeded 767
-- review 回执状态：passed 767
+- 试卷总数：**768**；生产状态：blocked 118，complete 650
+- 批次总数：**614**；manifest 状态：closed 517，closed_with_blockers 97
+- 正式复核门禁：FINALIZED 130，INVALID_OR_STALE 484
+- 已编译版本：3072/3072；构建回执状态：succeeded 768
+- review 回执状态：passed 768
 - 问题总账：1559 条，未解决问题：362，阻塞完成 261。
 - 回执日志警告汇总（包含待复核回执）：Overfull 37，Underfull 140，豁免记录 177。
 - 回执完整性：build 缺失 0 / 无效 0；review 缺失 0 / 无效 0。
@@ -628,3 +628,4 @@
 | phase8-b77 | 1 | closed | FINALIZED | unavailable |
 | phase8-b78 | 1 | closed | FINALIZED | unavailable |
 | phase8-b79 | 1 | closed | FINALIZED | unavailable |
+| phase8-b80 | 1 | closed | FINALIZED | unavailable |
