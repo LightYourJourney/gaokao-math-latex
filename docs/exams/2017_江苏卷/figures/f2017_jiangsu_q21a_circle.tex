@@ -1,0 +1,22 @@
+% 2017 江苏卷 第 21A 题 半圆与切线（PC 切于 C，AP⊥PC）
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \coordinate (O) at (0,0);
+  \def\r{2.4}
+  \draw (-\r,0)--(\r,0);
+  \draw (-\r,0) arc (180:0:\r);
+  \coordinate (A) at (-\r,0);
+  \coordinate (B) at (\r,0);
+  \coordinate (C) at (65:\r);
+  \coordinate (P) at (-0.96,3.10);
+  \draw (P)--(C);
+  \draw (P)--(A);
+  \draw (A)--(C);
+  \draw (C)--(B);
+  \draw (O)--(C);
+  \fill (O) circle (1.0pt);
+  \node[below] at (O) {\(O\)};
+  \node[below left] at (A) {\(A\)};
+  \node[below right] at (B) {\(B\)};
+  \node[above right] at (C) {\(C\)};
+  \node[left] at (P) {\(P\)};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+% 2017 江苏卷 第 6 题 圆柱与内切球（球与上下底面及母线均相切）
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  % 圆柱上下底
+  \draw (0,2.8) ellipse (1.4 and 0.35);
+  \draw (0,0) ellipse (1.4 and 0.35);
+  \draw[dashed] (-1.4,0) arc (180:360:1.4 and 0.35);
+  \draw[dashed] (-1.4,2.8) arc (180:360:1.4 and 0.35);
+  % 母线
+  \draw (-1.4,0)--(-1.4,2.8);
+  \draw (1.4,0)--(1.4,2.8);
+  % 内切球（半径等于圆柱半径，球心在轴中点）
+  \draw (0,1.4) circle (1.4);
+  \draw[dashed] (0,1.4) ellipse (1.4 and 0.35);
+  % 球心与轴
+  \fill (0,1.4) circle (1.2pt);
+  \draw[dashed] (0,0)--(0,2.8);
+  \node[right] at (0.05,1.4) {\(O\)};
+  \node[below] at (0,-0.05) {\(O_{1}\)};
+  \node[above] at (0,2.82) {\(O_{2}\)};
+\end{tikzpicture}

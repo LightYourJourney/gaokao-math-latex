@@ -1,0 +1,17 @@
+% 2017 江苏卷 第 4 题 算法流程图（按源图重绘，判断支路标签为拉丁 Y/N）
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small,line width=0.5pt]
+  \node[draw,rounded corners=3pt,minimum width=2.4cm,minimum height=0.7cm] (s) at (0,7.2) {开始};
+  \node[draw,minimum width=2.6cm,minimum height=0.7cm] (i) at (0,6.0) {输入 \(x\)};
+  \node[draw,diamond,aspect=2,minimum width=3.0cm,minimum height=0.9cm] (c) at (0,4.7) {\(x\geqslant1\)?};
+  \node[draw,minimum width=2.8cm,minimum height=0.8cm] (y) at (-2.8,3.1) {\(y\leftarrow2^{x}\)};
+  \node[draw,minimum width=3.4cm,minimum height=0.8cm] (n) at (2.9,3.1) {\(y\leftarrow2+\log_{2}x\)};
+  \node[draw,minimum width=2.6cm,minimum height=0.8cm] (o) at (0,1.5) {输出 \(y\)};
+  \node[draw,rounded corners=3pt,minimum width=2.4cm,minimum height=0.7cm] (e) at (0,0.3) {结束};
+  \draw[->] (s)--(i);
+  \draw[->] (i)--(c);
+  \draw[->] (c.west)--node[above]{Y}(y.north);
+  \draw[->] (c.east)--node[above]{N}(n.north);
+  \draw[->] (y.south)--(y.south|-o.west) -- (o.west);
+  \draw[->] (n.south)--(n.south|-o.east) -- (o.east);
+  \draw[->] (o)--(e);
+\end{tikzpicture}

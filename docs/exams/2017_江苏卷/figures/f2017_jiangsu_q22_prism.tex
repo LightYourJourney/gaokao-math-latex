@@ -1,0 +1,35 @@
+% 2017 江苏卷 第 22 题 平行六面体 ABCD-A1B1C1D1（AA1⊥底面）
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.0,0);
+  \coordinate (D) at (-1.2,1.8);
+  \coordinate (C) at (1.8,1.8);
+  \coordinate (A1) at (0,2.6);
+  \coordinate (B1) at (3.0,2.6);
+  \coordinate (D1) at (-1.2,4.4);
+  \coordinate (C1) at (1.8,4.4);
+  % 底面可见棱
+  \draw (A)--(B);
+  \draw (B)--(C);
+  \draw (C)--(D);
+  % 底面被遮挡棱
+  \draw[dashed] (D)--(A);
+  % 侧棱
+  \draw (A)--(A1);
+  \draw (B)--(B1);
+  \draw (C)--(C1);
+  \draw[dashed] (D)--(D1);
+  % 顶面
+  \draw (A1)--(B1)--(C1)--(D1)--cycle;
+  % 题设两条对角线
+  \draw[dashed] (A1)--(B);
+  \draw[dashed] (A)--(C1);
+  \node[below left] at (A) {\(A\)};
+  \node[below right] at (B) {\(B\)};
+  \node[right] at (C) {\(C\)};
+  \node[left] at (D) {\(D\)};
+  \node[left] at (A1) {\(A_{1}\)};
+  \node[right] at (B1) {\(B_{1}\)};
+  \node[right] at (C1) {\(C_{1}\)};
+  \node[left] at (D1) {\(D_{1}\)};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% 2017 江苏卷 第 12 题 三个向量（示意：B 与 A 分居 OC 两侧）
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.5pt,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (4.2,0);
+  \coordinate (C) at (1.55,2.65);
+  \coordinate (B) at (-1.55,2.65);
+  \draw[->] (O)--(A) node[below right] {\(A\)};
+  \draw[->] (O)--(B) node[above left] {\(B\)};
+  \draw[->] (O)--(C) node[right] {\(C\)};
+  \draw (1.0,0) arc (0:60:1.0);
+  \node at (1.25,0.32) {\(\alpha\)};
+  \node[below left] at (O) {\(O\)};
+\end{tikzpicture}

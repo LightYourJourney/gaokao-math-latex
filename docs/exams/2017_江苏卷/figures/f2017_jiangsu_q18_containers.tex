@@ -1,0 +1,65 @@
+% 2017 江苏卷 第 18 题 两个玻璃容器（左：正四棱柱；右：正四棱台）
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  % ===== 容器 I =====
+  \begin{scope}[shift={(-3.6,0)}]
+    \def\w{2.2}\def\hh{3.2}\def\dx{0.75}\def\dy{0.55}
+    % 底面与顶面
+    \draw (0,0)--(\w,0)--(\w,\hh)--(0,\hh)--cycle;
+    \draw (\dx,\dy)--(\w+\dx,\dy)--(\w+\dx,\hh+\dy)--(\dx,\hh+\dy)--cycle;
+    \draw (0,\hh)--(\dx,\hh+\dy);
+    \draw (\w,\hh)--(\w+\dx,\hh+\dy);
+    \draw (0,0)--(\dx,\dy);
+    \draw (\w,0)--(\w+\dx,\dy);
+    % 被遮挡的棱
+    \draw[dashed] (\dx,\dy)--(\dx,\hh+\dy);
+    \draw[dashed] (0,0)--(\dx,\dy);
+    % 水面
+    \draw[dashed] (0,1.2)--(\w,1.2);
+    \draw[dashed] (0,1.2)--(\dx,1.2+\dy);
+    \draw[dashed] (\w,1.2)--(\w+\dx,1.2+\dy);
+    % 玻璃棒 A → CC1 上的点（C 为右后下顶点）
+    \coordinate (A) at (0,0);
+    \coordinate (P) at (\w+\dx,\hh-0.2+\dy);
+    \draw[dashed] (A)--(1.0,1.2);
+    \draw (1.0,1.2)--(P);
+    \node[below left] at (A) {\(A\)};
+    \node[below right] at (\w,0) {\(B\)};
+    \node[below right] at (\w+\dx,\dy) {\(C\)};
+    \node[left] at (\dx,\dy) {\(D\)};
+    \node[right] at (P) {\(C_{1}\)};
+    \node at (\w/2+\dx/2,-0.45) {容器 I};
+  \end{scope}
+  % ===== 容器 II =====
+  \begin{scope}[shift={(3.3,0)}]
+    \def\wb{1.0}\def\wt{2.35}\def\hh{3.2}\def\dx{0.8}\def\dy{0.6}
+    % 下底
+    \draw (-\wb,0)--(\wb,0);
+    \draw[dashed] (-\wb,0)--(-\wb+\dx,\dy);
+    \draw[dashed] (\wb,0)--(\wb+\dx,\dy);
+    \draw[dashed] (-\wb+\dx,\dy)--(\wb+\dx,\dy);
+    % 上底
+    \draw (-\wt,\hh)--(\wt,\hh);
+    \draw (-\wt+\dx,\hh+\dy)--(\wt+\dx,\hh+\dy);
+    \draw (-\wt,\hh)--(-\wt+\dx,\hh+\dy);
+    \draw (\wt,\hh)--(\wt+\dx,\hh+\dy);
+    % 侧棱
+    \draw (-\wb,0)--(-\wt,\hh);
+    \draw (\wb,0)--(\wt,\hh);
+    \draw (-\wb+\dx,\dy)--(-\wt+\dx,\hh+\dy);
+    \draw (\wb+\dx,\dy)--(\wt+\dx,\hh+\dy);
+    % 水面
+    \draw[dashed] (-1.47,1.2)--(1.47,1.2);
+    \draw[dashed] (-1.47,1.2)--(-0.67,1.8);
+    \draw[dashed] (1.47,1.2)--(2.27,1.8);
+    % 玻璃棒 E → GG1 上一点
+    \coordinate (E) at (-\wb,0);
+    \coordinate (Q) at (2.36,2.4);
+    \draw[dashed] (E)--(-0.16,0.6);
+    \draw (-0.16,0.6)--(Q);
+    \node[below left] at (E) {\(E\)};
+    \node[below right] at (\wb,0) {\(G\)};
+    \node[right] at (Q) {\(G_{1}\)};
+    \node[left] at (-\wt,\hh) {\(E_{1}\)};
+    \node[below] at (0,-0.45) {容器 II};
+  \end{scope}
+\end{tikzpicture}

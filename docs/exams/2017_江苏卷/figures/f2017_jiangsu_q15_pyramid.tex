@@ -1,0 +1,24 @@
+% 2017 江苏卷 第 15 题 三棱锥 A-BCD（E 在 AD、F 在 BD 上，EF⊥AD）
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \coordinate (A) at (2.2,4.2);
+  \coordinate (B) at (0,1.7);
+  \coordinate (C) at (2.6,0);
+  \coordinate (D) at (5.0,1.7);
+  \coordinate (E) at ($(A)!0.55!(D)$);
+  \coordinate (F) at ($(B)!0.5!(D)$);
+  % 可见棱
+  \draw (A)--(B);
+  \draw (A)--(D);
+  \draw (A)--(C);
+  \draw (B)--(C);
+  \draw (C)--(D);
+  % 被遮挡的 BD 与 EF
+  \draw[dashed] (B)--(D);
+  \draw[dashed] (E)--(F);
+  \fill (E) circle (1.1pt) node[right] {\(E\)};
+  \fill (F) circle (1.1pt) node[below left,inner sep=1pt] {\(F\)};
+  \node[above] at (A) {\(A\)};
+  \node[left] at (B) {\(B\)};
+  \node[below] at (C) {\(C\)};
+  \node[right] at (D) {\(D\)};
+\end{tikzpicture}
