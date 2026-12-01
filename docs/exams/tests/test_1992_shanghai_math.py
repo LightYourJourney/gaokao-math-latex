@@ -5,7 +5,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-ANSWER_FILE = ROOT.parent / "1992/1992_上海_答案要点.md"
+ANSWER_FILE = ROOT.parents[1] / "1992/1992_上海_答案要点.md"
 sys.path.insert(0, str(ROOT / "tools"))
 import solution_sources
 

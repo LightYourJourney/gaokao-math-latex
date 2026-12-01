@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT.parent / '1989'
+SOURCES = ROOT.parents[1] / '1989'
 
 
 def block(text, number):

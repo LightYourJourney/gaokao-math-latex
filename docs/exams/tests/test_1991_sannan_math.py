@@ -7,7 +7,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT.parent / "1991"
+SOURCE = ROOT.parents[1] / "1991"
 sys.path.insert(0, str(ROOT / "tools"))
 import solution_sources
 

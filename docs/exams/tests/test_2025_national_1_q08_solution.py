@@ -5,8 +5,8 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-ANSWER_SOURCE = PROJECT.parent / "2025" / "2025_数学真题_答案要点.md"
-SOLUTION_SOURCE = PROJECT.parent / "2025" / "2025_数学真题_解析正文.md"
+ANSWER_SOURCE = PROJECT.parents[1] / "2025" / "2025_数学真题_答案要点.md"
+SOLUTION_SOURCE = PROJECT.parents[1] / "2025" / "2025_数学真题_解析正文.md"
 
 
 class National1Question8SolutionTests(unittest.TestCase):

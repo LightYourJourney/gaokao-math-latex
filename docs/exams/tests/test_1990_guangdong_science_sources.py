@@ -7,7 +7,7 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-EXAMS = PROJECT.parent
+EXAMS = PROJECT.parents[1]
 QUESTIONS = EXAMS / '1990' / '1990_数学真题_广东理_试题.md'
 ANSWERS = EXAMS / '1990' / '1990_数学真题_广东理_答案要点.md'
 SOLUTIONS = EXAMS / '1990' / '1990_数学真题_广东理_解析正文.md'

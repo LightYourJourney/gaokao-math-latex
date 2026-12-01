@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 
-SOURCE = Path(__file__).resolve().parents[2] / '1989' / '1989_数学真题_广东理_来源转录.md'
+SOURCE = Path(__file__).resolve().parents[3] / '1989' / '1989_数学真题_广东理_来源转录.md'
 
 
 class GuangdongScience1989MathTests(unittest.TestCase):

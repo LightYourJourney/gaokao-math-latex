@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT.parent / "math-gaokao-2017-2026" / "tools"))
+sys.path.insert(0, str(ROOT.parents[1] / "math-gaokao-2017-2026" / "tools"))
 
 import issues as issues_module
 import provenance
@@ -274,7 +274,7 @@ class ProvenanceFixture:
     def copy_real(self, relative):
         target = self.root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT.parent / relative, target)
+        shutil.copy2(ROOT.parents[1] / relative, target)
 
     def write(self, relative, text):
         target = self.root / relative
@@ -1801,7 +1801,7 @@ class LiveRepositoryTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.root = ROOT.parent
+        cls.root = ROOT.parents[1]
         cls.manifest = load_manifest(ROOT / "source-manifest.json")
 
     def provenance_papers(self):

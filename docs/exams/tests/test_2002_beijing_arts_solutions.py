@@ -6,7 +6,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT.parent / "2002"
+PAPER = ROOT.parents[1] / "2002"
 QUESTIONS = PAPER / "2002_数学真题_北京文_试题.md"
 ANSWERS = PAPER / "2002_数学真题_北京文_答案要点.md"
 SOLUTIONS = PAPER / "2002_数学真题_北京文_解析正文.md"

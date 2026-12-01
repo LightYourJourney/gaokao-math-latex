@@ -14,7 +14,7 @@ SOURCE_ID = 'src-c2f96b8723b85758e1407771ee05f1bb5c457c71a0bc567c01f84ea8c3fadbd
 SOURCE_SHA = '16fdb675583e09b4e3353e9903365aa152e21e3327b24a56b0101dbff5ceb6e9'
 sys.path.insert(0, str(ROOT / 'tools'))
 import solution_sources
-sys.path.insert(0, str(ROOT.parent / 'math-gaokao-2017-2026' / 'tools'))
+sys.path.insert(0, str(ROOT.parents[1] / 'math-gaokao-2017-2026' / 'tools'))
 import md2tex
 
 

@@ -32,19 +32,19 @@ class LayoutPolicyTests(unittest.TestCase):
 
     def test_reviewed_pagination_boundaries_reserve_space_in_source(self):
         cases = {
-            ROOT.parent / "2017" / "2017_数学真题_文_解析正文.md": [
+            ROOT.parents[1] / "2017" / "2017_数学真题_文_解析正文.md": [
                 ("**情形二：长轴在 $y$ 轴上**", r"\\Needspace\{0\.25\\textheight\}"),
             ],
-            ROOT.parent / "2018" / "2018_数学真题_文_解析正文.md": [
+            ROOT.parents[1] / "2018" / "2018_数学真题_文_解析正文.md": [
                 ("### 第 23 题（10 分，不等式选讲）", r"\\Needspace\{0\.5\\textheight\}"),
                 ("**第二步：与已知条件联立。**", r"\\Needspace\{0\.25\\textheight\}"),
                 ("## 选考题（现行考纲已取消，仅存档）", r"\\Needspace\{0\.4\\textheight\}"),
             ],
-            ROOT.parent / "2018" / "2018_数学真题_理_解析正文.md": [
+            ROOT.parents[1] / "2018" / "2018_数学真题_理_解析正文.md": [
                 ("### 第 20 题（12 分，二项分布与决策）", r"\\Needspace\{0\.5\\textheight\}"),
                 ("### 第 23 题（10 分，绝对值不等式）", r"\\Needspace\{0\.5\\textheight\}"),
             ],
-            ROOT.parent / "2018" / "2018_数学真题_理_试题.md": [
+            ROOT.parents[1] / "2018" / "2018_数学真题_理_试题.md": [
                 ("## 一、选择题", r"\\Needspace\{0\.4\\textheight\}"),
             ],
         }

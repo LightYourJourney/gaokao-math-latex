@@ -7,7 +7,7 @@ from fractions import Fraction
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROOT = PROJECT.parent
+ROOT = PROJECT.parents[1]
 sys.path.insert(0, str(PROJECT / "tools"))
 import solution_sources  # noqa: E402
 

@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = ROOT.parent
-sys.path.insert(0, str(ROOT.parent / "math-gaokao-2017-2026/tools"))
+REPO = ROOT.parents[1]
+sys.path.insert(0, str(ROOT.parents[1] / "math-gaokao-2017-2026/tools"))
 import md2tex
 
 QUESTIONS = REPO / "1986/1986_数学真题_广东文_试题.md"

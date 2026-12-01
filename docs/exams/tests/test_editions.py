@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT.parent / "math-gaokao-2017-2026" / "tools"))
+sys.path.insert(0, str(ROOT.parents[1] / "math-gaokao-2017-2026" / "tools"))
 
 from manifest import atomic_write_json, file_sha256, load_manifest
 from transaction import TRANSACTIONS_RELATIVE, recover_transactions
@@ -125,7 +125,7 @@ class RepositoryFixture:
         ]:
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT.parent / relative, target)
+            shutil.copy2(ROOT.parents[1] / relative, target)
 
         papers = papers if papers is not None else [paper_entry()]
         self.manifest_path = self.root / MANIFEST_TARGET
@@ -333,7 +333,7 @@ class LiveShellsAreByteIdenticalTests(unittest.TestCase):
     """
 
     def test_every_repository_shell_is_reproducible_from_the_templates(self):
-        repo = ROOT.parent
+        repo = ROOT.parents[1]
         manifest = load_manifest(ROOT / "source-manifest.json")
         templates = load_templates(repo)
         for paper in manifest["papers"]:

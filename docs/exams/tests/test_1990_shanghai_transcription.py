@@ -5,7 +5,7 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-TRANSCRIPT = PROJECT.parent / "1990" / "1990_数学真题_上海_试题.md"
+TRANSCRIPT = PROJECT.parents[1] / "1990" / "1990_数学真题_上海_试题.md"
 
 
 class Shanghai1990TranscriptionTests(unittest.TestCase):

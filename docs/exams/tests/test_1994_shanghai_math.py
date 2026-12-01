@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT.parent / '1994' / '1994_数学真题_上海_试题.md'
+SOURCE = ROOT.parents[1] / '1994' / '1994_数学真题_上海_试题.md'
 
 
 def quadrant_clip(polygon):

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 TOOLS = ROOT / "math-gaokao-latex/tools"
 sys.path.insert(0, str(TOOLS))
 spec = importlib.util.spec_from_file_location("report", TOOLS / "report.py")
@@ -70,7 +70,7 @@ class ReportFactsTest(unittest.TestCase):
         outputs = report.render_outputs(self.facts)
         self.assertEqual(set(outputs), set(report.OUTPUT_TARGETS))
         self.assertTrue(all(value.endswith("\n") for value in outputs.values()))
-        self.assertIn("来源总数：**775**", outputs["math-gaokao-latex/reports/baseline.md"])
+        self.assertIn("来源总数：**775**", outputs["docs/exams/reports/baseline.md"])
 
     def test_readme_points_to_the_source_manifest_csv_projection(self):
         outputs = report.render_outputs(self.facts)
@@ -168,8 +168,8 @@ class ReportTransactionInputsTest(unittest.TestCase):
 
         with mock.patch.object(report, "_sha256", side_effect=digest):
             report._transaction_inputs(ROOT, manifest)
-        self.assertIn("math-gaokao-latex/reports/phase0-b01.md", seen)
-        self.assertIn("math-gaokao-latex/reports/phase1-b07.md", seen)
+        self.assertIn("docs/exams/reports/phase0-b01.md", seen)
+        self.assertIn("docs/exams/reports/phase1-b07.md", seen)
         self.assertIn("math-gaokao-latex/new-paper/provenance.json", seen)
         self.assertIn("math-gaokao-latex/new-paper/receipts/build.json", seen)
         self.assertIn("math-gaokao-latex/new-paper/receipts/review.json", seen)

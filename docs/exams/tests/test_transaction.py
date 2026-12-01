@@ -324,7 +324,7 @@ raise SystemExit(3)
     def test_prepare_rejects_casefolded_reserved_paths_before_journal(self):
         cases = (
             ".Git/config",
-            "MATH-GAOKAO-LATEX/.WORK/TRANSACTIONS/payload.bin",
+            "DOCS/EXAMS/.WORK/TRANSACTIONS/payload.bin",
         )
         for reserved in cases:
             for kind in ("target", "input"):
@@ -405,8 +405,8 @@ raise SystemExit(3)
         outside.mkdir()
         sentinel = outside / "sentinel.txt"
         sentinel.write_bytes(b"unchanged")
-        work = self.project / ".work"
-        work.mkdir()
+        work = self.repo / "docs/exams" / ".work"
+        work.mkdir(parents=True)
         (work / "transactions").symlink_to(outside, target_is_directory=True)
 
         tx = Transaction(self.repo)
@@ -438,10 +438,10 @@ raise SystemExit(3)
     def test_prepare_rejects_protocol_and_git_admin_paths_before_journal(self):
         other_id = "11111111-1111-4111-8111-111111111111"
         cases = (
-            "math-gaokao-latex/.work/transactions",
-            "math-gaokao-latex/.work/transactions/{own}/journal.json",
-            "math-gaokao-latex/.work/transactions/{own}/target-0000.bin",
-            "math-gaokao-latex/.work/transactions/%s/payload.bin" % other_id,
+            "docs/exams/.work/transactions",
+            "docs/exams/.work/transactions/{own}/journal.json",
+            "docs/exams/.work/transactions/{own}/target-0000.bin",
+            "docs/exams/.work/transactions/%s/payload.bin" % other_id,
             ".git/index.lock",
             ".git/config",
         )
@@ -460,8 +460,8 @@ raise SystemExit(3)
         cases = (
             ".git/index.lock",
             ".Git/config",
-            "math-gaokao-latex/.work/transactions/11111111-1111-4111-8111-111111111111/payload.bin",
-            "MATH-GAOKAO-LATEX/.WORK/TRANSACTIONS/payload.bin",
+            "docs/exams/.work/transactions/11111111-1111-4111-8111-111111111111/payload.bin",
+            "DOCS/EXAMS/.WORK/TRANSACTIONS/payload.bin",
         )
         for reserved in cases:
             for kind in ("target", "input"):
@@ -594,7 +594,7 @@ raise SystemExit(3)
                 shutil.rmtree(str(tx.transaction_dir))
 
     def test_prepare_rejects_its_uuid_named_symlink(self):
-        transactions = self.project / ".work" / "transactions"
+        transactions = self.repo / "docs/exams" / ".work" / "transactions"
         transactions.mkdir(parents=True)
         outside = self.outside / "outside-prepare-uuid"
         outside.mkdir()
@@ -611,7 +611,7 @@ raise SystemExit(3)
         self.assertEqual(sentinel.read_bytes(), b"unchanged")
 
     def test_recovery_rejects_uuid_named_symlink_and_leaves_outside_unchanged(self):
-        transactions = self.project / ".work" / "transactions"
+        transactions = self.repo / "docs/exams" / ".work" / "transactions"
         transactions.mkdir(parents=True)
         outside = self.outside / "outside-recovery"
         outside.mkdir()
@@ -681,7 +681,7 @@ raise SystemExit(3)
                 output.unlink()
 
     def test_recovery_discards_unprepared_transaction_directory(self):
-        transactions = self.project / ".work" / "transactions"
+        transactions = self.repo / "docs/exams" / ".work" / "transactions"
         orphan = transactions / "00000000-0000-4000-8000-000000000000"
         orphan.mkdir(parents=True)
         (orphan / "target-0000.bin").write_bytes(b"never prepared")

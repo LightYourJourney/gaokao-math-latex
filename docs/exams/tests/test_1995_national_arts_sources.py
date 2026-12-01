@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "1995_全国卷_文科"
 SOURCE_ID = "src-0c51704136436568d67830f04de25d0a93485e4840a20d2586fc0614304e3c46"
-DRAFT = ROOT.parent / "1995/1995_数学真题_全国文_试题.md"
+DRAFT = ROOT.parents[1] / "1995/1995_数学真题_全国文_试题.md"
 RECORD = PAPER / "来源校对.json"
 MANIFEST = ROOT / "source-manifest.json"
 

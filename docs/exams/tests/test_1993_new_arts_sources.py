@@ -11,7 +11,7 @@ PAPER = ROOT / "1993_新科目组_文科"
 DRAFT = PAPER / "题面转录草稿.md"
 SOLUTIONS = PAPER / "解答草稿.md"
 RECORD = PAPER / "来源校对.json"
-CONVERTER_TOOLS = ROOT.parent / "math-gaokao-2017-2026" / "tools"
+CONVERTER_TOOLS = ROOT.parents[1] / "math-gaokao-2017-2026" / "tools"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(CONVERTER_TOOLS))
 import solution_sources

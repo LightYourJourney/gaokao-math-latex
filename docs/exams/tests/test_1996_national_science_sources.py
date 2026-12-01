@@ -127,7 +127,7 @@ class NationalScience1996SourceTests(unittest.TestCase):
             [20, 21, 22, 24],
         )
         self.assertEqual(self.record["source_issues"][0]["issue_code"], "source-condition-underspecified")
-        solution = ROOT.parent / "1996" / "1996_数学真题_全国理_独立解答草稿.md"
+        solution = ROOT.parents[1] / "1996" / "1996_数学真题_全国理_独立解答草稿.md"
         self.assertTrue(solution.is_file())
         self.assertEqual(self.record["independent_solution"]["sha256"], hashlib.sha256(solution.read_bytes()).hexdigest())
         self.assertIn("1996 全国卷文理科：题面独立复核与源内疑点登记", self.progress)

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "1996_上海卷_理科"
-YEAR_DIR = ROOT.parent / "1996"
+YEAR_DIR = ROOT.parents[1] / "1996"
 SOURCE_ID = "src-544d6951d540a551546ce474b93c3b9bc08e1863472ea0998f971dd4b619de21"
 PDF_SHA256 = "3c0c6b1da5ad37389f6cccf555c72188500787510e60b9902af8d51c97bb1f18"
 PDF_BLOB = "6da50ed1a5c26c6337afa8c8d0613b6113e974b4"

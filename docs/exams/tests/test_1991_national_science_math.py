@@ -8,9 +8,9 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-QUESTION = ROOT.parent / "1991" / "1991_数学真题_全国理_试题.md"
-ANSWER = ROOT.parent / "1991" / "1991_数学真题_全国理_答案要点.md"
-SOLUTION = ROOT.parent / "1991" / "1991_数学真题_全国理_解析正文.md"
+QUESTION = ROOT.parents[1] / "1991" / "1991_数学真题_全国理_试题.md"
+ANSWER = ROOT.parents[1] / "1991" / "1991_数学真题_全国理_答案要点.md"
+SOLUTION = ROOT.parents[1] / "1991" / "1991_数学真题_全国理_解析正文.md"
 SOURCE_MANIFEST = ROOT / "source-manifest.json"
 sys.path.insert(0, str(ROOT / "tools"))
 import solution_sources

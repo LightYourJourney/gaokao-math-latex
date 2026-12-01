@@ -107,7 +107,7 @@ class NationalArts1992SourceTests(unittest.TestCase):
             file = PROJECT / f["path"]
             self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(), f["sha256"])
             target = "../math-gaokao-latex/1992_全国卷_文科/" + f["path"]
-            self.assertEqual((ROOT.parent / "1992" / target).resolve(), file.resolve())
+            self.assertEqual((ROOT.parents[1] / "1992" / target).resolve(), file.resolve())
             self.assertEqual(self.questions[f["question_number"] - 1].body.count(f"]({target})"), 1)
             text = file.read_text(encoding="utf-8")
             self.assertEqual(text.count(r"\begin{tikzpicture}"), 1)

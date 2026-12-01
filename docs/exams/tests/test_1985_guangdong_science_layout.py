@@ -11,7 +11,7 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-REPOSITORY_ROOT = PROJECT.parent
+REPOSITORY_ROOT = PROJECT.parents[1]
 PAPER_ID = "gk-1985-regular-guangdong-science"
 PAPER_DIR = PROJECT / "1985_广东卷_理工农医类"
 QUESTION_SOURCE = REPOSITORY_ROOT / "1985/1985_数学真题_广东理工农医类_试题.md"

@@ -8,7 +8,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 
-PREFIX = Path(__file__).resolve().parents[2] / '1989' / '1989_数学真题_全国文'
+PREFIX = Path(__file__).resolve().parents[3] / '1989' / '1989_数学真题_全国文'
 
 
 def question_blocks(text):

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from solution_sources import parse_answer_points
 PAPER = ROOT / '1997_全国卷_文科'
-DRAFTS = ROOT.parent / '1997'
+DRAFTS = ROOT.parents[1] / '1997'
 ANSWER = DRAFTS / '1997_数学真题_全国文_答案要点.md'
 SOLUTION = DRAFTS / '1997_数学真题_全国文_解析正文.md'
 INDEPENDENT_DRAFT = DRAFTS / '1997_数学真题_全国文_独立解答草稿.md'

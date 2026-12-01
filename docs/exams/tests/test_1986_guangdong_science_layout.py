@@ -11,7 +11,7 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-REPOSITORY_ROOT = PROJECT.parent
+REPOSITORY_ROOT = PROJECT.parents[1]
 PAPER_ID = "gk-1986-regular-guangdong-science"
 sys.path.insert(0, str(PROJECT / "tools"))
 

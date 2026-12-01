@@ -8,8 +8,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "1991_上海卷"
-QUESTIONS = ROOT.parent / "1991/1991_上海_试题.md"
-ANSWERS = ROOT.parent / "1991/1991_上海_答案要点.md"
+QUESTIONS = ROOT.parents[1] / "1991/1991_上海_试题.md"
+ANSWERS = ROOT.parents[1] / "1991/1991_上海_答案要点.md"
 sys.path.insert(0, str(ROOT / "tools"))
 import solution_sources
 

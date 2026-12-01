@@ -1345,7 +1345,7 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
         relative = (
             "math-gaokao-latex/2023_新高考Ⅰ卷/answers_short.tex"
         )
-        repo = ROOT.parent
+        repo = ROOT.parents[1]
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
         record = ledger[key]
         before = subprocess.check_output([
@@ -1402,10 +1402,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
         ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parent
+            ROOT.parents[1]
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
-            "git", "-C", str(ROOT.parent), "show",
+            "git", "-C", str(ROOT.parents[1]), "show",
             "103a3b8:" + ledger_relative,
         ]).decode("utf-8"))
         previous = {
@@ -1428,9 +1428,9 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             relative = "math-gaokao-latex/{}/{}".format(
                 projects[paper_id], artifact
             )
-            current = ROOT.parent / relative
+            current = ROOT.parents[1] / relative
             head = subprocess.check_output([
-                "git", "-C", str(ROOT.parent), "show",
+                "git", "-C", str(ROOT.parents[1]), "show",
                 "103a3b8:" + relative,
             ]).decode("utf-8")
             now = current.read_text(encoding="utf-8")
@@ -1475,10 +1475,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
         ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parent
+            ROOT.parents[1]
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
-            "git", "-C", str(ROOT.parent), "show",
+            "git", "-C", str(ROOT.parents[1]), "show",
             "f437ab1:" + ledger_relative,
         ]).decode("utf-8"))
         previous = {
@@ -1541,9 +1541,9 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             relative = "math-gaokao-latex/{}/{}".format(
                 projects[paper_id], artifact
             )
-            current = ROOT.parent / relative
+            current = ROOT.parents[1] / relative
             head = subprocess.check_output([
-                "git", "-C", str(ROOT.parent), "show",
+                "git", "-C", str(ROOT.parents[1]), "show",
                 "f437ab1:" + relative,
             ]).decode("utf-8")
             now = current.read_text(encoding="utf-8")
@@ -1623,10 +1623,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
         ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parent
+            ROOT.parents[1]
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
-            "git", "-C", str(ROOT.parent), "show",
+            "git", "-C", str(ROOT.parents[1]), "show",
             "81499f9:" + ledger_relative,
         ]).decode("utf-8"))
         previous = {
@@ -1649,16 +1649,16 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             relative = "math-gaokao-latex/{}/{}".format(
                 projects[paper_id], artifact
             )
-            current = ROOT.parent / relative
+            current = ROOT.parents[1] / relative
             head = subprocess.check_output([
-                "git", "-C", str(ROOT.parent), "show",
+                "git", "-C", str(ROOT.parents[1]), "show",
                 "81499f9:" + relative,
             ]).decode("utf-8")
             if paper_id == "gk-2023-regular-new-gaokao-1":
                 # The later Q13 transcription correction regenerated this file.
                 # The task-28 ledger records the earlier reviewed snapshot.
                 now = subprocess.check_output([
-                    "git", "-C", str(ROOT.parent), "show",
+                    "git", "-C", str(ROOT.parents[1]), "show",
                     "f7e602bf:" + relative,
                 ]).decode("utf-8")
             else:
@@ -1702,10 +1702,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
         ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parent
+            ROOT.parents[1]
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
-            "git", "-C", str(ROOT.parent), "show",
+            "git", "-C", str(ROOT.parents[1]), "show",
             "f31fdcd:" + ledger_relative,
         ]).decode("utf-8"))
         previous = {
@@ -1728,9 +1728,9 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             relative = "math-gaokao-latex/{}/{}".format(
                 projects[paper_id], artifact
             )
-            current = ROOT.parent / relative
+            current = ROOT.parents[1] / relative
             head = subprocess.check_output([
-                "git", "-C", str(ROOT.parent), "show",
+                "git", "-C", str(ROOT.parents[1]), "show",
                 "f31fdcd:" + relative,
             ]).decode("utf-8")
             now = current.read_text(encoding="utf-8")
@@ -1792,9 +1792,9 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             relative = "math-gaokao-latex/{}/{}".format(
                 projects[paper_id], artifact
             )
-            current = ROOT.parent / relative
+            current = ROOT.parents[1] / relative
             head = subprocess.check_output([
-                "git", "-C", str(ROOT.parent), "show",
+                "git", "-C", str(ROOT.parents[1]), "show",
                 "a6d0121:" + relative,
             ]).decode("utf-8")
             now = current.read_text(encoding="utf-8")
@@ -1858,9 +1858,9 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             relative = "math-gaokao-latex/{}/{}".format(
                 projects[paper_id], artifact
             )
-            current = ROOT.parent / relative
+            current = ROOT.parents[1] / relative
             head = subprocess.check_output([
-                "git", "-C", str(ROOT.parent), "show",
+                "git", "-C", str(ROOT.parents[1]), "show",
                 "eb6e1b6:" + relative,
             ]).decode("utf-8")
             now = current.read_text(encoding="utf-8")
@@ -1875,14 +1875,14 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             snapshot = record.get("layout_review_snapshot")
             if snapshot is not None:
                 snapshot_bytes = subprocess.check_output([
-                    "git", "-C", str(ROOT.parent), "show",
+                    "git", "-C", str(ROOT.parents[1]), "show",
                     snapshot["commit"] + ":" + relative,
                 ])
                 self.assertEqual(
                     hashlib.sha256(snapshot_bytes).hexdigest(), snapshot["sha256"]
                 )
                 follow_up = subprocess.check_output([
-                    "git", "-C", str(ROOT.parent), "show",
+                    "git", "-C", str(ROOT.parents[1]), "show",
                     record["follow_up_commit"] + ":" + relative,
                 ])
                 self.assertEqual(

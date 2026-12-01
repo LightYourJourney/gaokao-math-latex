@@ -11,7 +11,7 @@ import tempfile
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-EXAMS = PROJECT.parent
+EXAMS = PROJECT.parents[1]
 QUESTIONS = EXAMS / '1989' / '1989_数学真题_广东理_试题.md'
 ANSWERS = EXAMS / '1989' / '1989_数学真题_广东理_答案要点.md'
 SOLUTIONS = EXAMS / '1989' / '1989_数学真题_广东理_解析正文.md'
@@ -224,7 +224,7 @@ class GuangdongScience1989CanonicalSourceTests(unittest.TestCase):
         sources = make_short_answers.paper_sources(
             paper, make_short_answers.INDEX_METADATA)
         result, problems = make_short_answers.generate_short_answers(
-            PROJECT.parent, sources)
+            PROJECT.parents[1], sources)
         self.assertEqual(problems, ())
         output = result.targets[
             f"math-gaokao-latex/{paper['project_dir']}/answers_short.tex"

@@ -8,8 +8,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER_ID = "gk-1997-regular-national-science"
-QUESTIONS = ROOT.parent / "1997" / "1997_数学真题_全国理_试题.md"
-ANSWER_KEY = ROOT.parent / "1997" / "1997_数学真题_全国理_答案要点.md"
+QUESTIONS = ROOT.parents[1] / "1997" / "1997_数学真题_全国理_试题.md"
+ANSWER_KEY = ROOT.parents[1] / "1997" / "1997_数学真题_全国理_答案要点.md"
 PROJECT = ROOT / "1997_全国卷_理科"
 ISSUES = ROOT / "missing-issues.md"
 

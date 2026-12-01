@@ -5,9 +5,9 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-QUESTION = ROOT.parent / "1991" / "1991_数学真题_全国文_试题.md"
-ANSWER = ROOT.parent / "1991" / "1991_数学真题_全国文_答案要点.md"
-SOLUTION = ROOT.parent / "1991" / "1991_数学真题_全国文_解析正文.md"
+QUESTION = ROOT.parents[1] / "1991" / "1991_数学真题_全国文_试题.md"
+ANSWER = ROOT.parents[1] / "1991" / "1991_数学真题_全国文_答案要点.md"
+SOLUTION = ROOT.parents[1] / "1991" / "1991_数学真题_全国文_解析正文.md"
 FIGURE = ROOT / "1991_全国卷_文科" / "figures" / "f1991_national_arts_q23_frustum.tex"
 sys.path.insert(0, str(ROOT / "tools"))
 import solution_sources

@@ -12,7 +12,7 @@ ARTS_ANSWERS = (
 class ChineseQuotationTypographyTests(unittest.TestCase):
     def test_canonical_solution_source_uses_chinese_quotes(self):
         source = (
-            ARTS_ANSWERS.parents[2]
+            ARTS_ANSWERS.parents[3]
             / "2018"
             / "2018_数学真题_文_解析正文.md"
         ).read_text(encoding="utf-8")
