@@ -1,0 +1,17 @@
+% 2012 湖南卷文科 第 15 题 平行四边形与高 AP
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.0,0);
+  \coordinate (D) at (1.6,2.6);
+  \coordinate (C) at (5.6,2.6);
+  \coordinate (P) at (2.16,1.99);
+  \draw (A)--(B)--(C)--(D)--cycle;
+  \draw (B)--(D);
+  \draw (A)--(P);
+  \fill (P) circle (1.1pt);
+  \node[below left] at (A) {\(A\)};
+  \node[below right] at (B) {\(B\)};
+  \node[right] at (C) {\(C\)};
+  \node[above left] at (D) {\(D\)};
+  \node[below right] at (P) {\(P\)};
+\end{tikzpicture}

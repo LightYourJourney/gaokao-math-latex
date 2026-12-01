@@ -1,0 +1,37 @@
+% 2012 湖南卷文科 第 4 题 三视图与四个俯视图选项
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  % 正视图
+  \draw (0,0) rectangle (2.4,0.55);
+  \draw (0.95,0.55) rectangle (1.45,1.75);
+  \node at (1.2,-0.35) {正视图};
+  % 侧视图
+  \begin{scope}[shift={(3.6,0)}]
+    \draw (0,0) rectangle (2.4,0.55);
+    \draw (0.95,0.55) rectangle (1.45,1.75);
+    \node at (1.2,-0.35) {侧视图};
+  \end{scope}
+  % 选项 A
+  \begin{scope}[shift={(0,-2.7)}]
+    \draw (0,0) circle (0.85);
+    \draw (0,0) circle (0.28);
+    \node at (0,-1.2) {(A)};
+  \end{scope}
+  % 选项 B
+  \begin{scope}[shift={(2.6,-2.7)}]
+    \draw (0,0) circle (0.85);
+    \draw (-0.38,-0.38) rectangle (0.38,0.38);
+    \node at (0,-1.2) {(B)};
+  \end{scope}
+  % 选项 C
+  \begin{scope}[shift={(5.2,-2.7)}]
+    \draw (-0.8,-0.8) rectangle (0.8,0.8);
+    \draw (-0.4,-0.5)--(0.4,-0.5)--(0.4,0.5)--cycle;
+    \node at (0,-1.2) {(C)};
+  \end{scope}
+  % 选项 D
+  \begin{scope}[shift={(7.8,-2.7)}]
+    \draw (-0.8,-0.8) rectangle (0.8,0.8);
+    \draw (-0.4,-0.5)--(0.4,-0.5)--(0,0.5)--cycle;
+    \node at (0,-1.2) {(D)};
+  \end{scope}
+\end{tikzpicture}

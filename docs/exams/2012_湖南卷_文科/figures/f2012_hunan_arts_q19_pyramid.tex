@@ -1,0 +1,25 @@
+% 2012 湖南卷文科 第 19 题 四棱锥 P-ABCD
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \coordinate (A) at (0.0,0.8);
+  \coordinate (D) at (4.4,0.8);
+  \coordinate (B) at (1.3,0.0);
+  \coordinate (C) at (3.7,0.0);
+  \coordinate (P) at (0.0,5.2);
+  % 可见棱
+  \draw (P)--(A);
+  \draw (P)--(B);
+  \draw (P)--(C);
+  \draw (P)--(D);
+  \draw (A)--(B);
+  \draw (B)--(C);
+  \draw (C)--(D);
+  % 被遮挡的底边与对角线
+  \draw[dashed] (A)--(D);
+  \draw[dashed] (A)--(C);
+  \draw[dashed] (B)--(D);
+  \node[left] at (A) {\(A\)};
+  \node[below] at (B) {\(B\)};
+  \node[below] at (C) {\(C\)};
+  \node[right] at (D) {\(D\)};
+  \node[above] at (P) {\(P\)};
+\end{tikzpicture}

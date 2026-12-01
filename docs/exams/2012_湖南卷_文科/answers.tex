@@ -1,0 +1,1423 @@
+% answers.tex —— 2012 年·湖南卷·文科 · 参考答案与详细解析片段
+% 由 tools/generate_projects.py 依来源总账自 2012/2012_数学真题_湖南文_试题.md + 2012/2012_数学真题_湖南文_解析正文.md + 2012/2012_数学真题_湖南文_答案要点.md 生成，勿手改（改源 MD 后重跑）
+
+
+\begin{gktip}
+固定原卷不附官方答案。以下为独立推导并逐题复算（非官方答案，等级 D）。第 4 题采用公开教师版解析的虚线判据（等级 B），其余各题等级 D。
+\end{gktip}
+
+\begin{answer}
+\gksolhead{1}{}
+
+\textbf{题目}：
+
+设集合 \(M=\{-1,0,1\}\)，\(N=\{x\mid x^{2}=x\}\)，则 \(M\cap N=\)\mbox{（　　）}
+
+\begin{gkopts}(2)
+\task （A）\(\{-1,0,1\}\)
+\task （B）\(\{0,1\}\)
+\task （C）\(\{1\}\)
+\task （D）\(\{0\}\)
+\end{gkopts}
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+由 \(x^{2}=x\) 得 \(x(x-1)=0\)，故
+\nopagebreak[4]
+\[
+N=\{0,1\}.
+\]
+\Needspace{5\baselineskip}
+又 \(M=\{-1,0,1\}\)，所以
+\nopagebreak[4]
+\[
+M\cap N=\{0,1\}.
+\]
+选 B。
+
+\gkanswer{答案：B。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{2}{}
+
+\textbf{题目}：
+
+复数 \(z=\mathrm{i}(\mathrm{i}+1)\)（\(\mathrm{i}\) 为虚数单位）的共轭复数是\mbox{（　　）}
+
+\begin{gkopts}(2)
+\task （A）\(-1-\mathrm{i}\)
+\task （B）\(-1+\mathrm{i}\)
+\task （C）\(1-\mathrm{i}\)
+\task （D）\(1+\mathrm{i}\)
+\end{gkopts}
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\nopagebreak[4]
+\[
+z=\mathrm{i}(\mathrm{i}+1)=\mathrm{i}^{2}+\mathrm{i}=-1+\mathrm{i},
+\]
+\Needspace{5\baselineskip}
+故其共轭复数为
+\nopagebreak[4]
+\[
+\bar z=-1-\mathrm{i}.
+\]
+选 A。
+
+\gkanswer{答案：A。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{3}{}
+
+\textbf{题目}：
+
+命题“若 \(\alpha=\dfrac{\pi}{4}\)，则 \(\tan\alpha=1\)”的逆否命题是\mbox{（　　）}
+
+（A）若 \(\alpha\neq\dfrac{\pi}{4}\)，则 \(\tan\alpha\neq1\)
+
+（B）若 \(\alpha=\dfrac{\pi}{4}\)，则 \(\tan\alpha\neq1\)
+
+（C）若 \(\tan\alpha\neq1\)，则 \(\alpha\neq\dfrac{\pi}{4}\)
+
+（D）若 \(\tan\alpha\neq1\)，则 \(\alpha=\dfrac{\pi}{4}\)
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+命题“若 \(p\)，则 \(q\)”的逆否命题是“若 \(\neg q\)，则 \(\neg p\)”。这里
+\nopagebreak[4]
+\[
+p:\alpha=\frac{\pi}{4},\qquad q:\tan\alpha=1,
+\]
+\Needspace{5\baselineskip}
+故逆否命题为
+\nopagebreak[4]
+\[
+\text{若 }\tan\alpha\neq1,\text{ 则 }\alpha\neq\frac{\pi}{4}.
+\]
+选 C。
+
+\gkanswer{答案：C。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{4}{}
+
+\textbf{题目}：
+
+某几何体的正视图和侧视图均如下图所示，则该几何体的俯视图不可能是\mbox{（　　）}
+\nopagebreak[4]
+\begin{center}\input{figures/f2012_hunan_arts_q04_views}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+按三视图的虚线规则：若俯视图为 C，则上部是以等腰直角三角形为底面的直三棱柱，其直角棱在正视图中应表现为一条虚线；而题给正视图上部为空白矩形，没有虚线，故 C 不可能。
+
+A（两同心圆）可由下圆柱、上圆柱实现；B（圆内方）可由下圆柱、上正四棱柱实现；D（方内等腰三角形）可由下四棱柱、上三棱柱实现，正、侧视图均可为无内部虚线的 T 形。
+
+故选 C。
+
+\gkanswer{答案：C。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{5}{}
+
+\textbf{题目}：
+
+设某大学的女生体重 \(y\)（单位：\(\mathrm{kg}\)）与身高 \(x\)（单位：\(\mathrm{cm}\)）具有线性相关关系，根据一组样本数据 \((x_{i},y_{i})\)（\(i=1,2,\cdots,n\)），用最小二乘法建立的回归方程为 \(\hat y=0.85x-85.71\)，则下列结论中不正确的是\mbox{（　　）}
+
+（A）\(y\) 与 \(x\) 具有正的线性相关关系
+
+（B）回归直线过样本点的中心 \((\bar x,\bar y)\)
+
+（C）若该大学某女生身高增加 \(1\ \mathrm{cm}\)，则其体重约增加 \(0.85\ \mathrm{kg}\)
+
+（D）若该大学某女生身高为 \(170\ \mathrm{cm}\)，则可断定其体重必为 \(58.79\ \mathrm{kg}\)
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+回归方程只给出统计规律，不能对个体作确定性断言。身高 \(170\ \mathrm{cm}\) 时，由 \(\hat y=0.85\times170-85.71=58.79\) 得到的是\textbf{预测值}，不能断定该女生体重必为 \(58.79\ \mathrm{kg}\)。故 D 不正确。
+
+A、B、C 均为线性回归的基本性质。选 D。
+
+\gkanswer{答案：D。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{6}{}
+
+\textbf{题目}：
+
+已知双曲线 \(C:\dfrac{x^{2}}{a^{2}}-\dfrac{y^{2}}{b^{2}}=1\) 的焦距为 \(10\)，点 \(P(2,1)\) 在 \(C\) 的渐近线上，则 \(C\) 的方程为\mbox{（　　）}
+
+（A）\(\dfrac{x^{2}}{20}-\dfrac{y^{2}}{5}=1\)　（B）\(\dfrac{x^{2}}{5}-\dfrac{y^{2}}{20}=1\)
+
+（C）\(\dfrac{x^{2}}{80}-\dfrac{y^{2}}{20}=1\)　（D）\(\dfrac{x^{2}}{20}-\dfrac{y^{2}}{80}=1\)
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+焦距为 \(10\)，故
+\nopagebreak[4]
+\[
+2c=10,\qquad c=5,\qquad a^{2}+b^{2}=c^{2}=25.
+\]
+\Needspace{5\baselineskip}
+点 \(P(2,1)\) 在渐近线 \(y=\dfrac{b}{a}x\) 上，故
+\nopagebreak[4]
+\[
+1=\frac{2b}{a}\iff a=2b.
+\]
+\Needspace{5\baselineskip}
+代入 \(a^{2}+b^{2}=25\)：
+\nopagebreak[4]
+\[
+4b^{2}+b^{2}=25\iff b^{2}=5,\qquad a^{2}=20.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+C:\frac{x^{2}}{20}-\frac{y^{2}}{5}=1.
+\]
+选 A。
+
+\gkanswer{答案：A。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{7}{}
+
+\textbf{题目}：
+
+设 \(a>b>1\)，\(c<0\)，给出下列三个结论：
+
+① \(\dfrac{c}{a}>\dfrac{c}{b}\)；② \(ac<bc\)；③ \(\log_{b}(a-c)>\log_{a}(b-c)\)。
+
+其中所有正确结论的序号是\mbox{（　　）}
+
+\begin{gkopts}(4)
+\task （A）①
+\task （B）①②
+\task （C）②③
+\task （D）①②③
+\end{gkopts}
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+因为 \(a>b>1>0\)，所以
+\nopagebreak[4]
+\[
+0<\frac{1}{a}<\frac{1}{b}.
+\]
+\Needspace{5\baselineskip}
+又 \(c<0\)，乘以负数反向，得
+\nopagebreak[4]
+\[
+\frac{c}{a}>\frac{c}{b},
+\]
+①正确。
+
+\Needspace{5\baselineskip}
+由 \(a>b\) 且 \(c<0\)，同样得
+\nopagebreak[4]
+\[
+ac<bc,
+\]
+②正确。
+
+\Needspace{5\baselineskip}
+对③，因 \(a>b>1\)，\(c<0\)，有 \(a-c>b-c>1\)。于是
+\nopagebreak[4]
+\[
+\log_{b}(a-c)>\log_{a}(a-c)>\log_{a}(b-c),
+\]
+其中第一个不等号来自底数 \(b<a\) 且真数 \(a-c>1\)，第二个来自 \(\log_{a}x\) 在 \(x>0\) 上递增。故③正确。
+
+因此①②③都正确，选 D。
+
+\gkanswer{答案：D。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{8}{}
+
+\textbf{题目}：
+
+在 \(\triangle ABC\) 中，\(AC=\sqrt{7}\)，\(BC=2\)，\(B=60^{\circ}\)，则 \(BC\) 边上的高等于\mbox{（　　）}
+
+\begin{gkopts}(1)
+\task （A）\(\dfrac{\sqrt{3}}{2}\)
+\task （B）\(\dfrac{3\sqrt{3}}{2}\)
+\task （C）\(\dfrac{\sqrt{3}+\sqrt{6}}{2}\)
+\task （D）\(\dfrac{\sqrt{3}+\sqrt{39}}{4}\)
+\end{gkopts}
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+设 \(AB=c\)。由余弦定理，
+\nopagebreak[4]
+\[
+AC^{2}=AB^{2}+BC^{2}-2\cdot AB\cdot BC\cos B,
+\]
+\Needspace{5\baselineskip}
+即
+\nopagebreak[4]
+\[
+7=c^{2}+4-2\cdot c\cdot2\cdot\frac12=c^{2}-2c+4.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+c^{2}-2c-3=0\iff(c-3)(c+1)=0,
+\]
+得 \(c=3\)。
+
+\Needspace{5\baselineskip}
+\(\triangle ABC\) 的面积为
+\nopagebreak[4]
+\[
+S=\frac12\cdot AB\cdot BC\sin B
+=\frac12\cdot3\cdot2\cdot\frac{\sqrt3}{2}
+=\frac{3\sqrt3}{2}.
+\]
+\Needspace{5\baselineskip}
+设 \(BC\) 边上的高为 \(h\)，则
+\nopagebreak[4]
+\[
+S=\frac12\cdot BC\cdot h=\frac12\cdot2\cdot h=h,
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+h=\frac{3\sqrt3}{2}.
+\]
+选 B。
+
+\gkanswer{答案：B。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{9}{}
+
+\textbf{题目}：
+
+设定义在 \(\mathbf{R}\) 上的函数 \(f(x)\) 是最小正周期为 \(2\pi\) 的偶函数，\(f'(x)\) 是 \(f(x)\) 的导函数。当 \(x\in[0,\pi]\) 时，\(0<f(x)<1\)；当 \(x\in(0,\pi)\) 且 \(x\neq\dfrac{\pi}{2}\) 时，\(\left(x-\dfrac{\pi}{2}\right)f'(x)>0\)，则函数 \(y=f(x)-\sin x\) 在 \([-2\pi,2\pi]\) 上的零点个数为\mbox{（　　）}
+
+\begin{gkopts}(4)
+\task （A）\(2\)
+\task （B）\(4\)
+\task （C）\(5\)
+\task （D）\(8\)
+\end{gkopts}
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+由 \(f\) 为偶函数且周期为 \(2\pi\)，只需先看 \([0,\pi]\)。
+
+当 \(0<x<\dfrac{\pi}{2}\) 时，\(x-\dfrac{\pi}{2}<0\)，由 \(\left(x-\dfrac{\pi}{2}\right)f'(x)>0\) 得 \(f'(x)<0\)，故 \(f\) 在 \(\left(0,\dfrac{\pi}{2}\right)\) 上递减；当 \(\dfrac{\pi}{2}<x<\pi\) 时，\(f'(x)>0\)，故 \(f\) 在 \(\left(\dfrac{\pi}{2},\pi\right)\) 上递增。
+
+令 \(h(x)=f(x)-\sin x\)。
+
+\Needspace{5\baselineskip}
+在 \(\left(0,\dfrac{\pi}{2}\right)\) 上，
+\nopagebreak[4]
+\[
+h'(x)=f'(x)-\cos x<0,
+\]
+\Needspace{5\baselineskip}
+故 \(h\) 严格递减。又
+\nopagebreak[4]
+\[
+h(0)=f(0)>0,\qquad h\left(\frac{\pi}{2}\right)=f\left(\frac{\pi}{2}\right)-1<0,
+\]
+故在 \(\left(0,\dfrac{\pi}{2}\right)\) 内恰有一个零点。
+
+\Needspace{5\baselineskip}
+在 \(\left(\dfrac{\pi}{2},\pi\right)\) 上，
+\nopagebreak[4]
+\[
+h'(x)=f'(x)-\cos x>0,
+\]
+\Needspace{5\baselineskip}
+故 \(h\) 严格递增。又
+\nopagebreak[4]
+\[
+h\left(\frac{\pi}{2}\right)<0,\qquad h(\pi)=f(\pi)-0>0,
+\]
+故在 \(\left(\dfrac{\pi}{2},\pi\right)\) 内恰有一个零点。
+
+因此 \((0,\pi)\) 内共有 \(2\) 个零点。
+
+\Needspace{5\baselineskip}
+在 \((\pi,2\pi)\) 内，令 \(u=2\pi-x\in(0,\pi)\)，由周期性及偶性，
+\nopagebreak[4]
+\[
+f(x)=f(2\pi-x)=f(u),\qquad \sin x=-\sin u.
+\]
+故 \(f(x)=\sin x\) 等价于 \(f(u)=-\sin u\)。但 \(f(u)>0\)，\(-\sin u<0\)，无解。
+
+在 \((-\pi,0)\) 内，令 \(u=-x\in(0,\pi)\)，则 \(f(x)=f(u)>0\)，而 \(\sin x=-\sin u<0\)，无解。
+
+在 \((-2\pi,-\pi)\) 内，令 \(u=x+2\pi\in(0,\pi)\)，则 \(f(x)=f(u)\)，\(\sin x=\sin u\)，又归结为 \((0,\pi)\) 上的两个零点。
+
+端点 \(x=0,\pm\pi,\pm2\pi\) 处 \(f(x)>0\) 而 \(\sin x=0\)，均不是零点。
+
+\Needspace{5\baselineskip}
+故零点总数为
+\nopagebreak[4]
+\[
+2+2=4.
+\]
+选 B。
+
+\gkanswer{答案：B。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{10}{}
+
+\textbf{题目}：
+
+在极坐标系中，曲线 \(C_{1}:\rho\left(\sqrt{2}\cos\theta+\sin\theta\right)=1\) 与曲线 \(C_{2}:\rho=a\)（\(a>0\)）的一个交点在极轴上，则 \(a=\)\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+极轴对应 \(\theta=0\)。曲线 \(C_{1}\) 与极轴的交点满足
+\nopagebreak[4]
+\[
+\rho\left(\sqrt2\cos0+\sin0\right)=1,
+\]
+\Needspace{5\baselineskip}
+即
+\nopagebreak[4]
+\[
+\sqrt2\rho=1,\qquad \rho=\frac{1}{\sqrt2}=\frac{\sqrt2}{2}.
+\]
+\Needspace{5\baselineskip}
+该点也在 \(C_{2}:\rho=a\) 上，故
+\nopagebreak[4]
+\[
+a=\frac{\sqrt2}{2}.
+\]
+
+\gkanswer{答案：\(\dfrac{\sqrt2}{2}\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{11}{}
+
+\textbf{题目}：
+
+某制药企业为了对某种药用液体进行生物测定，需要优选培养温度，试验范围定为 \(29^{\circ}\mathrm{C}\sim63^{\circ}\mathrm{C}\)，精确度要求 \(\pm1^{\circ}\mathrm{C}\)。用分数法进行优选时，能保证找到最佳培养温度需要的最少试验次数为\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+试验区间长度为
+\nopagebreak[4]
+\[
+63-29=34.
+\]
+分数法用 \(n\) 次试验后，剩余区间长度为原长的 \(\dfrac{1}{F_{n+2}}\)，其中 \(F_{1}=F_{2}=1\)，\(F_{3}=2\)，\(F_{4}=3\)，\(F_{5}=5\)，\(F_{6}=8\)，\(F_{7}=13\)，\(F_{8}=21\)。
+
+\Needspace{5\baselineskip}
+要求精度 \(\pm1^{\circ}\mathrm{C}\)，即剩余区间长度不超过 \(2\)：
+\nopagebreak[4]
+\[
+\frac{34}{F_{n+2}}\leqslant2\iff F_{n+2}\geqslant17.
+\]
+\Needspace{5\baselineskip}
+因为
+\nopagebreak[4]
+\[
+F_{7}=13<17,\qquad F_{8}=21\geqslant17,
+\]
+\Needspace{5\baselineskip}
+故最少需要
+\nopagebreak[4]
+\[
+n+2=8\iff n=6
+\]
+次试验。
+
+\gkanswer{答案：\(6\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{12}{}
+
+\textbf{题目}：
+
+不等式 \(x^{2}-5x+6\leqslant0\) 的解集为\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\nopagebreak[4]
+\[
+x^{2}-5x+6\leqslant0
+\iff(x-2)(x-3)\leqslant0
+\iff2\leqslant x\leqslant3.
+\]
+\Needspace{5\baselineskip}
+故解集为
+\nopagebreak[4]
+\[
+[2,3].
+\]
+
+\gkanswer{答案：\([2,3]\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{13}{}
+
+\textbf{题目}：
+
+如图是某学校一名篮球运动员在五场比赛中所得分数的茎叶图，则该运动员在这五场比赛中得分的方差为\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2012_hunan_arts_q13_stemleaf}\end{center}
+\nopagebreak[4]
+（注：方差 \(s^{2}=\dfrac{1}{n}\left[(x_{1}-\bar x)^{2}+(x_{2}-\bar x)^{2}+\cdots+(x_{n}-\bar x)^{2}\right]\)，其中 \(\bar x\) 为 \(x_{1},x_{2},\cdots,x_{n}\) 的平均数）
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+茎叶图给出的五场得分为
+\nopagebreak[4]
+\[
+8,\ 9,\ 10,\ 13,\ 15.
+\]
+\Needspace{5\baselineskip}
+平均数为
+\nopagebreak[4]
+\[
+\bar x=\frac{8+9+10+13+15}{5}=\frac{55}{5}=11.
+\]
+\Needspace{5\baselineskip}
+方差为
+\nopagebreak[4]
+\[
+s^{2}=\frac{(8-11)^{2}+(9-11)^{2}+(10-11)^{2}+(13-11)^{2}+(15-11)^{2}}{5}.
+\]
+\Needspace{5\baselineskip}
+即
+\nopagebreak[4]
+\[
+s^{2}=\frac{9+4+1+4+16}{5}=\frac{34}{5}.
+\]
+
+\gkanswer{答案：\(\dfrac{34}{5}\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{14}{}
+
+\textbf{题目}：
+
+如果执行如图所示的程序框图，输入 \(x=4.5\)，则输出的数 \(i=\)\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2012_hunan_arts_q14_flowchart}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+初始 \(x=4.5\)，\(i=1\)。每轮先执行
+\nopagebreak[4]
+\[
+x\leftarrow x-1,\qquad i\leftarrow i+1,
+\]
+\Needspace{5\baselineskip}
+再判断 \(x<1\)。
+
+\nopagebreak[4]
+\[
+\begin{array}{c|c|c}
+\text{轮次} & x & i\\\hline
+0 & 4.5 & 1\\
+1 & 3.5 & 2\\
+2 & 2.5 & 3\\
+3 & 1.5 & 4\\
+4 & 0.5 & 5
+\end{array}
+\]
+\Needspace{5\baselineskip}
+第 4 轮后 \(x=0.5<1\)，输出
+\nopagebreak[4]
+\[
+i=5.
+\]
+
+\gkanswer{答案：\(5\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{15}{}
+
+\textbf{题目}：
+
+如图，在平行四边形 \(ABCD\) 中，\(AP\perp BD\)，垂足为 \(P\)，且 \(AP=3\)，则 \(\overrightarrow{AP}\cdot\overrightarrow{AC}=\)\gkblank{}。
+\nopagebreak[4]
+\begin{center}\input{figures/f2012_hunan_arts_q15_parallelogram}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+设 \(\overrightarrow{AP}=\boldsymbol p\)，则 \(\boldsymbol p\perp\overrightarrow{BD}\)，即
+\nopagebreak[4]
+\[
+\boldsymbol p\cdot\overrightarrow{BD}=0.
+\]
+\Needspace{5\baselineskip}
+在平行四边形中，
+\nopagebreak[4]
+\[
+\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD},
+\qquad
+\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}.
+\]
+\Needspace{5\baselineskip}
+由 \(\boldsymbol p\cdot(\overrightarrow{AD}-\overrightarrow{AB})=0\) 得
+\nopagebreak[4]
+\[
+\boldsymbol p\cdot\overrightarrow{AD}=\boldsymbol p\cdot\overrightarrow{AB}.
+\]
+\Needspace{5\baselineskip}
+又 \(P\) 在直线 \(BD\) 上，可设 \(\overrightarrow{BP}=t\overrightarrow{BD}\)，于是
+\nopagebreak[4]
+\[
+\overrightarrow{AP}=\overrightarrow{AB}+t\overrightarrow{BD}.
+\]
+\Needspace{5\baselineskip}
+两边与 \(\boldsymbol p\) 作数量积，利用 \(\boldsymbol p\cdot\overrightarrow{BD}=0\)，得
+\nopagebreak[4]
+\[
+|\boldsymbol p|^{2}=\boldsymbol p\cdot\overrightarrow{AB}.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+\boldsymbol p\cdot\overrightarrow{AC}
+=\boldsymbol p\cdot\overrightarrow{AB}+\boldsymbol p\cdot\overrightarrow{AD}
+=2|\boldsymbol p|^{2}
+=2\times3^{2}=18.
+\]
+
+\gkanswer{答案：\(18\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{16}{}
+
+\textbf{题目}：
+
+\Needspace{5\baselineskip}
+对于 \(n\in\mathbf{N}^{*}\)，将 \(n\) 表示为
+\nopagebreak[4]
+\[
+n=a_{k}\times2^{k}+a_{k-1}\times2^{k-1}+\cdots+a_{1}\times2^{1}+a_{0}\times2^{0},
+\]
+当 \(i=k\) 时，\(a_{i}=1\)，当 \(0\leqslant i\leqslant k-1\) 时，\(a_{i}\) 为 \(0\) 或 \(1\)。定义 \(b_{n}\) 如下：在 \(n\) 的上述表示中，当 \(a_{0},a_{1},a_{2},\cdots,a_{k}\) 中等于 \(1\) 的个数为奇数时，\(b_{n}=1\)；否则 \(b_{n}=0\)。
+
+（1） \(b_{2}+b_{4}+b_{6}+b_{8}=\)\gkblank{}；
+
+（2） 记 \(c_{m}\) 为数列 \(\{b_{n}\}\) 中第 \(m\) 个为 \(0\) 的项与第 \(m+1\) 个为 \(0\) 的项之间的项数，则 \(c_{m}\) 的最大值是\gkblank{}。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+记 \(s(n)\) 为 \(n\) 的二进制表示中 \(1\) 的个数，则 \(b_{n}=1\) 当且仅当 \(s(n)\) 为奇数。
+
+\Needspace{5\baselineskip}
+\textbf{（1）}
+\nopagebreak[4]
+\[
+2=10_{2},\quad s(2)=1;\qquad
+4=100_{2},\quad s(4)=1;
+\]
+\nopagebreak[4]
+\[
+6=110_{2},\quad s(6)=2;\qquad
+8=1000_{2},\quad s(8)=1.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+b_{2}=1,\quad b_{4}=1,\quad b_{6}=0,\quad b_{8}=1,
+\]
+\Needspace{5\baselineskip}
+从而
+\nopagebreak[4]
+\[
+b_{2}+b_{4}+b_{6}+b_{8}=3.
+\]
+
+\Needspace{5\baselineskip}
+\textbf{（2）} 对任意 \(k\geqslant0\)，
+\nopagebreak[4]
+\[
+2k\text{ 的二进制表示是 }k\text{ 左移一位},\qquad
+2k+1\text{ 的二进制表示是 }2k\text{ 末位加 }1.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+s(2k)=s(k),\qquad s(2k+1)=s(k)+1.
+\]
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[
+b_{2k}=b_{k},\qquad b_{2k+1}=1-b_{k}.
+\]
+因此每一对相邻项 \((b_{2k},b_{2k+1})\) 中恰有一个为 \(0\)。
+
+任意三个连续整数中必含一个形如 \((2k,2k+1)\) 的完整对：若首项为偶数 \(2k\)，取 \((2k,2k+1)\)；若首项为奇数 \(2k+1\)，取 \((2k+2,2k+3)\)。故任意三个连续项中至少有一个 \(0\)，不可能出现三个连续的非零项。
+
+\Needspace{5\baselineskip}
+若两个相邻的 \(0\) 之间有 \(c_{m}\geqslant3\) 项，则这至少三项全为 \(1\)，与“任意三个连续项中至少有一个 \(0\)”矛盾。故
+\nopagebreak[4]
+\[
+c_{m}\leqslant2.
+\]
+\Needspace{5\baselineskip}
+又例如
+\nopagebreak[4]
+\[
+b_{9}=b_{10}=0,\quad b_{11}=1,\quad b_{12}=0,
+\]
+\Needspace{5\baselineskip}
+第 \(9\) 项与第 \(12\) 项之间有两项，故 \(c_{m}\) 可以取 \(2\)。因此最大值为
+\nopagebreak[4]
+\[
+2.
+\]
+
+\gkanswer{答案（1）：\(3\)。}
+
+\gkanswer{答案（2）：\(2\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{17}{}
+
+\textbf{题目}：
+
+某超市为了解顾客的购物量及结算时间等信息，安排一名员工随机收集了在该超市购物的 \(100\) 位顾客的相关数据，如下表所示。
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+一次购物量 & 1 至 4 件 & 5 至 8 件 & 9 至 12 件 & 13 至 16 件 & 17 件及以上 \\
+\midrule
+顾客数（人） & \(x\) & \(30\) & \(25\) & \(y\) & \(10\) \\
+结算时间（分钟/人） & \(1\) & \(1.5\) & \(2\) & \(2.5\) & \(3\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+已知这 \(100\) 位顾客中一次购物量超过 \(8\) 件的顾客占百分之五十五。
+
+（1） 确定 \(x,y\) 的值，并估计顾客一次购物的结算时间的平均值；
+
+（2） 求一位顾客一次购物的结算时间不超过 \(2\) 分钟的概率。（将频率视为概率）
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+\textbf{（1）} 由总人数为 \(100\)，
+\nopagebreak[4]
+\[
+x+30+25+y+10=100\iff x+y=35.
+\]
+\Needspace{5\baselineskip}
+一次购物量超过 \(8\) 件的顾客数为
+\nopagebreak[4]
+\[
+25+y+10=35+y.
+\]
+\Needspace{5\baselineskip}
+由题意，
+\nopagebreak[4]
+\[
+35+y=100\times0.55=55,
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+y=20,\qquad x=15.
+\]
+
+\Needspace{5\baselineskip}
+平均结算时间为
+\nopagebreak[4]
+\[
+\bar t=\frac{15\times1+30\times1.5+25\times2+20\times2.5+10\times3}{100}.
+\]
+\Needspace{5\baselineskip}
+计算得
+\nopagebreak[4]
+\[
+\bar t=\frac{15+45+50+50+30}{100}=\frac{190}{100}=1.9
+\]
+分钟。
+
+\Needspace{5\baselineskip}
+\textbf{（2）} 结算时间不超过 \(2\) 分钟的顾客数为
+\nopagebreak[4]
+\[
+15+30+25=70.
+\]
+\Needspace{5\baselineskip}
+故所求概率为
+\nopagebreak[4]
+\[
+P=\frac{70}{100}=\frac{7}{10}.
+\]
+
+\gkanswer{答案（1）：\(x=15\)，\(y=20\)；平均结算时间 \(1.9\) 分钟。}
+
+\gkanswer{答案（2）：\(\dfrac{7}{10}\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{18}{}
+
+\textbf{题目}：
+
+已知函数 \(f(x)=A\sin(\omega x+\varphi)\)（\(x\in\mathbf{R}\)，\(\omega>0\)，\(0<\varphi<\dfrac{\pi}{2}\)）的部分图象如图所示。
+
+（1） 求函数 \(f(x)\) 的解析式；
+
+（2） 求函数 \(g(x)=f\left(x-\dfrac{\pi}{12}\right)-f\left(x+\dfrac{\pi}{12}\right)\) 的单调递增区间。
+\nopagebreak[4]
+\begin{center}\input{figures/f2012_hunan_arts_q18_sine}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+\textbf{（1）} 由图，\(f(0)=1\)，故
+\nopagebreak[4]
+\[
+A\sin\varphi=1.
+\]
+\Needspace{5\baselineskip}
+又 \(x=\dfrac{5\pi}{12}\) 是下降零点，\(x=\dfrac{11\pi}{12}\) 是上升零点，故
+\nopagebreak[4]
+\[
+\frac{5\pi}{12}\omega+\varphi=\pi,
+\qquad
+\frac{11\pi}{12}\omega+\varphi=2\pi.
+\]
+\Needspace{5\baselineskip}
+两式相减：
+\nopagebreak[4]
+\[
+\frac{6\pi}{12}\omega=\pi\iff\frac{\pi}{2}\omega=\pi\iff\omega=2.
+\]
+\Needspace{5\baselineskip}
+代回第一式：
+\nopagebreak[4]
+\[
+\frac{5\pi}{6}+\varphi=\pi\iff\varphi=\frac{\pi}{6}.
+\]
+\Needspace{5\baselineskip}
+由 \(0<\varphi<\dfrac{\pi}{2}\)，符合。又
+\nopagebreak[4]
+\[
+A\sin\frac{\pi}{6}=1\iff\frac{A}{2}=1\iff A=2.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+f(x)=2\sin\left(2x+\frac{\pi}{6}\right).
+\]
+
+\Needspace{5\baselineskip}
+\textbf{（2）}
+\nopagebreak[4]
+\[
+\begin{aligned}
+g(x)
+&=f\left(x-\frac{\pi}{12}\right)-f\left(x+\frac{\pi}{12}\right)\\
+&=2\sin\left(2x-\frac{\pi}{6}+\frac{\pi}{6}\right)
+-2\sin\left(2x+\frac{\pi}{6}+\frac{\pi}{6}\right)\\
+&=2\sin2x-2\sin\left(2x+\frac{\pi}{3}\right).
+\end{aligned}
+\]
+\Needspace{5\baselineskip}
+利用和差化积，
+\nopagebreak[4]
+\[
+\sin2x-\sin\left(2x+\frac{\pi}{3}\right)
+=2\cos\left(2x+\frac{\pi}{6}\right)\sin\left(-\frac{\pi}{6}\right)
+=-\cos\left(2x+\frac{\pi}{6}\right).
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+g(x)=-2\cos\left(2x+\frac{\pi}{6}\right).
+\]
+\Needspace{5\baselineskip}
+求导：
+\nopagebreak[4]
+\[
+g'(x)=4\sin\left(2x+\frac{\pi}{6}\right).
+\]
+\Needspace{5\baselineskip}
+由 \(g'(x)>0\) 得
+\nopagebreak[4]
+\[
+2k\pi<2x+\frac{\pi}{6}<2k\pi+\pi,
+\]
+\Needspace{5\baselineskip}
+即
+\nopagebreak[4]
+\[
+k\pi-\frac{\pi}{12}<x<k\pi+\frac{5\pi}{12}.
+\]
+\Needspace{5\baselineskip}
+故单调递增区间为
+\nopagebreak[4]
+\[
+\left[k\pi-\frac{\pi}{12},\ k\pi+\frac{5\pi}{12}\right]\qquad(k\in\mathbf{Z}).
+\]
+
+\gkanswer{答案（1）：\(f(x)=2\sin\left(2x+\dfrac{\pi}{6}\right)\)。}
+
+\gkanswer{答案（2）：\(\left[k\pi-\dfrac{\pi}{12},\ k\pi+\dfrac{5\pi}{12}\right]\)（\(k\in\mathbf{Z}\)）。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{19}{}
+
+\textbf{题目}：
+
+如图，在四棱锥 \(P-ABCD\) 中，\(PA\perp\) 平面 \(ABCD\)，底面 \(ABCD\) 是等腰梯形，\(AD\parallel BC\)，\(AC\perp BD\)。
+
+（1） 证明：\(BD\perp PC\)；
+
+（2） 若 \(AD=4\)，\(BC=2\)，直线 \(PD\) 与平面 \(PAC\) 所成的角为 \(30^{\circ}\)，求四棱锥 \(P-ABCD\) 的体积。
+\nopagebreak[4]
+\begin{center}\input{figures/f2012_hunan_arts_q19_pyramid}\end{center}
+\nopagebreak[4]
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+\textbf{（1）} 因为 \(PA\perp\) 平面 \(ABCD\)，而 \(BD\subset\) 平面 \(ABCD\)，所以
+\nopagebreak[4]
+\[
+PA\perp BD.
+\]
+\Needspace{5\baselineskip}
+又已知 \(AC\perp BD\)，且 \(PA\cap AC=A\)，\(PA,AC\subset\) 平面 \(PAC\)，故
+\nopagebreak[4]
+\[
+BD\perp\text{平面 }PAC.
+\]
+\Needspace{5\baselineskip}
+而 \(PC\subset\) 平面 \(PAC\)，所以
+\nopagebreak[4]
+\[
+BD\perp PC.
+\]
+
+\Needspace{5\baselineskip}
+\textbf{（2）} 取等腰梯形 \(ABCD\) 的对称轴为 \(y\) 轴，令
+\nopagebreak[4]
+\[
+A(-2,0),\quad D(2,0),\quad B(-1,h),\quad C(1,h).
+\]
+\Needspace{5\baselineskip}
+则
+\nopagebreak[4]
+\[
+\overrightarrow{AC}=(3,h),\qquad \overrightarrow{BD}=(3,-h).
+\]
+\Needspace{5\baselineskip}
+由 \(AC\perp BD\)，
+\nopagebreak[4]
+\[
+\overrightarrow{AC}\cdot\overrightarrow{BD}=9-h^{2}=0,
+\]
+\Needspace{5\baselineskip}
+故 \(h=3\)。梯形面积为
+\nopagebreak[4]
+\[
+S_{ABCD}=\frac{AD+BC}{2}\cdot h=\frac{4+2}{2}\cdot3=9.
+\]
+
+\Needspace{5\baselineskip}
+因为 \(PA\perp\) 平面 \(ABCD\)，可设 \(P(-2,0,p)\)（\(p=PA>0\)）。平面 \(PAC\) 由 \(A,P,C\) 确定，其法向量为
+\nopagebreak[4]
+\[
+\overrightarrow{AC}\times\overrightarrow{AP}
+=(3,3,0)\times(0,0,p)
+=(3p,-3p,0),
+\]
+\Needspace{5\baselineskip}
+可取 \(\boldsymbol n=(1,-1,0)\)。平面 \(PAC\) 的方程为
+\nopagebreak[4]
+\[
+(x+2)-y=0\iff x-y+2=0.
+\]
+\Needspace{5\baselineskip}
+点 \(D(2,0,0)\) 到平面 \(PAC\) 的距离为
+\nopagebreak[4]
+\[
+d=\frac{|2-0+2|}{\sqrt{1^{2}+(-1)^{2}}}=\frac{4}{\sqrt2}=2\sqrt2.
+\]
+\Needspace{5\baselineskip}
+又
+\nopagebreak[4]
+\[
+PD=\sqrt{(2+2)^{2}+(0-0)^{2}+(0-p)^{2}}=\sqrt{16+p^{2}}.
+\]
+\Needspace{5\baselineskip}
+直线 \(PD\) 与平面 \(PAC\) 所成角为 \(30^{\circ}\)，故
+\nopagebreak[4]
+\[
+\sin30^{\circ}=\frac{d}{PD}
+\iff\frac12=\frac{2\sqrt2}{\sqrt{16+p^{2}}}.
+\]
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[
+\sqrt{16+p^{2}}=4\sqrt2\iff16+p^{2}=32\iff p=4.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+V=\frac13 S_{ABCD}\cdot PA=\frac13\cdot9\cdot4=12.
+\]
+
+\gkanswer{答案（1）：见解析版}
+
+\gkanswer{答案（2）：\(12\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{20}{}
+
+\textbf{题目}：
+
+某公司一下属企业从事某种高科技产品的生产。该企业第一年年初有资金 \(2000\) 万元，将其投入生产，到当年年底资金增长了百分之五十，预计以后每年资金年增长率与第一年的相同。公司要求企业从第一年开始，每年年底上缴资金 \(d\) 万元，并将剩余资金全部投入下一年生产。设第 \(n\) 年年底企业上缴资金后的剩余资金为 \(a_{n}\) 万元。
+
+（1） 用 \(d\) 表示 \(a_{1},a_{2}\)，并写出 \(a_{n+1}\) 与 \(a_{n}\) 的关系式；
+
+（2） 若公司希望经过 \(m\)（\(m\geqslant3\)）年使企业的剩余资金为 \(4000\) 万元，试确定企业每年上缴资金 \(d\) 的值（用 \(m\) 表示）。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+\textbf{（1）} 第一年年底资金增长百分之五十，即变为 \(2000\times1.5=3000\) 万元；上缴 \(d\) 万元后，
+\nopagebreak[4]
+\[
+a_{1}=3000-d.
+\]
+\Needspace{5\baselineskip}
+第二年年底资金为 \(1.5a_{1}\)，上缴 \(d\) 后
+\nopagebreak[4]
+\[
+a_{2}=1.5a_{1}-d=1.5(3000-d)-d=4500-\frac52d.
+\]
+\Needspace{5\baselineskip}
+一般地，每年年底资金为上一年剩余资金的 \(1.5\) 倍，再上缴 \(d\)，故
+\nopagebreak[4]
+\[
+a_{n+1}=\frac32a_{n}-d.
+\]
+
+\Needspace{5\baselineskip}
+\textbf{（2）} 由递推式直接迭代：
+\nopagebreak[4]
+\[
+\begin{aligned}
+a_{n}
+&=\frac32a_{n-1}-d\\
+&=\left(\frac32\right)^{2}a_{n-2}-\left(1+\frac32\right)d\\
+&=\cdots\\
+&=\left(\frac32\right)^{n-1}a_{1}
+-d\left[1+\frac32+\left(\frac32\right)^{2}+\cdots+\left(\frac32\right)^{n-2}\right].
+\end{aligned}
+\]
+\Needspace{5\baselineskip}
+等比数列求和：
+\nopagebreak[4]
+\[
+1+\frac32+\cdots+\left(\frac32\right)^{n-2}
+=\frac{\left(\frac32\right)^{n-1}-1}{\frac32-1}
+=2\left[\left(\frac32\right)^{n-1}-1\right].
+\]
+\Needspace{5\baselineskip}
+代入 \(a_{1}=3000-d\)：
+\nopagebreak[4]
+\[
+\begin{aligned}
+a_{n}
+&=\left(\frac32\right)^{n-1}(3000-d)
+-2d\left[\left(\frac32\right)^{n-1}-1\right]\\
+&=(3000-3d)\left(\frac32\right)^{n-1}+2d.
+\end{aligned}
+\]
+\Needspace{5\baselineskip}
+令 \(n=m\)，\(a_{m}=4000\)：
+\nopagebreak[4]
+\[
+(3000-3d)\left(\frac32\right)^{m-1}+2d=4000.
+\]
+\Needspace{5\baselineskip}
+整理得
+\nopagebreak[4]
+\[
+d\left[3\left(\frac32\right)^{m-1}-2\right]
+=3000\left(\frac32\right)^{m-1}-4000.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+d=\frac{3000\left(\frac32\right)^{m-1}-4000}
+{3\left(\frac32\right)^{m-1}-2}.
+\]
+\Needspace{5\baselineskip}
+分子分母同乘 \(2\)，并用 \(\left(\frac32\right)^{m}=\frac{3^{m}}{2^{m}}\)，得
+\nopagebreak[4]
+\[
+d=\frac{1000\left(3^{m}-2^{m+1}\right)}{3^{m}-2^{m}}.
+\]
+
+\gkanswer{答案（1）：\(a_{1}=3000-d\)，\(a_{2}=4500-\dfrac{5}{2}d\)，\(a_{n+1}=\dfrac{3}{2}a_{n}-d\)。}
+
+\gkanswer{答案（2）：\(d=\dfrac{1000\left(3^{m}-2^{m+1}\right)}{3^{m}-2^{m}}\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{21}{}
+
+\textbf{题目}：
+
+在直角坐标系 \(xOy\) 中，已知中心在原点、离心率为 \(\dfrac{1}{2}\) 的椭圆 \(E\) 的一个焦点为圆 \(C:x^{2}+y^{2}-4x+2=0\) 的圆心。
+
+（1） 求椭圆 \(E\) 的方程；
+
+（2） 设 \(P\) 是椭圆 \(E\) 上一点，过 \(P\) 作两条斜率之积为 \(\dfrac{1}{2}\) 的直线 \(l_{1},l_{2}\)，当直线 \(l_{1},l_{2}\) 都与圆 \(C\) 相切时，求 \(P\) 的坐标。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+\textbf{（1）} 圆
+\nopagebreak[4]
+\[
+x^{2}+y^{2}-4x+2=0
+\iff(x-2)^{2}+y^{2}=2
+\]
+的圆心为 \((2,0)\)，故椭圆的一个焦点为 \((2,0)\)，即 \(c=2\)。
+
+\Needspace{5\baselineskip}
+由离心率
+\nopagebreak[4]
+\[
+e=\frac ca=\frac12
+\]
+\Needspace{5\baselineskip}
+得 \(a=4\)，从而
+\nopagebreak[4]
+\[
+b^{2}=a^{2}-c^{2}=16-4=12.
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+E:\frac{x^{2}}{16}+\frac{y^{2}}{12}=1.
+\]
+
+\Needspace{5\baselineskip}
+\textbf{（2）} 圆 \(C\) 的圆心为 \((2,0)\)，半径 \(r=\sqrt2\)。设
+\nopagebreak[4]
+\[
+P(x_{0},y_{0}),\qquad \frac{x_{0}^{2}}{16}+\frac{y_{0}^{2}}{12}=1.
+\]
+\Needspace{5\baselineskip}
+过 \(P\) 的直线设为
+\nopagebreak[4]
+\[
+y-y_{0}=m(x-x_{0}),
+\]
+\Needspace{5\baselineskip}
+即
+\nopagebreak[4]
+\[
+mx-y+y_{0}-mx_{0}=0.
+\]
+\Needspace{5\baselineskip}
+它与圆 \(C\) 相切，故圆心到直线的距离等于 \(\sqrt2\)：
+\nopagebreak[4]
+\[
+\frac{|2m+y_{0}-mx_{0}|}{\sqrt{m^{2}+1}}=\sqrt2.
+\]
+\Needspace{5\baselineskip}
+平方整理：
+\nopagebreak[4]
+\[
+\left[(2-x_{0})^{2}-2\right]m^{2}
++2y_{0}(2-x_{0})m+(y_{0}^{2}-2)=0.
+\]
+\Needspace{5\baselineskip}
+两条切线的斜率 \(m_{1},m_{2}\) 是该方程的两根，故
+\nopagebreak[4]
+\[
+m_{1}m_{2}
+=\frac{y_{0}^{2}-2}{(2-x_{0})^{2}-2}.
+\]
+\Needspace{5\baselineskip}
+由题意 \(m_{1}m_{2}=\dfrac12\)，故
+\nopagebreak[4]
+\[
+2(y_{0}^{2}-2)=(2-x_{0})^{2}-2.
+\]
+\Needspace{5\baselineskip}
+又由椭圆方程
+\nopagebreak[4]
+\[
+y_{0}^{2}=12\left(1-\frac{x_{0}^{2}}{16}\right)=12-\frac34x_{0}^{2}.
+\]
+\Needspace{5\baselineskip}
+代入：
+\nopagebreak[4]
+\[
+2\left(10-\frac34x_{0}^{2}\right)
+=x_{0}^{2}-4x_{0}+2.
+\]
+\Needspace{5\baselineskip}
+即
+\nopagebreak[4]
+\[
+20-\frac32x_{0}^{2}=x_{0}^{2}-4x_{0}+2,
+\]
+\Needspace{5\baselineskip}
+整理得
+\nopagebreak[4]
+\[
+\frac52x_{0}^{2}-4x_{0}-18=0
+\iff5x_{0}^{2}-8x_{0}-36=0.
+\]
+\Needspace{5\baselineskip}
+解得
+\nopagebreak[4]
+\[
+x_{0}=\frac{8\pm\sqrt{64+720}}{10}
+=\frac{8\pm28}{10},
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+x_{0}=\frac{18}{5}\quad\text{或}\quad x_{0}=-2.
+\]
+
+\Needspace{5\baselineskip}
+当 \(x_{0}=-2\) 时，
+\nopagebreak[4]
+\[
+y_{0}^{2}=12-\frac34\cdot4=9,
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+P(-2,3),\quad P(-2,-3).
+\]
+
+\Needspace{5\baselineskip}
+当 \(x_{0}=\dfrac{18}{5}\) 时，
+\nopagebreak[4]
+\[
+y_{0}^{2}=12-\frac34\cdot\frac{324}{25}
+=12-\frac{243}{25}
+=\frac{57}{25},
+\]
+\Needspace{5\baselineskip}
+故
+\nopagebreak[4]
+\[
+P\left(\frac{18}{5},\frac{\sqrt{57}}{5}\right),\quad
+P\left(\frac{18}{5},-\frac{\sqrt{57}}{5}\right).
+\]
+
+\Needspace{5\baselineskip}
+因此满足条件的点 \(P\) 共有四个：
+\nopagebreak[4]
+\[
+(-2,3),\quad(-2,-3),\quad
+\left(\frac{18}{5},\frac{\sqrt{57}}{5}\right),\quad
+\left(\frac{18}{5},-\frac{\sqrt{57}}{5}\right).
+\]
+
+\gkanswer{答案（1）：\(\dfrac{x^{2}}{16}+\dfrac{y^{2}}{12}=1\)。}
+
+\gkanswer{答案（2）：\(P(-2,3)\)，\(P(-2,-3)\)，\(P\left(\dfrac{18}{5},\dfrac{\sqrt{57}}{5}\right)\)，\(P\left(\dfrac{18}{5},-\dfrac{\sqrt{57}}{5}\right)\)。}
+
+\end{answer}
+\begin{answer}
+\gksolhead{22}{}
+
+\textbf{题目}：
+
+已知函数 \(f(x)=\mathrm{e}^{x}-ax\)，其中 \(a>0\)。
+
+（1） 若对一切 \(x\in\mathbf{R}\)，\(f(x)\geqslant1\) 恒成立，求 \(a\) 的取值集合；
+
+（2） 在函数 \(f(x)\) 的图象上取定两点 \(A(x_{1},f(x_{1}))\)，\(B(x_{2},f(x_{2}))\)（\(x_{1}<x_{2}\)），记直线 \(AB\) 的斜率为 \(k\)，证明：存在 \(x_{0}\in(x_{1},x_{2})\)，使 \(f'(x_{0})=k\) 成立。
+
+\Needspace{4\baselineskip}
+\textbf{解析}
+
+\Needspace{5\baselineskip}
+\textbf{（1）}
+\nopagebreak[4]
+\[
+f'(x)=\mathrm{e}^{x}-a.
+\]
+\Needspace{5\baselineskip}
+由 \(a>0\)，令 \(f'(x)=0\) 得
+\nopagebreak[4]
+\[
+x=\ln a.
+\]
+\Needspace{5\baselineskip}
+当 \(x<\ln a\) 时 \(f'(x)<0\)，当 \(x>\ln a\) 时 \(f'(x)>0\)，故 \(f\) 在 \(x=\ln a\) 处取得最小值：
+\nopagebreak[4]
+\[
+f_{\min}=f(\ln a)=\mathrm{e}^{\ln a}-a\ln a=a-a\ln a.
+\]
+\Needspace{5\baselineskip}
+对一切 \(x\in\mathbf{R}\)，\(f(x)\geqslant1\) 恒成立，等价于
+\nopagebreak[4]
+\[
+a-a\ln a\geqslant1.
+\]
+\Needspace{5\baselineskip}
+令
+\nopagebreak[4]
+\[
+g(a)=a-a\ln a\qquad(a>0),
+\]
+\Needspace{5\baselineskip}
+则
+\nopagebreak[4]
+\[
+g'(a)=1-(\ln a+1)=-\ln a.
+\]
+\Needspace{5\baselineskip}
+当 \(0<a<1\) 时 \(g'(a)>0\)，当 \(a>1\) 时 \(g'(a)<0\)，故 \(g\) 在 \(a=1\) 处取得最大值
+\nopagebreak[4]
+\[
+g(1)=1.
+\]
+\Needspace{5\baselineskip}
+因此 \(g(a)\geqslant1\) 只能在 \(a=1\) 时成立，即
+\nopagebreak[4]
+\[
+a\in\{1\}.
+\]
+
+\Needspace{5\baselineskip}
+\textbf{（2）} 直线 \(AB\) 的斜率为
+\nopagebreak[4]
+\[
+k=\frac{f(x_{2})-f(x_{1})}{x_{2}-x_{1}}
+=\frac{\mathrm{e}^{x_{2}}-\mathrm{e}^{x_{1}}}{x_{2}-x_{1}}-a.
+\]
+\Needspace{5\baselineskip}
+又
+\nopagebreak[4]
+\[
+f'(x_{0})=\mathrm{e}^{x_{0}}-a,
+\]
+\Needspace{5\baselineskip}
+故只需证明存在 \(x_{0}\in(x_{1},x_{2})\)，使
+\nopagebreak[4]
+\[
+\mathrm{e}^{x_{0}}=\frac{\mathrm{e}^{x_{2}}-\mathrm{e}^{x_{1}}}{x_{2}-x_{1}}.
+\]
+\Needspace{5\baselineskip}
+由于 \(\mathrm{e}^{x}\) 严格递增，对 \(x_{1}<x_{2}\)，
+\nopagebreak[4]
+\[
+\mathrm{e}^{x_{1}}(x_{2}-x_{1})
+<\int_{x_{1}}^{x_{2}}\mathrm{e}^{t}\,\mathrm{d}t
+<\mathrm{e}^{x_{2}}(x_{2}-x_{1}).
+\]
+\Needspace{5\baselineskip}
+两边除以 \(x_{2}-x_{1}>0\)，得
+\nopagebreak[4]
+\[
+\mathrm{e}^{x_{1}}
+<\frac{\mathrm{e}^{x_{2}}-\mathrm{e}^{x_{1}}}{x_{2}-x_{1}}
+<\mathrm{e}^{x_{2}}.
+\]
+\Needspace{5\baselineskip}
+由 \(\mathrm{e}^{x}\) 在 \([x_{1},x_{2}]\) 上连续且严格递增，其值域为 \([\mathrm{e}^{x_{1}},\mathrm{e}^{x_{2}}]\)，故存在唯一的
+\nopagebreak[4]
+\[
+x_{0}\in(x_{1},x_{2}),
+\]
+\Needspace{5\baselineskip}
+使得
+\nopagebreak[4]
+\[
+\mathrm{e}^{x_{0}}=\frac{\mathrm{e}^{x_{2}}-\mathrm{e}^{x_{1}}}{x_{2}-x_{1}}.
+\]
+\Needspace{5\baselineskip}
+于是
+\nopagebreak[4]
+\[
+f'(x_{0})=\mathrm{e}^{x_{0}}-a=k.
+\]
+证毕。
+
+\gkanswer{答案（1）：\(\{1\}\)。}
+
+\gkanswer{答案（2）：见解析版}
+
+\end{answer}

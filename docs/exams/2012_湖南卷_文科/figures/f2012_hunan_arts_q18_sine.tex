@@ -1,0 +1,11 @@
+% 2012 湖南卷文科 第 18 题 y=2sin(2x+pi/6) 的部分图象
+\begin{tikzpicture}[x=1.3cm,y=1.1cm,>=stealth,line width=0.5pt,font=\small]
+  \draw[->] (-0.25,0)--(3.35,0) node[below right] {\(x\)};
+  \draw[->] (0,-2.25)--(0,2.45) node[above] {\(y\)};
+  \draw[domain=-0.08:3.25,samples=160,smooth] plot (\x,{2*sin(2*\x r+pi/6)});
+  \fill (0,1) circle (1.0pt);
+  \node[left] at (0,1) {\(1\)};
+  \draw (5*pi/12,0.05)--(5*pi/12,-0.05) node[below left] {\(\dfrac{5\pi}{12}\)};
+  \draw (11*pi/12,0.05)--(11*pi/12,-0.05) node[below right] {\(\dfrac{11\pi}{12}\)};
+  \node[below left] at (0,0) {\(O\)};
+\end{tikzpicture}

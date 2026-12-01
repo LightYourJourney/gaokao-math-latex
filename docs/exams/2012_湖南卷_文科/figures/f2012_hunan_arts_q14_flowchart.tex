@@ -1,0 +1,20 @@
+% 2012 湖南卷文科 第 14 题 程序框图
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.5pt,font=\small]
+  \node[draw,rounded corners=3pt,minimum width=1.8cm,minimum height=0.6cm] (s) at (0,7.2) {开始};
+  \node[draw,minimum width=2.4cm,minimum height=0.7cm] (in) at (0,6.1) {输入 \(x\)};
+  \node[draw,minimum width=1.8cm,minimum height=0.7cm] (i) at (0,5.0) {\(i=1\)};
+  \node[draw,minimum width=2.6cm,minimum height=0.75cm] (sub) at (0,3.9) {\(x=x-1\)};
+  \node[draw,minimum width=2.6cm,minimum height=0.75cm] (add) at (0,2.9) {\(i=i+1\)};
+  \node[draw,diamond,aspect=2,minimum width=2.8cm,minimum height=0.9cm] (c) at (0,1.7) {\(x<1\)?};
+  \node[draw,minimum width=2.0cm,minimum height=0.7cm] (out) at (0,0.6) {输出 \(i\)};
+  \node[draw,rounded corners=3pt,minimum width=1.8cm,minimum height=0.6cm] (e) at (0,-0.4) {结束};
+  \draw[->] (s)--(in);
+  \draw[->] (in)--(i);
+  \draw[->] (i)--(sub);
+  \draw[->] (sub)--(add);
+  \draw[->] (add)--(c);
+  \draw[->] (c)--node[right]{是}(out);
+  \draw[->] (out)--(e);
+  \draw[->] (c.east)--(2.6,1.7)--(2.6,3.9)--(sub.east);
+  \node[right] at (2.7,2.8) {否};
+\end{tikzpicture}
