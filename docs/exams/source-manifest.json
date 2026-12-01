@@ -5012,6 +5012,14 @@
         "gk-2025-tianjin"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b74",
+      "issues": [],
+      "paper_ids": [
+        "gk-2025-shanghai"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5021,7 +5029,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "afb227c0-a606-4ce3-9d78-91ca97338f98",
+  "last_transaction_id": "89315453-7ee9-4f98-904f-fced460d44bd",
   "papers": [
     {
       "blocked_from": null,
@@ -56940,9 +56948,74 @@
       "title": "2025 年·天津卷",
       "track": "none",
       "year": 2025
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2025_上海卷/figures/f2025_shanghai_q07_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2025_上海卷/figures/f2025_shanghai_q11_slope.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2025_上海卷/figures/f2025_shanghai_q18_cone.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2025_gaokao_shanghai",
+        "id": "gk-2025-shanghai",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：填空 1—12（第 1—6 题 4 分、第 7—12 题 5 分，共 54 分）、选择 13—16（18 分）、解答 17—21（14+14+14+18+18=78 分），满分 150。原页图共 3 幅（第 7 题正四棱柱、第 11 题斜面影长、第 18 题圆锥），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "上海卷",
+        "structure": {
+          "填空题": [
+            1,
+            12
+          ],
+          "解答题": [
+            17,
+            21
+          ],
+          "选择题": [
+            13,
+            16
+          ]
+        },
+        "track": "不分文理",
+        "variant": "上海卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2025-shanghai",
+      "production_state": "complete",
+      "project_dir": "2025_上海卷",
+      "question_count": 21,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2025/2025_数学真题_上海_答案要点.md",
+        "combined_rendered": "2025/2025_数学真题_上海_含解析.md",
+        "questions": "2025/2025_数学真题_上海_试题.md",
+        "solution_body": "2025/2025_数学真题_上海_解析正文.md"
+      },
+      "source_ids": [
+        "src-4ed5b6c6f38c51abe1487ed3a9c23747a048e16ae2cc7b77b450f15457a32571"
+      ],
+      "title": "2025 年·上海卷",
+      "track": "none",
+      "year": 2025
     }
   ],
-  "revision": 12725,
+  "revision": 12733,
   "schema_version": 1,
   "sources": [
     {
@@ -75323,8 +75396,8 @@
       "exam_type": "regular",
       "git_blob_oid": "010d2f378b9b728bf9bc62d5143b036549f0190c",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2025-shanghai",
+      "paper_relation": "canonical",
       "raw_paper_name": "2025上海.pdf",
       "regions": [],
       "source_id": "src-4ed5b6c6f38c51abe1487ed3a9c23747a048e16ae2cc7b77b450f15457a32571",

@@ -1,0 +1,12 @@
+% 2025 上海卷 第 18 题 圆锥
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (P) at (60,110);
+\coordinate (A) at (0,0); \coordinate (B) at (120,0);
+\coordinate (O) at (60,0);
+\draw (A)--(B); \draw (P)--(A); \draw (P)--(B);
+\draw (60,0) ellipse (60 and 15);
+\draw[dashed] (A)--(B);
+\fill (P) circle (1.2bp); \fill (O) circle (1.2bp);
+\node[above] at (P){$P$}; \node[below] at (O){$O$};
+\node[left] at (A){$A$}; \node[right] at (B){$B$};
+\end{tikzpicture}
