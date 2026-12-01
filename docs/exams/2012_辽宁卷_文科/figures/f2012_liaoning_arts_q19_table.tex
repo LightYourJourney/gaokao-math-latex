@@ -1,0 +1,16 @@
+% 2012 辽宁卷（文科）第 19 题 空白 2×2 列联表
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small]
+  \def\w{2.3}
+  \draw (0,0) rectangle (1.6,2.4);
+  \draw (1.6,0) rectangle (1.6+\w,2.4);
+  \draw (1.6+\w,0) rectangle (1.6+2*\w,2.4);
+  \draw (1.6+2*\w,0) rectangle (1.6+3*\w,2.4);
+  \foreach \y in {0.6,1.2,1.8} \draw (0,\y)--(1.6+3*\w,\y);
+  \node at (0.8,2.1) {};
+  \node at (1.6+\w/2,2.1) {非体育迷};
+  \node at (1.6+1.5*\w,2.1) {体育迷};
+  \node at (1.6+2.5*\w,2.1) {合计};
+  \node at (0.8,1.5) {男};
+  \node at (0.8,0.9) {女};
+  \node at (0.8,0.3) {合计};
+\end{tikzpicture}

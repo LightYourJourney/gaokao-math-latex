@@ -5060,6 +5060,14 @@
         "gk-2012-hunan-science"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b80",
+      "issues": [],
+      "paper_ids": [
+        "gk-2012-liaoning-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5069,7 +5077,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "99f47c5b-4bbf-40d1-b779-477bb7bfb8dd",
+  "last_transaction_id": "0e3b23d4-5d72-4ade-b6b1-9e358351a06e",
   "papers": [
     {
       "blocked_from": null,
@@ -57437,9 +57445,94 @@
       "title": "2012 年·湖南卷·理科",
       "track": "science",
       "year": 2012
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q10_flowchart.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q13_three_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q18_prism.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q19_histogram.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q19_table.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q20_ellipse.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_辽宁卷_文科/figures/f2012_liaoning_arts_q22_circles.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2012_gaokao_liaoning_arts",
+        "id": "gk-2012-liaoning-arts",
+        "note": "批次 phase8-b80；固定源为 2 页 A3 题面，原卷印刷页 753–754，卷内无答案；答案等级 D（独立推导、逐题复算）。题号：选择 1—12、填空 13—16、解答 17—21、选做 22—24（三选一，全部收录），共 24 题。源内不印分值。第 19(1) 题固定源列联表空白，缺女性体育迷人数；据同年辽宁理第 19 题固定源预填的“女·体育迷=10”补全，结合辽宁文直方图体育迷 25 人计算，跨源依据见答案要点与工作档。第 10、13、18、19、20、22 题图以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "辽宁卷",
+        "structure": {
+          "填空题": [
+            13,
+            16
+          ],
+          "解答题": [
+            17,
+            21
+          ],
+          "选做题": [
+            22,
+            24
+          ],
+          "选择题": [
+            1,
+            12
+          ]
+        },
+        "track": "文科",
+        "variant": "辽宁文科"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2012-liaoning-arts",
+      "production_state": "complete",
+      "project_dir": "2012_辽宁卷_文科",
+      "question_count": 24,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2012_数学真题_辽宁文_答案要点.md",
+        "combined_rendered": "2012/2012_数学真题_辽宁文_含解析.md",
+        "questions": "2012/2012_数学真题_辽宁文_试题.md",
+        "solution_body": "2012/2012_数学真题_辽宁文_解析正文.md"
+      },
+      "source_ids": [
+        "src-ee2c99e877c4518a7e2a6d5bee1c6fe966aa1c39ad9445809f3c5519c71a0e95"
+      ],
+      "title": "2012 年·辽宁卷·文科",
+      "track": "arts",
+      "year": 2012
     }
   ],
-  "revision": 12788,
+  "revision": 12801,
   "schema_version": 1,
   "sources": [
     {
@@ -72076,8 +72169,8 @@
       "exam_type": "regular",
       "git_blob_oid": "a56883afddb09d3b64f99eae490995084899134f",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2012-liaoning-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014江西文.pdf",
       "regions": [],
       "source_id": "src-ee2c99e877c4518a7e2a6d5bee1c6fe966aa1c39ad9445809f3c5519c71a0e95",
