@@ -170,10 +170,10 @@ class ReportTransactionInputsTest(unittest.TestCase):
             report._transaction_inputs(ROOT, manifest)
         self.assertIn("docs/exams/reports/phase0-b01.md", seen)
         self.assertIn("docs/exams/reports/phase1-b07.md", seen)
-        self.assertIn("math-gaokao-latex/new-paper/provenance.json", seen)
-        self.assertIn("math-gaokao-latex/new-paper/receipts/build.json", seen)
-        self.assertIn("math-gaokao-latex/new-paper/receipts/review.json", seen)
-        self.assertIn("math-gaokao-latex/tools/review_receipts.py", seen)
+        self.assertIn("docs/exams/new-paper/provenance.json", seen)
+        self.assertIn("docs/exams/new-paper/receipts/build.json", seen)
+        self.assertIn("docs/exams/new-paper/receipts/review.json", seen)
+        self.assertIn("docs/exams/tools/review_receipts.py", seen)
 
     def test_does_not_reject_a_batch_containing_legacy_and_new_papers(self):
         manifest = {
