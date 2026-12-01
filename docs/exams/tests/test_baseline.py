@@ -1401,8 +1401,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             "gk-2026-regular-national-2": "2026_全国2卷",
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
-        ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parents[1]
+        # 迁移前的历史提交里该台账位于旧工程前缀 math-gaokao-latex/reports/；
+        # 迁移后 ADJUDICATED_DRIFTS_PATH 指向 docs/exams/reports/，按旧路径回读历史版本。
+        ledger_relative = "math-gaokao-latex/" + ADJUDICATED_DRIFTS_PATH.relative_to(
+            ROOT.parents[1] / "docs/exams"
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
             "git", "-C", str(ROOT.parents[1]), "show",
@@ -1474,8 +1476,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             "gk-2025-regular-national-2": "2025_全国2卷",
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
-        ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parents[1]
+        # 迁移前的历史提交里该台账位于旧工程前缀 math-gaokao-latex/reports/；
+        # 迁移后 ADJUDICATED_DRIFTS_PATH 指向 docs/exams/reports/，按旧路径回读历史版本。
+        ledger_relative = "math-gaokao-latex/" + ADJUDICATED_DRIFTS_PATH.relative_to(
+            ROOT.parents[1] / "docs/exams"
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
             "git", "-C", str(ROOT.parents[1]), "show",
@@ -1622,8 +1626,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             "gk-2023-regular-new-gaokao-2": "2023_新高考Ⅱ卷",
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
-        ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parents[1]
+        # 迁移前的历史提交里该台账位于旧工程前缀 math-gaokao-latex/reports/；
+        # 迁移后 ADJUDICATED_DRIFTS_PATH 指向 docs/exams/reports/，按旧路径回读历史版本。
+        ledger_relative = "math-gaokao-latex/" + ADJUDICATED_DRIFTS_PATH.relative_to(
+            ROOT.parents[1] / "docs/exams"
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
             "git", "-C", str(ROOT.parents[1]), "show",
@@ -1701,8 +1707,10 @@ class AdjudicatedDriftLedgerTests(unittest.TestCase):
             "gk-2021-regular-new-gaokao-2": "2021_新高考Ⅱ卷",
         }
         ledger = load_adjudicated_drifts(ADJUDICATED_DRIFTS_PATH)
-        ledger_relative = ADJUDICATED_DRIFTS_PATH.relative_to(
-            ROOT.parents[1]
+        # 迁移前的历史提交里该台账位于旧工程前缀 math-gaokao-latex/reports/；
+        # 迁移后 ADJUDICATED_DRIFTS_PATH 指向 docs/exams/reports/，按旧路径回读历史版本。
+        ledger_relative = "math-gaokao-latex/" + ADJUDICATED_DRIFTS_PATH.relative_to(
+            ROOT.parents[1] / "docs/exams"
         ).as_posix()
         previous_document = json.loads(subprocess.check_output([
             "git", "-C", str(ROOT.parents[1]), "show",

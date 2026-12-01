@@ -74,12 +74,12 @@ class ReportFactsTest(unittest.TestCase):
 
     def test_readme_points_to_the_source_manifest_csv_projection(self):
         outputs = report.render_outputs(self.facts)
-        readme = outputs["math-gaokao-latex/README.md"]
+        readme = outputs["docs/exams/README.md"]
         self.assertIn("manifest.csv", readme)
         self.assertIn("manifest_csv.py", readme)
 
     def test_readme_preserves_question_ir_and_ocr_candidate_guidance(self):
-        readme = report.render_outputs(self.facts)["math-gaokao-latex/README.md"]
+        readme = report.render_outputs(self.facts)["docs/exams/README.md"]
         self.assertIn("### 题目级 IR 导出（增量能力）", readme)
         self.assertIn("python3 math-gaokao-latex/tools/export_question_ir.py", readme)
         self.assertIn("python3 math-gaokao-latex/tools/ocr_candidate_ir.py", readme)
@@ -135,7 +135,7 @@ class ReportCurrentScopeContractTest(unittest.TestCase):
 
         outputs = report.render_outputs(facts)
         inventory = outputs["docs/source-inventory.md"]
-        project = outputs["math-gaokao-latex/README.md"]
+        project = outputs["docs/exams/README.md"]
         full_report = outputs["report.md"]
 
         self.assertIn("来源总数：**3**", inventory)

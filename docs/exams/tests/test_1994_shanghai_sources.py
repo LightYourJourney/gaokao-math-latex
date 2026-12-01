@@ -533,7 +533,12 @@ class Shanghai1994SourceTests(unittest.TestCase):
             self.assertEqual(path.suffix, ".tex")
             self.assertTrue(path.is_file(), item["path"])
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), item["sha256"])
-            markdown_target = Path(os.path.relpath(path, QUESTION_SOURCE.parent)).as_posix()
+            # 迁移提交 25ece503a 刻意把 Markdown 图稿链接恢复成旧前缀
+            # `../math-gaokao-latex/…`，以保住已登记的题面哈希；链接目标仍可解析
+            # 到同一文件（math-gaokao-latex 是指向 docs/exams 的符号链接）。
+            markdown_target = Path(
+                os.path.relpath(path, QUESTION_SOURCE.parent)
+            ).as_posix().replace("docs/exams/", "math-gaokao-latex/", 1)
             self.assertIn(f"]({markdown_target})", self.questions + self.solutions)
         raster_suffixes = {".png", ".jpg", ".jpeg"}
         tracked_candidates = [p for p in PROJECT_DIR.rglob("*") if p.is_file() and ".work" not in p.parts]
