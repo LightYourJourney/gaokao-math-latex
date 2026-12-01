@@ -5052,6 +5052,14 @@
         "gk-2012-hunan-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b79",
+      "issues": [],
+      "paper_ids": [
+        "gk-2012-hunan-science"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5061,7 +5069,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "fae494de-22b8-4859-a528-9c678bf46434",
+  "last_transaction_id": "99f47c5b-4bbf-40d1-b779-477bb7bfb8dd",
   "papers": [
     {
       "blocked_from": null,
@@ -57356,9 +57364,82 @@
       "title": "2012 年·湖南卷·文科",
       "track": "arts",
       "year": 2012
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2012_湖南卷_理科/figures/f2012_hunan_sci_q03_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_湖南卷_理科/figures/f2012_hunan_sci_q11_secant.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_湖南卷_理科/figures/f2012_hunan_sci_q14_flow.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_湖南卷_理科/figures/f2012_hunan_sci_q15_deriv.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2012_湖南卷_理科/figures/f2012_hunan_sci_q18_pyramid.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2012_gaokao_hunan_science",
+        "id": "gk-2012-hunan-science",
+        "note": "批次 phase8-b79；固定源为 2 页 A3 题面，原卷印刷页 741–742，卷内无答案；答案等级 D（独立推导、逐题复算）。题号：选择 1—8、填空 9—16、解答 17—22。源内不印分值。第 3 题四幅俯视图按印面比例 C、D 均可构造，采用公开教师版解析的虚线判据取 C（该题等级 B），其余等级 D。第 3、11、14、15、18 题图以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "湖南卷·理科",
+        "structure": {
+          "填空题": [
+            9,
+            16
+          ],
+          "解答题": [
+            17,
+            22
+          ],
+          "选择题": [
+            1,
+            8
+          ]
+        },
+        "track": "理科",
+        "variant": "湖南"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2012-hunan-science",
+      "production_state": "complete",
+      "project_dir": "2012_湖南卷_理科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2012_数学真题_湖南理_答案要点.md",
+        "combined_rendered": "2012/2012_数学真题_湖南理_含解析.md",
+        "questions": "2012/2012_数学真题_湖南理_试题.md",
+        "solution_body": "2012/2012_数学真题_湖南理_解析正文.md"
+      },
+      "source_ids": [
+        "src-6265cf6eeae7678688717b777b4b392e788b4eac9e7fd84468af86f188048f8c"
+      ],
+      "title": "2012 年·湖南卷·理科",
+      "track": "science",
+      "year": 2012
     }
   ],
-  "revision": 12777,
+  "revision": 12788,
   "schema_version": 1,
   "sources": [
     {
@@ -70387,8 +70468,8 @@
       "exam_type": "regular",
       "git_blob_oid": "96da4f200d26671f2c5dacd90c9bd17d26c28e2d",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2012-hunan-science",
+      "paper_relation": "canonical",
       "raw_paper_name": "2012湖南理.pdf",
       "regions": [],
       "source_id": "src-6265cf6eeae7678688717b777b4b392e788b4eac9e7fd84468af86f188048f8c",
