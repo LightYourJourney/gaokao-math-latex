@@ -1,0 +1,15 @@
+% 2024 全国甲文 第 19 题 五面体
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0); \coordinate (D) at (100,0);
+\coordinate (B) at (25,25); \coordinate (C) at (75,25);
+\coordinate (F) at (25,80); \coordinate (E) at (75,80);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(F)--(E)--(D);
+\draw (B)--(F); \draw (C)--(E);
+\draw[dashed] (A)--(D); \draw[dashed] (B)--(C);
+\fill (50,0) circle (1.2bp);
+\node[below left] at (A){$A$}; \node[left] at (B){$B$};
+\node[right] at (C){$C$}; \node[below right] at (D){$D$};
+\node[left] at (F){$F$}; \node[right] at (E){$E$};
+\node[below] at (50,0){$M$};
+\end{tikzpicture}
