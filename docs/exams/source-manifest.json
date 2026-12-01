@@ -5004,6 +5004,14 @@
         "gk-2025-beijing"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b73",
+      "issues": [],
+      "paper_ids": [
+        "gk-2025-tianjin"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5013,7 +5021,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "24d123fa-f40b-4be3-9216-85e68e0c0b6d",
+  "last_transaction_id": "afb227c0-a606-4ce3-9d78-91ca97338f98",
   "papers": [
     {
       "blocked_from": null,
@@ -56871,9 +56879,70 @@
       "title": "2025 年·北京卷",
       "track": "none",
       "year": 2025
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2025_天津卷/figures/f2025_tianjin_q03_graph.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2025_天津卷/figures/f2025_tianjin_q17_cube.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "2025_gaokao_tianjin",
+        "id": "gk-2025-tianjin",
+        "note": "固定源为 2 页 A3 重排题面，卷内无答案；答案等级 D（独立推导，逐题复算）。题号：选择 1—9（45 分）、填空 10—15（30 分）、解答 16—20（14+15+15+15+16=75 分），满分 150。原页图共 2 幅（第 3 题函数图象、第 17 题正方体），均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "天津卷",
+        "structure": {
+          "填空题": [
+            10,
+            15
+          ],
+          "解答题": [
+            16,
+            20
+          ],
+          "选择题": [
+            1,
+            9
+          ]
+        },
+        "track": "不分文理",
+        "variant": "天津卷"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2025-tianjin",
+      "production_state": "complete",
+      "project_dir": "2025_天津卷",
+      "question_count": 20,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2025/2025_数学真题_天津_答案要点.md",
+        "combined_rendered": "2025/2025_数学真题_天津_含解析.md",
+        "questions": "2025/2025_数学真题_天津_试题.md",
+        "solution_body": "2025/2025_数学真题_天津_解析正文.md"
+      },
+      "source_ids": [
+        "src-4a364e97994268cba4036884c04f8ecb4059c1542f827b6f47a4f6ddfa9c9bee"
+      ],
+      "title": "2025 年·天津卷",
+      "track": "none",
+      "year": 2025
     }
   ],
-  "revision": 12718,
+  "revision": 12725,
   "schema_version": 1,
   "sources": [
     {
@@ -75350,8 +75419,8 @@
       "exam_type": "regular",
       "git_blob_oid": "8980f941273d99bde283449aaeefa051f670813c",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2025-tianjin",
+      "paper_relation": "canonical",
       "raw_paper_name": "2025天津.pdf",
       "regions": [],
       "source_id": "src-4a364e97994268cba4036884c04f8ecb4059c1542f827b6f47a4f6ddfa9c9bee",

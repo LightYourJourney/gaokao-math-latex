@@ -1,0 +1,19 @@
+% 2025 天津卷 第 17 题 正方体
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\coordinate (A) at (0,0); \coordinate (B) at (80,0);
+\coordinate (C) at (100,30); \coordinate (D) at (20,30);
+\coordinate (A1) at (0,80); \coordinate (B1) at (80,80);
+\coordinate (C1) at (100,110); \coordinate (D1) at (20,110);
+\coordinate (E) at (10,95); \coordinate (F) at (90,95); \coordinate (G) at (100,80);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(A1)--(B1)--(C1)--(D1)--cycle;
+\draw (B)--(B1); \draw (C)--(C1); \draw (D)--(D1);
+\draw (E)--(F)--(G)--cycle; \draw (E)--(B);
+\draw[dashed] (A)--(D); \draw[dashed] (E)--(D1);
+\fill (E) circle (1.2bp); \fill (F) circle (1.2bp); \fill (G) circle (1.2bp);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$};
+\node[right] at (C){$C$}; \node[left] at (D){$D$};
+\node[left] at (A1){$A_1$}; \node[below] at (B1){$B_1$};
+\node[right] at (C1){$C_1$}; \node[left] at (D1){$D_1$};
+\node[above left] at (E){$E$}; \node[above right] at (F){$F$}; \node[right] at (G){$G$};
+\end{tikzpicture}

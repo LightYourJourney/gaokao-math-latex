@@ -1,3 +1,12 @@
+### 2025 天津卷：phase8-b73 转录与四版封账（2026-12-01；`closed`）
+- 对象：`gk-2025-tianjin`，20 题（**选择 1—9、填空 10—15、解答 16—20**，满分 150）；固定源 `src-4a364e97…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
+- 答案：1 D；2 A；3 D；4 C；5 B；6 C；7 B；8 A；9 A；10 $-1-3\mathrm i$；11 $-20$；12 $2$；13 $0.6$、$3.2$；14 $\frac16\boldsymbol a+\frac23\boldsymbol b$、$-\frac{375}{41}$；15 $-4$；16 (1) $\frac\pi3$、(2) $\sqrt{65}$、(3) $\frac{\sqrt3(1261+13\sqrt{65})}{2548}$；17 (1) 证明、(2) $\frac45$、(3) $\frac{32}3$；18 (1) $\frac{x^2}4+\frac{y^2}3=1$、(2) 证明；19 (1) $a_n=3n-1$、$b_n=2^n$、(2) ① 证明、② $(3n-4)2^{2n}+2^{n+2}$；20 (1) $y=2x-1$、(2) ① $0<a<\frac1{\mathrm e^2}$、② 证明。
+- 复算要点：第 8 题由对称轴/中心相位差得 $\omega=2$，$[0,\frac\pi2]$ 上最小 $\sin\frac{4\pi}3=-\frac{\sqrt3}2$；第 9 题 $r_1+r_2=6c$、$r_1-r_2=2a$、$r_2=x_P+c$ 得 $c=2a$；第 14 题 $a^2+3ab-4b^2=0$ 结合 $|AE|=5$ 得 $b^2=900/41$；第 15 题令 $c=2a+b$，约束交于 $c\ge-4$，$c=-4,b=-4$ 时 $-(2x+1)^2\le0$；第 17 题坐标化，$GF\perp EB,EF$，$\cos\theta=\frac45$，体积 $\frac{32}3$；第 18 题切点 $B(1,\frac32)$，两角余弦均为 $\frac3{\sqrt{10}}$；第 19 题 $a_ib_i=(3i-1)2^i$，总和 $(3n-4)2^{2n}+2^{n+2}$。
+- **自查纠错**：第 3 题初判 C，按 $x>1$ 符号改为 D；第 5 题 B 的正态概率应相等，故 B 为错误项；第 13 题初版漏算 $P(12)$，改为 $0.6$ 与 $E=3.2$；第 20(2)② 以 $t_i=\ln x_i$ 换元并给出上界。
+- 图稿：2 幅 TikZ（第 3 题函数图象、第 17 题正方体）。
+- 验收：四版 4/18/6/13 页（共 41 页），Overfull 0、Underfull 0、missing characters 0、undefined references 0，无豁免；`FINALIZED`，41 页 pass 328；`validate-receipts --require-final --require-current-inputs` = `OK`；`solution_sources`、`provenance` check-batch 通过；`source_manifest validate` 通过。
+- 全库：manifest **761 卷 / 775 来源 / 607 批次**，complete **643**、blocked 118，未绑定 **15**；revision 12725。
+
 ### 2025 北京卷：phase8-b72 转录与四版封账（2026-12-01；`closed`）
 - 对象：`gk-2025-beijing`，21 题（**选择 1—10、填空 11—15、解答 16—21**，满分 150）；固定源 `src-8ec65fa4…`，2 页 A3，**卷内无答案**——答案等级 **D**（独立推导并复算）。
 - 答案：1 D；2 B；3 B；4 A；5 C；6 C；7 A；8 C；9 B；10 D；11 $6$；12 $1$、$15$；13 $\frac\pi2$、$\frac\pi4$；14 $72$；15 ②③④；16 (1) $6$、(2) $\frac{20\sqrt2}9$；17 (1) 证明、(2) $\frac{\sqrt3}3$；18 (1) $0.8$、(2) $0.35$、$1.55$、(3) $p_2>p_1$；19 (1) $\frac{x^2}4+\frac{y^2}2=1$、(2) $\frac{S_1}{S_2}=\frac{|OA|}{|OB|}$；20 (1) $\frac{\sqrt2}{\mathrm e}$、(2) 证明、(3) $[\frac{\mathrm e^2-2}{\mathrm e^2+2},1)$；21 (1) $(6,7)$ 或 $(7,6)$、(2) 不能、(3) 证明。

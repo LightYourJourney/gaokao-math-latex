@@ -1,0 +1,13 @@
+% 2025 天津卷 第 3 题 函数图象（示意）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\useasboundingbox (-150,-80) rectangle (60,110);
+\clip (-150,-80) rectangle (60,110);
+\draw[->] (-150,0)--(60,0) node[below right]{$x$};
+\draw[->] (0,-80)--(0,110) node[above]{$y$};
+\node[below right] at (0,0){$O$};
+\draw[dashed] (-40,-80)--(-40,110);
+\draw[domain=-4:-1.05,samples=200,smooth] plot ({40*\x},{40*abs(\x)/(\x*\x-1)});
+\draw[domain=-0.95:-0.05,samples=100,smooth] plot ({40*\x},{40*abs(\x)/(\x*\x-1)});
+\draw[domain=0.05:0.95,samples=100,smooth] plot ({40*\x},{40*abs(\x)/(\x*\x-1)});
+\draw[domain=1.05:2.2,samples=200,smooth] plot ({40*\x},{40*abs(\x)/(\x*\x-1)});
+\end{tikzpicture}
