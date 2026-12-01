@@ -1,0 +1,27 @@
+% 2024 全国甲理 第 7 题 四个候选图象（示意）
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\begin{scope}
+\draw[->] (-45,0)--(45,0) node[below right]{\small $x$};
+\draw[->] (0,-35)--(0,45) node[above]{\small $y$};
+\draw[domain=-2.8:2.8,samples=200,smooth] plot ({12*\x},{30*sin(180*\x)/(1+\x*\x)});
+\node at (0,-45){\small (A)};
+\end{scope}
+\begin{scope}[shift={(110,0)}]
+\draw[->] (-45,0)--(45,0) node[below right]{\small $x$};
+\draw[->] (0,-35)--(0,45) node[above]{\small $y$};
+\draw[domain=-2.8:2.8,samples=200,smooth] plot ({12*\x},{30*sin(180*\x)/(1+\x*\x)});
+\node at (0,-45){\small (B)};
+\end{scope}
+\begin{scope}[shift={(0,-90)}]
+\draw[->] (-45,0)--(45,0) node[below right]{\small $x$};
+\draw[->] (0,-35)--(0,45) node[above]{\small $y$};
+\draw[domain=-2.8:2.8,samples=200,smooth] plot ({12*\x},{30*sin(180*\x)/(1+\x*\x)});
+\node at (0,-45){\small (C)};
+\end{scope}
+\begin{scope}[shift={(110,-90)}]
+\draw[->] (-45,0)--(45,0) node[below right]{\small $x$};
+\draw[->] (0,-35)--(0,45) node[above]{\small $y$};
+\draw[domain=-2.8:2.8,samples=200,smooth] plot ({12*\x},{30*sin(180*\x)/(1+\x*\x)});
+\node at (0,-45){\small (D)};
+\end{scope}
+\end{tikzpicture}

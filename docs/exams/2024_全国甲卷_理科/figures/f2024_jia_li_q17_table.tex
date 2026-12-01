@@ -1,0 +1,11 @@
+% 2024 全国甲理 第 17 题 2x3 列联表
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=2.5pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\draw (0,0) rectangle (400,90);
+\draw (0,30)--(400,30); \draw (0,60)--(400,60);
+\foreach \x in {110,190,270,330}{ \draw (\x,0)--(\x,90); }
+\node at (55,75){};
+\node at (150,75){优级品}; \node at (230,75){合格品}; \node at (300,75){不合格品}; \node at (365,75){总计};
+\node at (55,45){甲车间}; \node at (55,15){乙车间};
+\foreach \x/\v in {150/26,230/24,300/0,365/50}{ \node at (\x,45){\v}; }
+\foreach \x/\v in {150/70,230/28,300/2,365/100}{ \node at (\x,15){\v}; }
+\end{tikzpicture}
