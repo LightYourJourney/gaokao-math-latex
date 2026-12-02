@@ -5092,6 +5092,14 @@
         "gk-2014-regular-jiangxi-arts"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b83",
+      "issues": [],
+      "paper_ids": [
+        "gk-2014-regular-hubei-science"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5101,7 +5109,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "af293a3d-34d3-4684-8df8-0c74db294b14",
+  "last_transaction_id": "31e41a6d-c9bd-46ab-8889-5842794f200f",
   "papers": [
     {
       "blocked_from": null,
@@ -57774,9 +57782,78 @@
       "title": "2014 年·江西卷·文科",
       "track": "arts",
       "year": 2014
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_理科/figures/f2014_hubei_science_q05_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_理科/figures/f2014_hubei_science_q13_flowchart.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_理科/figures/f2014_hubei_science_q15_circle.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_理科/figures/f2014_hubei_science_q19_cube.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2014_gaokao_hubei_science",
+        "id": "gk-2014-regular-hubei-science",
+        "note": "固定源为 2 页 A3 三栏合排，印面页码 881、882。PDF 无答案页，原页未印分值，全部记「原页未标」，不补。湖北卷题号：选择 1—10、填空 11—16、解答 17—22，共 22 题。答案由本库独立推导（等级 D，非官方）。第 5 题四幅三视图：按顶点 (0,0,2),(2,2,0),(1,2,1),(2,2,2) 投影判定正视图为③、俯视图为①，选 (B)。原页图：第 5 题四组三视图、第 13 题程序框图、第 15 题圆与切线割线、第 19 题正方体与截面；共 4 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "湖北卷",
+        "structure": {
+          "填空题": [
+            11,
+            16
+          ],
+          "解答题": [
+            17,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "理科",
+        "variant": "湖北理科"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2014-regular-hubei-science",
+      "production_state": "complete",
+      "project_dir": "2014_湖北卷_理科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2014_数学真题_湖北理_答案要点.md",
+        "combined_rendered": "2012/2014_数学真题_湖北理_含解析.md",
+        "questions": "2012/2014_数学真题_湖北理_试题.md",
+        "solution_body": "2012/2014_数学真题_湖北理_解析正文.md"
+      },
+      "source_ids": [
+        "src-1342a86ebb782f8b6b4f94ba39bbdfe65b6c12516aa52b95eb4525ff6dd4ef8c"
+      ],
+      "title": "2014 年·湖北卷·理科",
+      "track": "science",
+      "year": 2014
     }
   ],
-  "revision": 14903,
+  "revision": 14932,
   "schema_version": 1,
   "sources": [
     {
@@ -72533,8 +72610,8 @@
       "exam_type": "regular",
       "git_blob_oid": "da5b06b63f301d02ac49cedba50bcc637bd72f85",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2014-regular-hubei-science",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014湖北理.pdf",
       "regions": [],
       "source_id": "src-1342a86ebb782f8b6b4f94ba39bbdfe65b6c12516aa52b95eb4525ff6dd4ef8c",

@@ -1,0 +1,28 @@
+% 2014 湖北卷（理科）第 15 题 圆、两条切线与割线
+% 依据固定源 PDF 第 1 页右栏（印面 881）重绘。
+% 位置关系：P 在圆外，PA、PB 切圆于 A、B；Q 为 PA 中点；过 Q 的割线交圆于 C、D。
+% 本题为示意图（原卷亦未按 QC=1、CD=3 精确作图），故此处只保证上述位置关系。
+\usetikzlibrary{calc}
+\begin{tikzpicture}[line width=0.7bp,scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (-5,0);
+  \draw (O) circle (3);
+  % 切点（P 到圆的切点）
+  \coordinate (A) at (-1.8,2.4);
+  \coordinate (B) at (-1.8,-2.4);
+  \draw (P)--(A);
+  \draw (P)--(B);
+  % Q 为 PA 中点
+  \coordinate (Q) at ($(P)!0.5!(A)$);
+  % 过 Q 的割线，与圆交于 C、D（C 靠近 Q）
+  \coordinate (C) at (-2.83,0.99);
+  \coordinate (D) at (-0.4,-2.97);
+  \draw (Q)--(D);
+  \fill (O) circle (1.3pt) node[right]{$O$};
+  \fill (P) circle (1.3pt) node[left]{$P$};
+  \fill (A) circle (1.3pt) node[above right]{$A$};
+  \fill (B) circle (1.3pt) node[below right]{$B$};
+  \fill (Q) circle (1.3pt) node[above left]{$Q$};
+  \fill (C) circle (1.3pt) node[above right]{$C$};
+  \fill (D) circle (1.3pt) node[below]{$D$};
+\end{tikzpicture}

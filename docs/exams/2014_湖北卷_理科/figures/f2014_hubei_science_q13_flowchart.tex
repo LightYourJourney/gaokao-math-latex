@@ -1,0 +1,23 @@
+% 2014 湖北卷（理科）第 13 题 程序框图
+% 依据固定源 PDF 第 1 页中栏（印面 881）重绘。
+% 控制流：开始 → 输入 a → b=D(a)−I(a) → 判断 b=a
+%          是 → 输出 b → 结束；  否 → a=b → 回到 b=D(a)−I(a)
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,trapezium,minimum width=66bp] (i) at (0,32){输入 $a$};
+\node[draw,minimum width=152bp,minimum height=24bp] (b) at (0,72){$b=D(a)-I(a)$};
+\node[draw,diamond,aspect=2.7,minimum width=72bp] (d) at (0,128){$b=a$?};
+\node[draw,trapezium,minimum width=66bp] (o) at (0,184){输出 $b$};
+\node[draw,rounded corners=3bp] (e) at (0,214){结束};
+\node[draw,minimum width=58bp,minimum height=22bp] (a2) at (122,72){$a=b$};
+% 主干
+\draw[->](s)--(i);
+\draw[->](i)--(b);
+\draw[->](b)--(d);
+\draw[->](d)--node[right]{是}(o);
+\draw[->](o)--(e);
+% 否：d 右侧 → a=b
+\draw[->](d.east) -- node[above]{否} (a2.west);
+% a=b → 回到 b 的右侧
+\draw[->](a2.north) -- (122,44) -- (78,44) -- (b.east);
+\end{tikzpicture}
