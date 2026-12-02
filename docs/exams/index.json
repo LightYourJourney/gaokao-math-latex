@@ -30762,6 +30762,47 @@
       "track": "理科",
       "variant": "湖北理科",
       "year": 2014
+    },
+    {
+      "base": "gk_2014_gaokao_hubei_arts",
+      "dir": "2014_湖北卷_文科",
+      "figures": [
+        "f2014_hubei_arts_q07_views.tex",
+        "f2014_hubei_arts_q14_flowchart.tex",
+        "f2014_hubei_arts_q15_piecewise.tex",
+        "f2014_hubei_arts_q20_cube.tex"
+      ],
+      "id": "gk-2014-regular-hubei-arts",
+      "legacy_ids": [],
+      "note": "固定源为 2 页 A3 三栏合排，印面页码 883、884。PDF 无答案页，原页未印分值，全部记「原页未标」，不补。湖北卷题号：选择 1—10、填空 11—17、解答 18—22，共 22 题。答案由本库独立推导（等级 D，非官方）。第 7 题四幅三视图按顶点 (0,0,2),(2,2,0),(1,2,1),(2,2,2) 投影判定正视图③、俯视图①，选 (B)。第 15 题分段函数图象与题干自洽（两条射线交 x 轴于 ±3a），答案 0<a<1/6。原页图：第 7 题四组三视图、第 14 题程序框图、第 15 题分段函数图象、第 20 题正方体与两截面；共 4 幅，均以 TikZ 重绘。",
+      "paper": "湖北卷",
+      "paper_id": "gk-2014-regular-hubei-arts",
+      "pdf_pages": {
+        "questions": [
+          1,
+          2
+        ],
+        "solutions": null
+      },
+      "questions": 22,
+      "structure": {
+        "填空题": [
+          11,
+          17
+        ],
+        "解答题": [
+          18,
+          22
+        ],
+        "选择题": [
+          1,
+          10
+        ]
+      },
+      "title": "2014 年·湖北卷·文科",
+      "track": "文科",
+      "variant": "湖北文科",
+      "year": 2014
     }
   ],
   "source_pdf": "../math-gaokao-2017-2026/main.pdf",

@@ -5100,6 +5100,14 @@
         "gk-2014-regular-hubei-science"
       ],
       "status": "closed"
+    },
+    {
+      "batch_id": "phase8-b84",
+      "issues": [],
+      "paper_ids": [
+        "gk-2014-regular-hubei-arts"
+      ],
+      "status": "closed"
     }
   ],
   "inventory": {
@@ -5109,7 +5117,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "31e41a6d-c9bd-46ab-8889-5842794f200f",
+  "last_transaction_id": "0bf5f33b-6d23-4f26-9864-36f209164210",
   "papers": [
     {
       "blocked_from": null,
@@ -57851,9 +57859,78 @@
       "title": "2014 年·湖北卷·理科",
       "track": "science",
       "year": 2014
+    },
+    {
+      "blocked_from": null,
+      "figure_files": [
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_文科/figures/f2014_hubei_arts_q07_views.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_文科/figures/f2014_hubei_arts_q14_flowchart.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_文科/figures/f2014_hubei_arts_q15_piecewise.tex"
+        },
+        {
+          "expected_occurrences": 2,
+          "path": "2014_湖北卷_文科/figures/f2014_hubei_arts_q20_cube.tex"
+        }
+      ],
+      "index_metadata": {
+        "base": "gk_2014_gaokao_hubei_arts",
+        "id": "gk-2014-regular-hubei-arts",
+        "note": "固定源为 2 页 A3 三栏合排，印面页码 883、884。PDF 无答案页，原页未印分值，全部记「原页未标」，不补。湖北卷题号：选择 1—10、填空 11—17、解答 18—22，共 22 题。答案由本库独立推导（等级 D，非官方）。第 7 题四幅三视图按顶点 (0,0,2),(2,2,0),(1,2,1),(2,2,2) 投影判定正视图③、俯视图①，选 (B)。第 15 题分段函数图象与题干自洽（两条射线交 x 轴于 ±3a），答案 0<a<1/6。原页图：第 7 题四组三视图、第 14 题程序框图、第 15 题分段函数图象、第 20 题正方体与两截面；共 4 幅，均以 TikZ 重绘。",
+        "pages_q": [
+          1,
+          2
+        ],
+        "pages_s": null,
+        "paper": "湖北卷",
+        "structure": {
+          "填空题": [
+            11,
+            17
+          ],
+          "解答题": [
+            18,
+            22
+          ],
+          "选择题": [
+            1,
+            10
+          ]
+        },
+        "track": "文科",
+        "variant": "湖北文科"
+      },
+      "issue_ids": [],
+      "last_verified_hash": null,
+      "legacy_ids": [],
+      "legacy_source_files": [],
+      "paper_id": "gk-2014-regular-hubei-arts",
+      "production_state": "complete",
+      "project_dir": "2014_湖北卷_文科",
+      "question_count": 22,
+      "resume_action": null,
+      "source_files": {
+        "answer_key": "2012/2014_数学真题_湖北文_答案要点.md",
+        "combined_rendered": "2012/2014_数学真题_湖北文_含解析.md",
+        "questions": "2012/2014_数学真题_湖北文_试题.md",
+        "solution_body": "2012/2014_数学真题_湖北文_解析正文.md"
+      },
+      "source_ids": [
+        "src-81cfe1aba191f295c2f07d8939b5a6de85a71206936709a42b589fc436a86c29"
+      ],
+      "title": "2014 年·湖北卷·文科",
+      "track": "arts",
+      "year": 2014
     }
   ],
-  "revision": 14932,
+  "revision": 14950,
   "schema_version": 1,
   "sources": [
     {
@@ -72586,8 +72663,8 @@
       "exam_type": "regular",
       "git_blob_oid": "5c44c1a9f4c456ee51a62cad996220dca1537b86",
       "issue_ids": [],
-      "paper_id": null,
-      "paper_relation": null,
+      "paper_id": "gk-2014-regular-hubei-arts",
+      "paper_relation": "canonical",
       "raw_paper_name": "2014湖北文.pdf",
       "regions": [],
       "source_id": "src-81cfe1aba191f295c2f07d8939b5a6de85a71206936709a42b589fc436a86c29",

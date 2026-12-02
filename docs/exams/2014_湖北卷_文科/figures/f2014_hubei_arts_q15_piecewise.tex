@@ -1,0 +1,30 @@
+% 2014 湖北卷（文科）第 15 题 分段函数图象
+% 依据固定源 PDF 第 1 页右栏（印面 883）重绘。
+% f 由两条射线（斜率为 1，位于 x<=-2a 与 x>=2a）和三条线段
+% （平台 y=a 于 [-2a,-a]、斜线段 y=-x 于 [-a,a]、平台 y=-a 于 [a,2a]）组成。
+% 示意按 a=1 的比例：断点 -6,-4,-2,0,2,4,6；平台高度 ±2。
+\begin{tikzpicture}[scale=0.62,line width=0.7bp,every node/.style={inner sep=1pt,font=\small}]
+  \draw[->] (-7.6,0)--(8.0,0) node[right]{$x$};
+  \draw[->] (0,-3.4)--(0,3.6) node[above]{$y$};
+  \node[below left] at (0,0) {$O$};
+  % 折线：(-7.4,-1.4)->(-4,2)->(-2,2)->(2,-2)->(4,-2)->(7.4,1.4)
+  \draw (-7.4,-1.4)--(-4,2);
+  \draw (-4,2)--(-2,2);
+  \draw (-2,2)--(2,-2);
+  \draw (2,-2)--(4,-2);
+  \draw (4,-2)--(7.4,1.4);
+  % 参考虚线
+  \draw[densely dashed] (-4,0)--(-4,2); \draw[densely dashed] (-2,0)--(-2,2);
+  \draw[densely dashed] (2,0)--(2,-2);  \draw[densely dashed] (4,0)--(4,-2);
+  \draw[densely dashed] (-4,2)--(0,2);  \draw[densely dashed] (0,-2)--(4,-2);
+  % 标注
+  \node[below] at (-6,-0.25){$-3a$};
+  \node[below] at (-4,-0.25){$-2a$};
+  \node[below] at (-2,-0.25){$-a$};
+  \node[below] at (2,-0.25){$a$};
+  \node[below] at (4,-0.25){$2a$};
+  \node[below] at (6,-0.25){$3a$};
+  \node[right] at (0.2,2){$a$};
+  \node[left] at (-0.25,-2){$-a$};
+  \node at (5.6,2.6){$y=f(x)$};
+\end{tikzpicture}

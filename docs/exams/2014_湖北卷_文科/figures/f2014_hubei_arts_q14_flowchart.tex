@@ -1,0 +1,26 @@
+% 2014 湖北卷（文科）第 14 题 程序框图
+% 依据固定源 PDF 第 1 页中栏（印面 883）重绘。
+% 控制流：开始 → 输入 n → k=1,S=0 → 判断 k<=n
+%          否 → 输出 S → 结束；  是 → S=S+2^k+k → k=k+1 → 回到判断
+% 注意：不要用 y=-1bp 翻转画布，否则节点锚点（north/south）会随图形镜像，
+%       连线会从框内穿过。这里以「向下为负 y」显式书写。
+\begin{tikzpicture}[x=1bp,y=1bp,
+  every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},
+  line width=0.6bp]
+\node[draw,rounded corners=3bp,minimum width=54bp,minimum height=22bp] (s)  at (0,-11){开始};
+\node[draw,trapezium,minimum width=70bp,minimum height=22bp] (i)  at (0,-47){输入 $n$};
+\node[draw,minimum width=100bp,minimum height=24bp] (k0) at (0,-88){$k=1,\ S=0$};
+\node[draw,diamond,aspect=2.6,minimum width=84bp] (d)  at (0,-140){$k\leqslant n$?};
+\node[draw,trapezium,minimum width=70bp,minimum height=22bp] (o)  at (0,-198){输出 $S$};
+\node[draw,rounded corners=3bp,minimum width=54bp,minimum height=22bp] (e)  at (0,-234){结束};
+\node[draw,minimum width=112bp,minimum height=24bp] (acc) at (128,-158){$S=S+2^k+k$};
+\node[draw,minimum width=76bp,minimum height=24bp] (inc) at (128,-204){$k=k+1$};
+\draw[->](s.south)--(i.north);
+\draw[->](i.south)--(k0.north);
+\draw[->](k0.south)--(d.north);
+\draw[->](d.south)--node[right]{否}(o.north);
+\draw[->](o.south)--(e.north);
+\draw[->](d.east) -- node[above]{是} (acc.west);
+\draw[->](acc.south)--(inc.north);
+\draw[->](inc.west) -- (60,-204) -- (60,-88) -- (k0.east);
+\end{tikzpicture}
