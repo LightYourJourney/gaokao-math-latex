@@ -1,3 +1,14 @@
+### 2014 江西卷文科：phase8-b04 转录与四版封账（2026-12-02；`closed`）
+
+- 对象：`gk-2014-regular-jiangxi-arts`，**21 题**（选择 1—10、填空 11—15、解答 16—21）；固定源 `src-ee2c99e8…`，2 页 A3（印面 893、894），**卷内无答案**。
+- 答案（等级 D，独立推导 + 逐题复算，非官方）：1 B；2 B；3 B；4 A；5 D；6 D；7 D；8 B；9 A；10 B；11 $(\mathrm e,\mathrm e)$；12 $3$；13 $\left(-1,-\frac78\right)$；14 $\frac{\sqrt3}3$；15 $[0,2]$；16 (1) $a=-1,\theta=\frac\pi2$、(2) $\frac{4-3\sqrt3}{10}$；17 (1) $a_n=3n-2$、(2) 取 $m=\frac{(3n-2)^2+2}3$；18 (1) $\left(0,\frac25\right)$ 与 $(2,+\infty)$、(2) $a=-10$；19 (1) 证明、(2) $AA_1=\frac{\sqrt{42}}7$ 时 $V_{\max}=\frac{3\sqrt7}7$；20 (1) $D$ 在 $y=-2$、(2) $|MN_2|^2-|MN_1|^2=-8$；21 (1) $p(100)=\frac{11}{192}$、(2) 分段 $F(n)$、(3) $n=90$ 时 $p=\frac1{19}$。
+- **第 10 题判据**：$g(x)=x(ax-1)^2+a$；$a>0$ 时 $x>0$ 恒 $g(x)\geqslant a>0$，唯一零点在左，$a<0$ 对称；$f$ 判别式 $1-2a^2$、两根积 $\frac12$、和 $\frac1a$，故 $a>0$ 两根同右、$a<0$ 同左；$a=0$ 只过原点。600 dpi 实测量得 (A) 左1右2、(C) 左1右0、(D) 仅原点，(B) 为左0右2，任何 $a$ 都产生不出，故 (B)。
+- 自查纠错两处：第 14 题初版把 $b^2=\frac23a^2$ 写成 $a^2=3b^2$ 并误得 $e=\frac{\sqrt6}3$，按 $3b^4=4a^2c^2$ 重解得 $e=\frac{\sqrt3}3$，答案要点与解析正文同步更正；第 10 题四图象首版由公式生成，因 (B) 本就不可能而自相矛盾，改为按原卷形态手绘并在文件头写明。
+- 图稿 4 幅（TikZ）：第 8 题程序框图、第 10 题四组图象、第 19 题三棱柱、第 20 题抛物线与直线；第 10 题图为唯一手绘幅。
+- 验收：四版 5/24/7/18 页（共 54 页），errors、missing characters、Overfull、Underfull、undefined references 均为 0；无稀疏页；印刷版解析章标题在第 5 页且同页正文 409 字（不孤悬）；逐页 8 项检查全部 pass；`FINALIZED`，批次 `closed`。
+- 生成链：`register-papers`（revision 14893）→ `extract-batch` → `sync-figure-registry` → generate_projects / make_short_answers / make_editions → `provenance import-batch`（14894）→ `build --formal` → `prepare-batch` → 逐页复核 → `finalize-batch` `FINALIZED`。
+- 全库：manifest **771 卷 / 775 来源 / 617 批次**，complete **653**、blocked 118，未绑定 **5**（2014 湖北文/湖北理、2026 上海/全国1/天津）；revision 14903。
+
 ### 6 个未绑定来源的逐卷核对（2026-12-02；revision 14892）
 
 - 方法：六件 PDF 均在 `gaokaomath-src/` 本地存在，逐件重算 sha256 / 页数 / 字节数并与 manifest `artifact` 比对，**六件全部相符**（不存在缺文件或源损坏）。再用 `pdftotext` 与 150/600 dpi 渲染核对内容形态，不以模型记忆补全任何题面。

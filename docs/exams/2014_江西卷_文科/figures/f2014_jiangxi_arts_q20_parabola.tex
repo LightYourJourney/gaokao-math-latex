@@ -1,0 +1,25 @@
+% 2014 江西卷（文科）第 20 题 抛物线 x^2=4y 与过 M(0,2) 的直线
+% 依据固定源 PDF 第 2 页中栏（印面 894）重绘。
+% 示意取直线 y=(1/2)x+2：代入 x^2=4y 得 x^2-2x-8=0，交点 A(4,4)、B(-2,1)；
+% D 为 x=x_B 与直线 AO 的交点，由 x_A x_B=-8 得 y_D=-2，恒在定直线 y=-2 上。
+\begin{tikzpicture}[scale=0.95,line width=0.6bp,every node/.style={inner sep=1pt,font=\small}]
+  \draw[->] (-3.6,0)--(5.2,0) node[right]{$x$};
+  \draw[->] (0,-2.9)--(0,5.2) node[above]{$y$};
+  \node[below left] at (0,0) {$O$};
+  % 抛物线 y=x^2/4
+  \draw[domain=-3.55:4.95,samples=160,smooth] plot ({\x},{\x*\x/4});
+  % 割线 y=(1/2)x+2
+  \draw[domain=-3.55:4.95,samples=2] plot ({\x},{0.5*\x+2});
+  % 直线 AO
+  \draw[domain=0:4.3,samples=2] plot ({\x},{\x});
+  \coordinate (M)  at (0,2);
+  \coordinate (A)  at (4,4);
+  \coordinate (B)  at (-2,1);
+  \coordinate (D)  at (-2,-2);
+  \draw[dashed] (B)--(D);
+  \draw[densely dotted] (-3.55,-2)--(3.2,-2) node[right]{$y=-2$};
+  \fill (M) circle (1.3pt) node[above left]{$M$};
+  \fill (A) circle (1.3pt) node[right]{$A$};
+  \fill (B) circle (1.3pt) node[left]{$B$};
+  \fill (D) circle (1.3pt) node[below]{$D$};
+\end{tikzpicture}

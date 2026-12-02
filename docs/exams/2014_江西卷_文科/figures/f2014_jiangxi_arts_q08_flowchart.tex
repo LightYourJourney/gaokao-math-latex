@@ -1,0 +1,22 @@
+% 依赖 shapes/trapezium 库（排版模板已载入 tikz 常用库）
+\usetikzlibrary{shapes.geometric,arrows.meta}
+% 2014 江西卷（文科）第 8 题 程序框图
+% 依据固定源 PDF 第 1 页左栏中部（印面 893）重绘。
+% 控制流：开始 -> i=1,S=0 -> S=S+lg(i/(i+2)) -> 判断 S<-1
+%         是 -> 输出 i -> 结束；否 -> i=i+2 -> 回到累加框
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=1pt,font=\fontsize{9pt}{10.8pt}\selectfont},line width=0.6bp]
+\node[draw,rounded corners=3bp] (s) at (0,0){开始};
+\node[draw,minimum width=86bp] (i) at (0,34){$i=1,\ S=0$};
+\node[draw,minimum width=124bp] (k) at (0,70){$S=S+\lg\dfrac{i}{i+2}$};
+\node[draw,diamond,aspect=2.8] (d) at (128,70){$S<-1$};
+\node[draw,trapezium,minimum width=70bp] (o) at (250,70){输出 $i$};
+\node[draw,rounded corners=3bp] (e) at (395,70){结束};
+\node[draw,minimum width=64bp] (n) at (0,116){$i=i+2$};
+\draw[->](s)--(i);
+\draw[->](i)--(k);
+\draw[->](k)--(d);
+\draw[->](d)--node[above]{是}(o);
+\draw[->](o)--(e);
+\draw[->](d.south) -- (128,116) -- node[above]{否}(n.east);
+\draw[->](n.west) -- (-48,116) -- (-48,70) -- (k.west);
+\end{tikzpicture}
