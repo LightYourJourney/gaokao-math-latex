@@ -1,3 +1,12 @@
+### solution_sources 14 卷漂移归零（2026-12-02）
+
+- 现象：`solution_sources check-all` 有 14 卷报「规范 Markdown 与确定性生成结果不一致」。逐卷比对后确认漂移来源是 11-27 的两次批量提交（`3b52979b2` 题库迁移、`25ece503a` 恢复图稿链接前缀）：迁移把**旧版** `_含解析.md` 覆盖回来，与后来抽取出的 `_解析正文.md` / `_答案要点.md` 不再自洽。
+- 处置：全部改用正规入口 `solution_sources.py extract-batch --batch <b> --write` 重新生成（单 content 事务，非手改）。14 批：phase7-b57/b60/b61/b65/b69/b76/b77/b79/b80/b82/b85/b87/b89、phase8-b11。
+- **内容核验（关键）**：重生成前先确认差异性质。10 卷是纯排版归一（`cases`/`display` 多行 → `aligned`、空行增删），生成结果等价或更规范；4 卷（上海文、大纲文、广东文、福建理）的旧摘要里带推导。逐条核对后确认这些推导**在 `_解析正文.md` 里已有完整版本**，摘要只是重复，且从未进入四版 PDF；因此按「以事实源为准」重生成，摘要回到简短形态，正文一字未动。题数与答案条数逐卷复算不变（21–31 题、答案条数全等）。
+- 结果：`solution_sources check-all` = **770 套全部通过**（原 14 卷失败）。
+- 连锁修复：14 卷 PDF 因重建而时间戳变化 → 逐批 `build --formal` 后按页数（old/new 全等）沿用原逐页结论重新转签；`validate-receipts --all --require-final` 回到 770 succeeded / 0 stale；`provenance check-all` = OK；三个生成器与 `report render/check`、`manifest.csv` 全绿。
+- 说明：`_含解析.md` 是派生物，与四版 PDF 同源；本轮让它与事实源重新一致，而不是让旧摘要继续领先于事实源。
+
 ### 印刷版壳同步与 484 批转签（2026-12-02；revision 14847）
 
 - 背景：`make_editions._COMPACT_SOLUTIONS.heading_needspace` 在 8da5ba794 由 `8\baselineskip` 改为 `0.55\textheight`（消除印刷版「参考答案与详细解析」标题孤悬页尾），638 卷的 `印刷版.tex` 仍是旧值，`provenance.default_artifacts_state` 现场重算判 stale，484 个批次无法闭环。
