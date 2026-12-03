@@ -1,3 +1,16 @@
+### 缺字/溢出缺陷清零与全量重封（2026-12-04）
+
+- **缺字扫描（全库 773 份 build 回执）**：修复前有 5 卷在构建日志里出现 `Missing character`（U+FF08/FF09 全角括号、U+3000 全角空格），均为「全角标点落在数学模式内」这一类内容缺陷。逐卷定位并改**源 MD**（不改字体、不改全局宏）：
+  - `2006_湖南卷_理科`（24 处，最严重）：`\lim…=\qquad（　　）` 在行间数学里裸露全角括号 → `\qquad\mbox{（　　）}`；另修 Q18 一处 40.6pt Overfull（把六点坐标式拆成 `gathered` 两行）、Q20 一处 2.25pt 页边溢出（行内 `\dfrac` → `\textstyle\frac`）。
+  - `2004_广东卷`：行内 `$h（2）$` 全角括号 → `h(2)`；另有 `f（2）` 同类问题。
+  - `1977_江苏南通`（`β`×2）、`1977_辽宁/宁夏/陕西/山东A`：正文裸 `β`、`Sinπ`、`SinαCoa` 等改为数学模式。
+  - `2018_全国Ⅲ卷文/理`：第 23 题分段函数内 `x>1。`（全角句号）→ 半角句点；这是 `answer_sha256` 与重算不符的根因（旧回执里 Q23 哈希早已漂移，属既有债，本轮一并修复）。
+- **修复后全库缺字 = 0**：773 份 build 回执的 `missing_characters` 合计为 **0**；`provenance check-all` → **OK：773 卷**；`validate-receipts --all --require-final --require-current-inputs` → **OK：773 卷**；`make_short_answers --all --check` → **✓ 773 套一致**。
+- **撤销一次不必要的全局改动**：曾把 `md2tex.py` 的 `\mbox{。}` 改成 `\text{。}`，实测（最小 LaTeX 用例）证明数学模式下 `\mbox` 与 `\text` 都能正确切到 CJK 字体，**不改也能修复**；该改动会让 20 卷生成物字节漂移、回执失效，故已 `git checkout` 恢复，只保留真正必要的源 MD 修订。
+- **流程发现**：`generate_projects.py --write` 只重建 questions/answers/版本壳，**不重建 `answers_short.tex`**；改 `_答案要点.md` 后必须补跑 `make_short_answers.py --write`，否则简答版仍是旧值。已在本轮 2018 两卷上踩到并由一致性门禁当场拦下。
+- **重封批次**：`phase0-b13/b14`（2018 文/理）、`phase1-b75`（2006 湖南理）、`phase2-b38/b39`（1977 八卷）、`phase4-b64`（2004 广东）、`phase4-b71`（2004 湖北文）、`phase4-b88`（2005 湖南理）共 10 批全部 `FINALIZED`。
+- **残留既有债（与本轮无关，未掩盖）**：`review_receipts check-all` 仍报 619 批次陈旧、`provenance check-all` 已全绿；其余 2 套 `blocked`（`2018 全国Ⅲ理` Q19 矩形边长条件缺失、`2006 湖南理` Q17 跨矿独立性未定）属**内容层未决**，非排版缺陷，保持 blocked 正确。
+
 ### 简答版/解析版一致性与 blocked 台账核查（2026-12-03）
 
 - **简答版 ≡ 解析版（质量守则 4 的硬证据）**：`make_short_answers.py --all --check` 对全部 **773 套**做只读比对——该工具的 answers_short 答案值**直接从 `answers.tex` 提取**，再与唯一事实源 `_答案要点.md` 逐条结构化比对（题号/小问/值全等），并交叉核对卷首速查表。结果：**✓ 773 套试卷的简答与生成结果一致**。
