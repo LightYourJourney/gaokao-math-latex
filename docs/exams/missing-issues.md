@@ -26395,3 +26395,35 @@
   "type": "answer-convention-ambiguous"
 }
 ```
+
+## ISSUE-1568
+
+```json
+{
+  "affected_paper_ids": [],
+  "fingerprint": "57c63cf840cc0cae94fc053a6b2ae163ac7642f87e3bfcf1967579320cdd4e38",
+  "impact": "non_blocking",
+  "paper_id": "gk-2010-anhui-arts",
+  "question_id": "gk-2010-anhui-arts-q10",
+  "resume_action": "原页第 10 题 (A)、(B) 两选项均印作 3/18（pdftotext -bbox 文字层 + 400 dpi 放大核对一致，非渲染伪影）。独立推导：36 个等可能有序结果中相互垂直者 8（相邻边）+2（两对角线）=10，概率 5/18，唯一正确项为 (C)，(A)(B) 为重复干扰项，不影响判分。按原页照录两项同为 3/18，答案取 (C)。若日后取得同版勘误，按原意订正 (A) 或 (B) 的分子后重算题面哈希即可。",
+  "source_id": "src-9aec85daace90e652201ac70c589559cc4d4909d941a0da2878a6970ef3096a1",
+  "status": "open",
+  "type": "transcription-ambiguous"
+}
+```
+
+## ISSUE-1569
+
+```json
+{
+  "affected_paper_ids": [],
+  "fingerprint": "45d780f6968f04e1873af3f2c203dc86b8ef3f2bfe0bcda62ba19a79c046c1a8",
+  "impact": "non_blocking",
+  "paper_id": "gk-1995-regular-national-1-science",
+  "question_id": "gk-1995-regular-national-1-science-q14",
+  "resume_action": "固定源 PDF 第 1 页第 14 题 (A)、(C) 两项均印作 ρ=c(1−e)/(1−e cosθ)（pdftotext -bbox 文字层与 400 dpi 放大核对一致，非渲染伪影）。原页在此之外仍给出互异的 (B) c(1−e²)/(1−e cosθ)、(D) c(1−e²)/(e(1−e cosθ))，故本题仍有唯一正确项。独立推导：设极点在左焦点、焦距 2c、离心率 e，则 a=c/e，ρ=a(1−e²)/(1−e cosθ)=c(1−e²)/(e(1−e cosθ))，即 (D)，并以 e=1/2、2c=2 数值回验。重复项为源卷印刷缺陷，不影响判分；照录原文，答案取 (D)。若日后取得同版勘误，按原意订正 (A) 或 (C) 后重算题面哈希即可。",
+  "source_id": "src-57e24f3b0726bbd53b079d006cf45d201003b5e40b63aa30c2d19a12ea330ed5",
+  "status": "open",
+  "type": "transcription-ambiguous"
+}
+```

@@ -12,7 +12,7 @@
 - 正式复核门禁：FINALIZED 617，INVALID_OR_STALE 2
 - 已编译版本：3092/3092；构建回执状态：succeeded 773
 - review 回执状态：passed 773
-- 问题总账：1565 条，未解决问题：364，阻塞完成 263。
+- 问题总账：1567 条，未解决问题：366，阻塞完成 263。
 - 回执日志警告汇总（包含待复核回执）：Overfull 37，Underfull 140，豁免记录 177。
 - 回执完整性：build 缺失 0 / 无效 0；review 缺失 0 / 无效 0。
 - 门禁未通过批次：phase5-b16、phase6-b07。
@@ -26,6 +26,17 @@ python3 docs/exams/tools/manifest_csv.py --manifest docs/exams/source-manifest.j
 python3 docs/exams/tools/report.py render --all --manifest docs/exams/source-manifest.json --issues docs/exams/missing-issues.md
 python3 docs/exams/tools/report.py check --all --manifest docs/exams/source-manifest.json --issues docs/exams/missing-issues.md
 ```
+
+### 一致性审计（只读）
+
+两具只读审计扫描全部 `*_试题.md`，命中清单写入 `docs/exams/reports/`，用于发现「选项/答案不自洽」的源缺陷或转录错误，再回原页复核：
+
+```bash
+python3 docs/exams/tools/audit_duplicate_options.py --root .
+python3 docs/exams/tools/audit_choice_answers.py --root .
+```
+
+命中不必然是错误（图形选项、老卷同行排版会误报，工具已尽量排除），须逐条对照原页确认。
 
 ### 题目级 IR 导出（增量能力）
 
