@@ -101,11 +101,37 @@ class ChoiceAnswerAuditTests(unittest.TestCase):
                 "| 答案 | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | B |\n\n"
                 "| 题号 | 13 | 14 | 15 | 16 |\n| --- | --- | --- | --- |\n| 答案 | A | C | D | B |\n",
             )
-            answers = audit_choice_answers.parse_answers(root / "2010" / "2010_样例_答案要点.md")
+            answers, _multi = audit_choice_answers.parse_answers(root / "2010" / "2010_样例_答案要点.md")
 
             # 12–16 来自第二张带题号表；裸 | 答案 | C | D | 行不应被当成 1–2 题。
             self.assertEqual({k: answers[k] for k in (12, 13, 14, 15, 16)}, {12: "B", 13: "A", 14: "C", 15: "D", 16: "B"})
             self.assertNotEqual(answers.get(1), "C")
+
+    def test_parses_legacy_sub_numbered_and_same_line_answers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            # A：老卷子编号答案（整卷顺序编号 1..n）
+            legacy = root / "legacy.md"
+            legacy.write_text(
+                "## 答案\n\n**（1）答案：C**\n\n**（2）答案：E**\n\n**（3）答案：A**\n",
+                encoding="utf-8",
+            )
+            answers, _ = audit_choice_answers.parse_answers(legacy)
+            self.assertEqual((answers[1], answers[2], answers[3]), ("C", "E", "A"))
+
+            # B：题号与答案同行 + 全角括号字母 + 「卷内答案」表头
+            inline = root / "inline.md"
+            inline.write_text(
+                "## 答案\n\n"
+                "**1．** **答案：D**（D）\n\n"
+                "> **2．** **答案：（B）$y=|\\sin x|$**\n\n"
+                "| 题号 | 3 | 4 |\n| --- | --- | --- |\n| 卷内答案 | B | A |\n",
+                encoding="utf-8",
+            )
+            answers2, _ = audit_choice_answers.parse_answers(inline)
+            self.assertEqual((answers2[1], answers2[2]), ("D", "B"))
+            self.assertEqual((answers2[3], answers2[4]), ("B", "A"))
 
     def test_detects_missing_letter_and_duplicates_only_when_four_text_options_parse(self):
         with tempfile.TemporaryDirectory() as tmp:

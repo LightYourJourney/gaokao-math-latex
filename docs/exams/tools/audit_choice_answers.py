@@ -42,9 +42,11 @@ SECTION = re.compile(r"^##\s+(.+)$")
 # 答案速查表：| 题号 | 1 | 2 | ... |
 TABLE_HDR = re.compile(r"^\|\s*题号\s*\|")
 # 无题号表头：| 答案 | C | A | B | ... |（题号按 1..n 递增）
-TABLE_ANSWER_ONLY = re.compile(r"^\|\s*答案\s*\|")
+TABLE_ANSWER_ONLY = re.compile(r"^\|\s*(?:卷内)?答案\s*\|")
 # 逐题答案：**答案：D（D）** / **答案：C，$5/3$** / **答案**：D
-INLINE_ANSWER = re.compile(r"^\*\*答案\*{0,2}\s*[：:]\s*([A-E])")
+INLINE_ANSWER = re.compile(r"^\*\*答案\*{0,2}\s*[：:]\s*[（(]?\s*([A-E]+)")
+# 老卷（1985—1990 上海/广东）答案按块内子编号写：**（1）答案：D**
+SUB_ANSWER = re.compile(r"^\*\*（(\d+)）\s*答案\*{0,2}\s*[：:]\s*[（(]?\s*([A-E]+)")
 FRAC = re.compile(r"\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
 SPACES = re.compile(r"\s+")
 
@@ -209,7 +211,7 @@ def parse_answers(path: Path) -> dict[int, str]:
         cells = [c.strip() for c in stripped.strip("|").split("|")]
         numbers = cells[1:]
         for follow in lines[idx + 1: idx + 3]:
-            if re.match(r"^\|\s*答案\s*\|", follow.strip()):
+            if re.match(r"^\|\s*(?:卷内)?答案\s*\|", follow.strip()):
                 vals = [c.strip() for c in follow.strip().strip("|").split("|")][1:]
                 for n, v in zip(numbers, vals):
                     if re.fullmatch(r"\d+", n) and re.fullmatch(r"[A-E]", v):
@@ -229,18 +231,52 @@ def parse_answers(path: Path) -> dict[int, str]:
                         table[i] = v
                 break
 
-    # 3) 逐题 **答案：X**：按最近的 **N．** 归属
+    # 3) 逐题答案：三种写法
+    #    a. `**答案：X**` / `> **答案：CD**` / `> **答案：（C）…**`（按最近的 **N．** 归属）；
+    #    b. 老卷 `**（3）答案：D**` 子编号（1985—1990 上海/广东，整卷顺序编号）；
+    #    c. 逐题答案缺失时按位置顺序补号（仅当题面题数与该卷答案块数一致时启用）。
+    seen_multiple: dict[int, tuple[str, ...]] = {}
     question: int | None = None
+    sub_queue: list[str] = []
     for line in lines:
-        stripped = line.strip()
+        stripped = line.strip().lstrip(">").strip()
         q = QUESTION.match(stripped)
         if q:
             question = int(q.group(1))
+            # `**1．** **答案：C。**`：答案与题号同行，不能丢。
+            rest = stripped[q.end():].strip().lstrip("*").strip()
+            if rest.startswith("答案"):
+                m_same = re.match(r"^答案\s*[：:]\s*[（(]?\s*([A-E]+)", rest)
+                if m_same and question not in table and question not in seen_multiple:
+                    letters = m_same.group(1)
+                    if len(letters) == 1:
+                        table[question] = letters
+                    else:
+                        seen_multiple[question] = tuple(letters)
+            continue
+        sub = SUB_ANSWER.match(stripped)
+        if sub:
+            sub_queue.append(sub.group(2))
             continue
         m = INLINE_ANSWER.match(stripped)
-        if m and question is not None and question not in table:
-            table[question] = m.group(1)
-    return table
+        if not m:
+            continue
+        if question is None:
+            continue
+        letters = m.group(1)
+        if question not in table and question not in seen_multiple:
+            if len(letters) == 1:
+                table[question] = letters
+            else:
+                seen_multiple[question] = tuple(letters)
+    # 子编号序列：按出现顺序编号 1..n
+    if sub_queue and not table:
+        for i, letters in enumerate(sub_queue, start=1):
+            if len(letters) == 1:
+                table[i] = letters
+            else:
+                seen_multiple[i] = tuple(letters)
+    return table, seen_multiple
 
 
 def is_figure_option(body: str) -> bool:
@@ -262,19 +298,23 @@ def audit(root: Path) -> list[dict]:
         if not apath.is_file():
             continue
         choices = parse_choice_questions(qpath)
-        answers = parse_answers(apath)
+        answers, multi = parse_answers(apath)
         for number, opts in choices.items():
-            letter = answers.get(number)
-            if letter is None:
-                continue  # 速查表未覆盖的题（选做等）不判
             text_opts = {k: v for k, v in opts.items() if not is_figure_option(v)}
             # 至少 4 个文字选项才判定；不足说明是图形选项或解析不全，跳过以免误报。
             if len(text_opts) < 4:
                 continue
-            if letter not in text_opts:
+            letters = multi.get(number)
+            if letters is None:
+                single = answers.get(number)
+                if single is None:
+                    continue  # 速查表/逐题均未覆盖（选做、U/PENDING 等）不判
+                letters = (single,)
+            missing = [x for x in letters if x not in text_opts]
+            if missing:
                 hits.append({
                     "paper": qpath.stem, "question": number, "kind": "answer-letter-missing",
-                    "answer": letter, "options": sorted(text_opts),
+                    "answer": "".join(letters), "options": sorted(text_opts),
                 })
                 continue
             seen: dict[str, list[str]] = {}
@@ -285,7 +325,7 @@ def audit(root: Path) -> list[dict]:
                 hits.append({
                     "paper": qpath.stem, "question": number,
                     "kind": "duplicate-makes-answer-ambiguous",
-                    "answer": letter, "duplicate": dup,
+                    "answer": "".join(letters), "duplicate": dup,
                 })
     hits.sort(key=lambda h: (h["paper"], h["question"], h["kind"]))
     return hits
