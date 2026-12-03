@@ -1,3 +1,12 @@
+### 批次报告 report-only 刷新与 120 卷 blocked 台账补齐（2026-12-04）
+
+- **澄清一处输出误读**：`review_receipts.py check-all` 的 `INVALID_OR_STALE：619 批次` 中 **619 是批次总数**，不是陈旧数；实际只有 **2 个**批次陈旧（`phase5-b16`、`phase6-b07`），其余 617 个早已 `FINALIZED`。
+- **report-only 刷新（只重渲染报告/状态、不重审）**：
+  - `phase5-b16`（`gk-2007-zhejiang-arts` Q9 选项 (A)(B) 同印、同真）与 `phase6-b07`（`gk-2008-anhui-arts` Q6 选项 (C)(D) 同印、同真）此前报告写 `closed`，与现场事实（各含 1 卷 `blocked`）不符；`finalize-batch --json` 走 report-only 路径，重渲染为 `closed_with_blockers`，两批均 `FINALIZED`（revision 15044/15045）。
+  - 复跑 `check-all` → **`FINALIZED：619 批次`**（归零，exit 0）。
+- **120 卷 blocked 逐条台账补齐**：`blocked-ledger.md` 由 118 卷重生成至 **120 卷**（分类：planned 105、complete 10、compiled 2、legacy_unverified 2、transcription_draft 1），每卷含 `blocked_from`、issue 数与 `resume_action`；`missing-sources.md` 计数订正为“未绑定 3（2026 上海/全国1/天津）、blocked 120”。
+- **全量门禁复跑**：`review check-all` = FINALIZED 619；`provenance check-all` = OK 773；`validate-receipts --require-final --require-current-inputs` = OK 773；`make_short_answers --all --check` = ✓ 773；`report check` = 一致；`manifest.csv` = 当前 775 行。
+
 ### 2026 上海（秋季）存疑立项与 2026 未绑定来源登记（2026-12-04）
 
 - **新建 `docs/exams/2026_上海卷/立项说明.md`**：把 `2026上海.pdf`（`src-219496d5…`，4 页，SHA-256 `4a231e…`）作为**存疑立项**落盘。`paper_id=null`、`production_state=pending`、`review_status=needs-review`；**不生成 questions/answers、不生成四版、不进任何批次或回执**。
