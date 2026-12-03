@@ -1,3 +1,18 @@
+### 重复选项审计（新工具）与 3 卷处置：陕西文订正、浙江文/安徽文改判 blocked（2026-12-03）
+
+- **动机**：2010 北京理 Q3 / 文 Q5 的缺陷本质是「同题两个选项内容相同 → 无唯一正确项」。新增只读工具 `tools/audit_duplicate_options.py`，扫描全部 775 份 `_试题.md`，把每题 (A)—(D) 文本规范化（`\frac` 折叠为 `/`、仅剥纯排版命令、不剥语义命令）后比对，命中同题两选项完全相同者。报告见 `reports/duplicate-options-audit.{md,json}`。
+- **命中 5 条（4 套）**，逐条回原页核实：
+  - `gk-2007-regular-sichuan-science` Q1 (B/D 均 1)：已有 ISSUE-1449，`non_blocking`，题已 blocked。
+  - `gk-2009-nceq-science` Q2 (B/D 均 2，应为 2i)：题面已注明并登记，题已 blocked。
+  - **`gk-2007-zhejiang-arts` Q9**：原页 (A)(B) 逐字均印 `|2b|<|a−2b|`（`pdftotext` 文字层 + 400 dpi 放大两次核对），二者同真、无唯一正确项。此前该卷为 `complete` 且无问题记录。
+  - **`gk-2008-anhui-arts` Q6**：原页 (C)(D) 逐字均印 `f⁻¹(x)=1−√(x−1)（x≥2）`（答案要点原已注【源疑点】），同理无唯一正确项。此前为 `complete`。
+  - `gk-2008-shaanxi-arts` Q5：**转录错误**——源页为 (A) −3√3 或 √3、(B) −3√3 或 3√3，事实源却把首个 −3√3 误抄成 −√3，使 (B) 与 (D) 撞车、(A) 也变错项。源页经 `pdftotext -bbox` 逐字符确认四选项互异、正确根集 {−3√3, √3} 正是 (A)。
+- **处置**：
+  - **陕西文（真错）**：改正事实源第 5 题 (A)(B) 的 −3√3，走 `extract-batch → generate_projects/make_short_answers/make_editions` 重生成，`provenance` 重算第 5 题 `question_text_sha256`；`build --formal → prepare-batch → 逐页填充 → finalize-batch`，`FINALIZED`。改动前后 100 dpi 逐页比对 + 全文 diff：仅第 5 题选项文字变化，页数 5/16/7/15 全等；解析 p8 目视确认 (A)=−3√3 或 √3、答案 A 自洽。
+  - **浙江文 / 安徽文（源缺陷，不能标 complete）**：按仓库「保留 U 并登记 ISSUE」机制，用 `tools/issues.py question_issue(kind='convention')` 登记 **ISSUE-1566 / ISSUE-1567**（`blocks_completion`），估值该题答案证据为 `U` 并在 provenance 关联该问题；经 `provenance.py init-batch → 填充 → import-batch` 正规事务重导入，两卷派生状态 **complete → blocked**，`build` 仍 `succeeded`（编译无错，但唯一性不成立，不得伪装完成）。
+- **全库**：complete **655 → 653**，blocked **118 → 120**（+浙江文、安徽文；陕西文维持 complete 且已订正）；manifest revision 14964。
+- **门禁**：`validate-receipts --all --require-final` **OK：773 卷**；`solution_sources check-batch` 三卷全通过；`report render/check` 一致；`manifest.csv` 已同步（775 行）。
+
 ### 2010 北京卷理/文：三视图答案 B→C 纠正与四版重封账（2026-12-03；`closed`）
 
 - **问题**：`gk-2010-beijing-science` 第 3 题、`gk-2010-beijing-arts` 第 5 题（同一道三视图题）此前记为 **(B)**，但官方答案与源图几何均为 **(C)**。理科图稿在未提交的工作树中已被改为正确几何（A 左上 / B 右上 / C 左下 / D 右下），却因答案文本、答案要点、解析正文与 `answers_short` 仍写 B，`provenance check-all` 报 773 卷 INVALID——上一次修复只改了一半。

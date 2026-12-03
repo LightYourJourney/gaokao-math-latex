@@ -26363,3 +26363,35 @@
   "type": "compile-error"
 }
 ```
+
+## ISSUE-1566
+
+```json
+{
+  "affected_paper_ids": [],
+  "fingerprint": "85b237667baaee54ac3db84cc4e97437857b214a76b9073bcd252adbcedd0dae",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2007-zhejiang-arts",
+  "question_id": "gk-2007-zhejiang-arts-q09",
+  "resume_action": "原页第 9 题 (A)、(B) 两选项逐字均印作 |2b|<|a−2b|（pdftotext 文字层与 400 dpi 放大两次核对，非渲染伪影）。在本题约定下该式恒成立、(C)(D) 所述 |2a|≷|2a−b| 不由题设确定，导致 (A)(B) 同真、无唯一正确项。按 U 保留、不擅改选项；取得同版题面或勘误确定 (A)(B) 哪项本意为真（另一项应为假命题）后改正并复核答案，再解除阻断。",
+  "source_id": "src-528bca83d1729c5e256c5704e2749392287db42c581b9d7e1d49fb32dd6d30b2",
+  "status": "open",
+  "type": "answer-convention-ambiguous"
+}
+```
+
+## ISSUE-1567
+
+```json
+{
+  "affected_paper_ids": [],
+  "fingerprint": "a1f35963b6aa0199dad4a8953eb7e68f7eaea671ef5557ce96cd2910d2f90e93",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-anhui-arts",
+  "question_id": "gk-2008-anhui-arts-q06",
+  "resume_action": "原页第 6 题 (C)、(D) 两选项逐字均印作 f⁻¹(x)=1−√(x−1)（x≥2）（pdftotext 文字层与 300 dpi 放大核对，非渲染伪影）。独立推导即此式，故 (C)(D) 同真、本题无唯一正确项。按 U 保留、不擅改选项；取得同版题面或勘误确定 (C)(D) 哪项本意为真后改正并复核，再解除阻断。",
+  "source_id": "src-951c0a2bf123a71a3a3d44751472a6fa3723d25226f226e4c7bc5768ca4c7bb8",
+  "status": "open",
+  "type": "answer-convention-ambiguous"
+}
+```

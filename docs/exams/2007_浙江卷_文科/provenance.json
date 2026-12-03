@@ -229,12 +229,14 @@
     },
     {
       "answer_evidence": {
-        "evidence": "非官方独立推导：解题代理在未读主代理解答的情况下据固定源求解第 9 题并验算；|2b|>|a−2b|，按题意取 B（原页 A/B 均印 <）。原卷无答案材料。",
-        "grade": "D"
+        "evidence": "原页 (A)(B) 两选项均印作 |2b|<|a−2b|，二者同真、无唯一正确项（已登记 ISSUE-1564）。独立推导可见 |2b|<|a−2b| 恒成立；若两式确应一真一假，正确项为 (B)。本轮不改选项，按 U 保留并阻断完成。",
+        "grade": "U"
       },
       "answer_sha256": "c2eaf7d0820240ab8d2c9dc78e202511ec0ff1a3828ccfdd1b58e43156e492cc",
       "conflict_status": "none",
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1566"
+      ],
       "printed_label": "9",
       "printed_number": 9,
       "question_id": "gk-2007-zhejiang-arts-q09",
