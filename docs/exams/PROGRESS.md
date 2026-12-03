@@ -1,3 +1,12 @@
+### 2010 北京卷理/文：三视图答案 B→C 纠正与四版重封账（2026-12-03；`closed`）
+
+- **问题**：`gk-2010-beijing-science` 第 3 题、`gk-2010-beijing-arts` 第 5 题（同一道三视图题）此前记为 **(B)**，但官方答案与源图几何均为 **(C)**。理科图稿在未提交的工作树中已被改为正确几何（A 左上 / B 右上 / C 左下 / D 右下），却因答案文本、答案要点、解析正文与 `answers_short` 仍写 B，`provenance check-all` 报 773 卷 INVALID——上一次修复只改了一半。
+- **复核依据**：固定源 `2010北京理.pdf`（sha `6b581967…d5529`）、`2010北京文.pdf`（sha `8def639c…6ba52`）第 1 页；`pdftocairo -svg` 读出四幅俯视图选项矢量为「A 左上、B 右上、C 左下、D 右下」，与官方答案 C 一致。推理：正视图缺口左上⇒小长方体在左侧上部；侧（左）视图缺口右上⇒在侧视图右侧即**后方**；故被去掉的是“左—上—后”角，俯视图（前方在上、后方在下）中落在**左下角** = C。官方答案经 菁优网/青夏教育 两处独立答案页核对（理 3、文 5 均 C）。
+- **改动（只动规范 Markdown 事实源，再走正规生成器）**：`2010_数学真题_北京理_答案要点.md`/`_解析正文.md`/`_含解析.md` 与 `2010_…_北京文_…` 三份同步把第 3/5 题的答案与解析改为 C，并改写解析给出完整方位论证；两份 `figures/f2010_beijing_{sci,arts}_q05_views.tex`（理为 q03）按源矢量重绘选项（文科原图 B、C 同为左上缺口，属错误）。
+- **生成与回执**：`solution_sources extract-batch`（文）+ `generate_projects`/`make_short_answers`/`make_editions` 全部重算；`provenance.json` 第 3/5 题 `answer_sha256` 按 `answer_digests()` 重算写回（理 `ef868819…`、文 `8b8d79e1…`），答案证据同步更新。两卷 `build --formal` → `compiled_pending_review`，四版 log 全 0；`prepare-batch` → 逐页填充 → `finalize-batch` 两批均 `FINALIZED`，`build= succeeded`、`review= passed`、豁免 0。
+- **可加验比对**：用 `git archive HEAD` 取改动前四版在 `/tmp` 重编，与新版逐页 100 dpi 逐像素比对并 `pdftotext` 全文 diff——差异仅限第 3/5 题答案（B→C）、解析措辞、选项间距与理科印刷版一处同页重排；页数理 5/20/7/17、文 5/20/7/18，除理解析 19→20（第 20 题原被挤到 19 页末，现独立成页，内容不变）外与旧回执一致。
+- **门禁**：`provenance check-all` 773 卷 OK；`solution_sources check-all` 全通过；`validate-receipts --all --require-final` 全通过；三套生成器 `--all --check` 一致；`report render` 已重跑（六个全量目标回读一致）；`manifest.csv` 775 行不变。
+
 ### 2014 湖北卷理科：phase8-b83 转录与四版封账（2026-12-02；`closed`）
 
 - 对象：`gk-2014-regular-hubei-science`，**22 题**（选择 1—10、填空 11—16、解答 17—22）；固定源 `src-1342a86e…`，2 页 A3（印面 881、882），**卷内无答案**。
