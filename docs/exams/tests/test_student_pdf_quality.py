@@ -98,6 +98,23 @@ class StudentPDFQualityTests(unittest.TestCase):
         for character in "ⅰⅱ⑪":
             self.assertEqual(2, text.count(character), text)
 
+    def test_symbols_follow_the_shared_macros_even_from_another_working_directory(self):
+        name = "嵌套路径/字形回归"
+        project = self.project / name
+        project.mkdir(parents=True)
+        common = self.project / "common"
+        (project / "试题版.tex").write_text(
+            r"\documentclass[fontset=fandol,zihao=-4,a4paper]{ctexart}" "\n"
+            rf"\input{{{common / 'preamble.tex'}}}" "\n"
+            rf"\input{{{common / 'macros.tex'}}}" "\n"
+            r"\begin{document}（ⅰ）求值；⑪ 说明。\end{document}" "\n",
+            encoding="utf-8",
+        )
+        record, text = self.build_text(name, "试题版")
+        self.assertEqual([], record["log"]["missing_characters"])
+        self.assertIn("ⅰ", text)
+        self.assertIn("⑪", text)
+
     def test_national_2_2026_question_labels_survive_every_edition(self):
         for edition in ("试题版", "解析版", "简答版", "印刷版"):
             with self.subTest(edition=edition):

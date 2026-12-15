@@ -62,9 +62,12 @@
 
 % ctex 按系统选择中文字库：例如 Linux Fandol 缺 ⅰ、ⅱ、⑪。只在原字库无字形时
 % 启用仓库内的小型符号回退字库，不替换正文字体/数学字体，也不改规范转录的码位。
+% 相对本文件解析字体目录，使独立样稿也可从其他工作目录 \input 这份宏。
+\edef\gksymbolfontdir{\CurrentFilePathUsed}
+\ifx\gksymbolfontdir\empty\def\gksymbolfontdir{.}\fi
 \xeCJKsetup{AutoFallBack=true}
 \setCJKfallbackfamilyfont{\CJKrmdefault}[
-  Path=../common/fonts/,
+  Path=\gksymbolfontdir/fonts/,
   BoldFont=GaokaoArchiveSymbols-Bold.otf,
   ItalicFont=GaokaoArchiveSymbols-Regular.otf,
   BoldItalicFont=GaokaoArchiveSymbols-Bold.otf
