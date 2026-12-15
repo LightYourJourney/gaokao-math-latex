@@ -26427,3 +26427,20 @@
   "type": "transcription-ambiguous"
 }
 ```
+
+## ISSUE-1570
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "固定来源 PDF 第 1 页（印面 397）既有核验照录①「m<2 或 m>6」。取 m=0，判别式 −12，①不成立，不能给含①的 D；②若 f(x)=0，分式没有定义。③取 α=π/4、β=−π/4，余弦相等但正切不同；④由集合包含关系成立。因此 A/B/C/D 均不能作为字面题面的无条件正确答案；无同版勘误可据。原 Q9 错引的 ISSUE-1458 属于重庆理的构建诊断。",
+  "fingerprint": "b190b2d90e923ace786f18984c3a28b042466e2a974697348bc8c862dc06a313",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2007-regular-shandong-science",
+  "question_id": "gk-2007-regular-shandong-science-q09",
+  "resume_action": "取得可核查的官方原卷或同版勘误，核实①的负号与②的函数定义域后重新定案；未定案前原样保留试题，答案待核，不进入题库正文。",
+  "source_id": "src-d43bf248683b681c3c19c3fea57269beff21bf43e07e70e2270e8c3f06da6979",
+  "status": "open",
+  "type": "answer-conflict"
+}
+```

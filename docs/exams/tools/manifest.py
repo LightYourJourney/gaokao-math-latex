@@ -4,6 +4,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 from typing import Any, Callable, Dict, Mapping, Optional
@@ -148,6 +149,19 @@ def validate_index_metadata(
         raise ValueError(f"{paper_id}: index_metadata.structure 未覆盖全部题号")
 
 
+def effective_source_oid(source: Mapping[str, Any]) -> Optional[str]:
+    """Artifact, provenance and materialization use the version that was transcribed."""
+    override = source.get("upstream_override")
+    return override["git_blob_oid"] if override is not None else source.get("git_blob_oid")
+
+
+def effective_source_commit(
+    source: Mapping[str, Any], inventory_commit: Optional[str]
+) -> Optional[str]:
+    override = source.get("upstream_override")
+    return override["commit"] if override is not None else inventory_commit
+
+
 def validate_manifest_semantics(manifest: Mapping[str, Any]) -> None:
     sources = manifest.get("sources")
     papers = manifest.get("papers")
@@ -164,6 +178,28 @@ def validate_manifest_semantics(manifest: Mapping[str, Any]) -> None:
     known_papers = set(paper_ids)
     for source in sources:
         source_id = source["source_id"]
+        override = source.get("upstream_override")
+        if override is not None:
+            if (
+                not isinstance(override, Mapping)
+                or not isinstance(override.get("commit"), str)
+                or re.fullmatch(r"[0-9a-f]{40}", override["commit"]) is None
+                or not isinstance(override.get("git_blob_oid"), str)
+                or re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", override["git_blob_oid"]) is None
+                or not isinstance(override.get("base_sha256"), str)
+                or re.fullmatch(r"[0-9a-f]{64}", override["base_sha256"]) is None
+                or type(override.get("base_size_bytes")) is not int
+                or override["base_size_bytes"] < 1
+                or not isinstance(override.get("issue_id"), str)
+                or re.fullmatch(r"ISSUE-[0-9]+", override["issue_id"]) is None
+            ):
+                raise ValueError(f"{source_id}: 勘误必须登记固定 commit/blob、原件摘要及问题编号")
+            base_commit = manifest.get("upstream", {}).get("commit")
+            if override["commit"] == base_commit or override["git_blob_oid"] == source["git_blob_oid"]:
+                raise ValueError(f"{source_id}: 勘误应登记不同的 commit 和 blob")
+            artifact = source.get("artifact")
+            if artifact is not None and artifact["sha256"] == override["base_sha256"]:
+                raise ValueError(f"{source_id}: 勘误 artifact 仍使用原始文件 SHA-256")
         relation = source.get("paper_relation")
         paper_id = source.get("paper_id")
         if relation is not None and paper_id is None:

@@ -2735,11 +2735,13 @@
     },
     {
       "batch_id": "phase5-b07",
-      "issues": [],
+      "issues": [
+        "ISSUE-1570"
+      ],
       "paper_ids": [
         "gk-2007-regular-shandong-science"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase5-b08",
@@ -36798,7 +36800,7 @@
       "year": 2007
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -36848,15 +36850,17 @@
         "track": "理科",
         "variant": "山东理科"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1570"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2007-regular-shandong-science",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2007_山东卷_理科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "取得可核查的官方原卷或同版勘误，核实①的负号与②的函数定义域后重新定案；未定案前原样保留试题，答案待核，不进入题库正文。",
       "source_files": {
         "answer_key": "2007/2007_数学真题_山东理_答案要点.md",
         "combined_rendered": "2007/2007_数学真题_山东理_含解析.md",
@@ -57938,7 +57942,7 @@
       "year": 2014
     }
   ],
-  "revision": 15045,
+  "revision": 15046,
   "schema_version": 1,
   "sources": [
     {
@@ -68853,7 +68857,7 @@
         "size_bytes": 550524
       },
       "exam_type": "regular",
-      "git_blob_oid": "48839f75efbc4cb09f96524c31638c732411346c",
+      "git_blob_oid": "be265ea97b98a1cb28f28f7761c1fe965e3f6601",
       "issue_ids": [],
       "paper_id": "gk-2010-tianjin-arts",
       "paper_relation": "canonical",
@@ -68862,6 +68866,13 @@
       "source_id": "src-70e91cde2c185ebe92ffcf383f7b72ebd13279e14753a10eb33b48bda17615ac",
       "source_state": "ready",
       "track": null,
+      "upstream_override": {
+        "base_sha256": "1210823b6018020b1915f17ba0ebf3d74ea26f62471c180d0283a48a66599462",
+        "base_size_bytes": 519846,
+        "commit": "8e715a8248b82886271c169c56206cda5fdcebef",
+        "git_blob_oid": "48839f75efbc4cb09f96524c31638c732411346c",
+        "issue_id": "ISSUE-1523"
+      },
       "upstream_path": "普通高考/2010/2010天津文.pdf",
       "year": 2010
     },

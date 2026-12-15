@@ -364,7 +364,8 @@ def new_provenance(
 
 
 def _validate_structure(
-    document: Mapping[str, Any], manifest: Mapping[str, Any]
+    document: Mapping[str, Any], manifest: Mapping[str, Any],
+    expected_paper_id: Optional[str] = None,
 ) -> Mapping[str, Any]:
     """文档自身写错的那一层——失败即 `invalid`，与工作树现值无关。"""
     try:
@@ -373,6 +374,10 @@ def _validate_structure(
         raise ProvenanceError(f"provenance Schema 不通过：{error}") from error
 
     paper_id = document["paper_id"]
+    if expected_paper_id is not None and paper_id != expected_paper_id:
+        raise ProvenanceError(
+            f"provenance paper_id 与目标卷不一致：预期 {expected_paper_id}，实际 {paper_id}"
+        )
     paper = _paper(manifest, paper_id)
     expected_batch = _batch_of(manifest, paper_id)
     if expected_batch is None:
@@ -526,14 +531,37 @@ def _validate_current_values(
             raise _StaleProvenance(f"第 {number} 题的答案哈希已变化")
 
 
+def _validate_issue_bindings(
+    document: Mapping[str, Any], issue_records: Mapping[str, Mapping[str, Any]]
+) -> None:
+    paper_id = document["paper_id"]
+    for question in document["questions"]:
+        qid = question["question_id"]
+        for issue_id in question["issue_ids"]:
+            issue = issue_records.get(issue_id)
+            if issue is None:
+                raise ProvenanceError(f"{qid} 引用的问题不存在：{issue_id}")
+            if issue.get("paper_id") != paper_id and paper_id not in (issue.get("affected_paper_ids") or []):
+                raise ProvenanceError(f"{qid} 引用的问题未覆盖本卷：{issue_id}")
+            # 组合题可能把分题锚点登记成 q01-(17)；共用问题可仅锚到卷。
+            issue_question = issue.get("question_id")
+            if issue_question and issue_question != qid and not issue_question.startswith(qid + "-("):
+                raise ProvenanceError(f"{qid} 引用的是其他题的问题：{issue_id}")
+
+
 def validate_provenance(
     document: Mapping[str, Any],
     manifest: Mapping[str, Any],
     root: Path,
     recompute: bool = True,
+    *,
+    expected_paper_id: Optional[str] = None,
+    issue_records: Optional[Mapping[str, Mapping[str, Any]]] = None,
 ) -> None:
-    """校验一份 provenance；`recompute=False` 只查文档自身那一层。"""
-    _validate_structure(document, manifest)
+    """校验逐题记录，还可绑定调用方已知的卷号和问题总账。"""
+    _validate_structure(document, manifest, expected_paper_id)
+    if issue_records is not None:
+        _validate_issue_bindings(document, issue_records)
     if recompute:
         _validate_current_values(document, manifest, root)
 
@@ -547,6 +575,9 @@ def default_artifacts_state(
     paper_id: str,
     figure_map: Optional[Mapping[str, str]] = None,
     index_metadata: Optional[Mapping[str, Mapping[str, Any]]] = None,
+    *,
+    expected_index_bytes: Optional[bytes] = None,
+    templates: Optional[Mapping[str, str]] = None,
 ) -> str:
     """生成物当前性：**现场重算三个生成器的全部目标再逐字节比对**。
 
@@ -568,11 +599,13 @@ def default_artifacts_state(
             root, generate_projects.paper_sources(paper), figure_map=figure_map
         )
         targets.update(result.targets)
-        targets[INDEX_TARGET] = generate_projects.project_index_bytes(
-            manifest, index_metadata
+        targets[INDEX_TARGET] = (
+            generate_projects.project_index_bytes(manifest, index_metadata)
+            if expected_index_bytes is None else expected_index_bytes
         )
         targets.update(make_editions.build_shells(
-            make_editions.load_templates(root), make_editions.paper_shell(paper)
+            make_editions.load_templates(root) if templates is None else templates,
+            make_editions.paper_shell(paper),
         ))
         short, problems = make_short_answers.generate_short_answers(
             root, make_short_answers.paper_sources(paper, metadata)
@@ -684,6 +717,7 @@ def _provenance_observation(
     manifest: Mapping[str, Any],
     paper: Mapping[str, Any],
     document: Optional[Mapping[str, Any]],
+    issue_records: Optional[Mapping[str, Mapping[str, Any]]] = None,
 ) -> Tuple[str, bool, bool]:
     """返回 (provenance 状态, 是否有未知, 是否有未解决冲突)。"""
     if document is None:
@@ -698,7 +732,10 @@ def _provenance_observation(
             return "invalid", False, False
 
     try:
-        _validate_structure(document, manifest)
+        validate_provenance(
+            document, manifest, root, recompute=False,
+            expected_paper_id=paper["paper_id"], issue_records=issue_records,
+        )
     except ProvenanceError:
         return "invalid", False, False
 
@@ -726,6 +763,7 @@ def load_provenance_facts(
     review_state: Optional[Callable[..., Tuple[str, str]]] = None,
     batch_report_valid: Optional[Callable[..., bool]] = None,
     provenance_documents: Optional[Mapping[str, Mapping[str, Any]]] = None,
+    issue_records: Optional[Sequence[Mapping[str, Any]]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """真实 provenance facts adapter：显式消费 manifest、问题总账与当前生成物。
 
@@ -739,16 +777,20 @@ def load_provenance_facts(
     artifacts_probe = artifacts_state or default_artifacts_state
     review_probe = review_state or default_review_state
     report_probe = batch_report_valid or default_batch_report_valid
-    ledger = issues_module.load_issues(
-        Path(issues_path) if issues_path is not None else root / ISSUES_TARGET
+    ledger = (
+        issues_module.load_issues(
+            Path(issues_path) if issues_path is not None else root / ISSUES_TARGET
+        )
+        if issue_records is None else issue_records
     )
+    issues_by_id = {item["issue_id"]: item for item in ledger}
 
     facts: Dict[str, Dict[str, Any]] = {}
     batch_report_cache: Dict[str, bool] = {}
     for paper_id in paper_ids:
         paper = _paper(manifest, paper_id)
         state, unknown, conflicts = _provenance_observation(
-            root, manifest, paper, (provenance_documents or {}).get(paper_id)
+            root, manifest, paper, (provenance_documents or {}).get(paper_id), issues_by_id
         )
         review, review_currency = review_probe(root, manifest, paper_id)
         batch_id = _batch_of(manifest, paper_id)
@@ -1101,7 +1143,11 @@ def _build_document(
         records.append(record)
 
     document = new_provenance(paper_id, batch_id, records)
-    validate_provenance(document, manifest, root)
+    validate_provenance(
+        document, manifest, root,
+        expected_paper_id=paper_id,
+        issue_records={item["issue_id"]: item for item in ledger},
+    )
 
     for record in document["questions"]:
         if record["transcription_review"]["result"] != "passed":
@@ -1109,8 +1155,11 @@ def _build_document(
                 ledger, paper_id, record, "transcription", "的题面核对未通过"
             )
         if record["answer_evidence"]["grade"] == "U":
+            kinds = ("answer", "convention")
+            if record["conflict_status"] == "unresolved":
+                kinds += ("conflict",)
             _require_linked_blocker(
-                ledger, paper_id, record, ("answer", "convention"), "的答案证据是 U 级"
+                ledger, paper_id, record, kinds, "的答案证据是 U 级"
             )
         if record["conflict_status"] == "unresolved":
             _require_linked_blocker(
@@ -1402,6 +1451,7 @@ def check_batch(
         else list(manifest.get("batches", []))
     )
     ledger = issues_module.load_issues(issues_path)
+    issues_by_id = {item["issue_id"]: item for item in ledger}
 
     problems: List[str] = []
     counted = 0
@@ -1418,7 +1468,8 @@ def check_batch(
             if path.is_file():
                 try:
                     validate_provenance(
-                        json.loads(path.read_text(encoding="utf-8")), manifest, root
+                        json.loads(path.read_text(encoding="utf-8")), manifest, root,
+                        expected_paper_id=paper_id, issue_records=issues_by_id,
                     )
                 except (ProvenanceError, OSError, UnicodeError,
                         json.JSONDecodeError) as error:
