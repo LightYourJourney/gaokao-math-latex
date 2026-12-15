@@ -741,17 +741,27 @@ class BuildTargetTests(unittest.TestCase):
         receipt = self.fixture.build()
         self.assertEqual(receipt["status"], "failed")
 
-    def test_warnings_are_recorded_but_do_not_fail_the_build(self):
+    def test_layout_warnings_are_recorded_but_do_not_fail_the_build(self):
         self.fixture.spec({"xelatex": {"log": (
-            "Missing character: There is no 〇 (U+3007) in font [x]!\n"
             "Overfull \\hbox (0.4588pt too wide) in paragraph at lines 12--13\n"
         )}})
         receipt = self.fixture.build()
         self.assertEqual(receipt["status"], "compiled_pending_review")
         found = receipt["editions"][0]["log"]
-        self.assertEqual(len(found["missing_characters"]), 1)
         self.assertEqual(len(found["undefined_references"]), 0)
         self.assertEqual(len(found["overfull"]), 1)
+
+    def test_missing_glyph_is_a_build_failure_even_with_zero_latexmk_exit(self):
+        self.fixture.spec({"xelatex": {"log": (
+            "Missing character: There is no ⅰ (U+2170) in font [x]!\n"
+        )}})
+        receipt = self.fixture.build()
+        edition = receipt["editions"][0]
+        self.assertEqual(edition["passes"][0]["exit_code"], 0)
+        self.assertEqual(edition["result"], "failed")
+        self.assertIn("缺字", "\n".join(edition["problems"]))
+        self.assertIn("U+2170", edition["log"]["missing_characters"][0]["text"])
+        self.assertIsNone(edition["pdf"])
 
     def test_undefined_reference_from_first_pass_clears_after_second_pass(self):
         warning = (
@@ -869,6 +879,22 @@ class ReceiptCurrencyTests(unittest.TestCase):
             "%s/%s/questions.tex" % (PROJECT_RELATIVE, PROJECT_DIR), "%% 改了题面\n"
         )
         self.assertFalse(self.currency()[0])
+
+    def test_declared_symbol_fonts_are_inputs_even_when_recorder_omits_them(self):
+        self.fixture.write(
+            f"{PROJECT_RELATIVE}/common/macros.tex",
+            "% GaokaoArchiveSymbols-Regular.otf\n",
+        )
+        for font in build_projects.COMMON_SYMBOL_FONTS:
+            self.fixture.write(font, "test font\n")
+        self.receipt = self.fixture.build()
+        self.assertTrue(self.currency()[0])
+        declared = {item["path"] for item in self.receipt["generation_input_tree"]["files"]}
+        self.assertTrue(set(build_projects.COMMON_SYMBOL_FONTS) <= declared)
+        self.fixture.path(build_projects.COMMON_SYMBOL_FONTS[0]).unlink()
+        current, reasons = self.currency()
+        self.assertFalse(current)
+        self.assertIn("GaokaoArchiveSymbols-Regular.otf", "".join(reasons))
 
     def test_a_changed_canonical_source_makes_it_stale(self):
         # 规范源已改但 TeX 尚未重跑——generation_input_tree 就是为这一格存在的。
@@ -1376,7 +1402,7 @@ class SmokeModeTests(unittest.TestCase):
         )
         self.assertEqual(self.fixture.read(MANIFEST_TARGET), before_manifest)
         diagnostics = self.fixture.path(
-            "%s/%s/%s/解析版.diagnostics.json" % (PROJECT_RELATIVE, PROJECT_DIR, BUILD_DIR_NAME)
+            "%s/%s/%s/smoke/解析版.diagnostics.json" % (PROJECT_RELATIVE, PROJECT_DIR, BUILD_DIR_NAME)
         )
         self.assertTrue(diagnostics.is_file())
         payload = json.loads(diagnostics.read_text(encoding="utf-8"))
@@ -1391,8 +1417,36 @@ class SmokeModeTests(unittest.TestCase):
         self.assertEqual(code, EXIT_OK)
         for edition in EDITIONS:
             self.assertTrue(self.fixture.path(
-                "%s/%s/%s/%s.pdf" % (PROJECT_RELATIVE, PROJECT_DIR, BUILD_DIR_NAME, edition)
+                "%s/%s/%s/smoke/%s.pdf" % (PROJECT_RELATIVE, PROJECT_DIR, BUILD_DIR_NAME, edition)
             ).is_file())
+
+    def test_smoke_never_overwrites_the_formal_pdf(self):
+        self.fixture.build()
+        project = self.fixture.path(f"{PROJECT_RELATIVE}/{PROJECT_DIR}")
+        formal = project / BUILD_DIR_NAME / "试题版.pdf"
+        original = formal.read_bytes()
+        self.fixture.spec({"xelatex": {"pdf_content": "%PDF-1.4 smoke\n"}})
+        result = build_projects.build_smoke(
+            self.fixture.manifest_path, PROJECT_DIR, "试题版",
+            search_path=str(self.fixture.bin_dir),
+        )
+        self.assertEqual(result["code"], "OK")
+        smoke = self.fixture.path(result["editions"][0]["pdf"]["path"])
+        self.assertEqual(smoke, formal.parent / "smoke" / formal.name)
+        self.assertNotEqual(smoke.read_bytes(), original)
+        self.assertEqual(formal.read_bytes(), original)
+
+    def test_smoke_rejects_an_aliased_output_directory(self):
+        project = self.fixture.path(f"{PROJECT_RELATIVE}/{PROJECT_DIR}")
+        build_dir = project / BUILD_DIR_NAME
+        build_dir.mkdir()
+        (build_dir / "smoke").symlink_to(build_dir, target_is_directory=True)
+        with self.assertRaisesRegex(BuildError, "符号链接"):
+            build_projects.build_smoke(
+                self.fixture.manifest_path, PROJECT_DIR, "试题版",
+                search_path=str(self.fixture.bin_dir),
+            )
+        self.assertFalse((build_dir / "试题版.pdf").exists())
 
     def test_a_failing_smoke_returns_the_build_failed_code(self):
         self.fixture.spec({"xelatex": {"write_pdf": False}})
@@ -2257,6 +2311,29 @@ class CommandLineTests(unittest.TestCase):
             )
         entries = [item for item in buffer.getvalue().split(b"\0") if item]
         self.assertEqual(len(entries), 1)
+
+    def test_git_ownership_paths_resolve_the_checkout_compatibility_alias(self):
+        root = self.fixture.root
+        (root / "docs").mkdir()
+        self.fixture.git("mv", PROJECT_RELATIVE, "docs/exams")
+        (root / PROJECT_RELATIVE).symlink_to("docs/exams", target_is_directory=True)
+        self.fixture.commit_all("test canonical docs/exams layout")
+        output = self.fixture.path("paths.nul")
+        with output.open("wb") as stream:
+            result = subprocess.run([
+                sys.executable, str(ROOT / "tools/build_projects.py"), "output-paths",
+                "--manifest", str(self.fixture.manifest_path),
+                "--issues", str(root / "docs/exams/missing-issues.md"), "--all",
+                "--include-state", "--nul",
+            ], stdout=stream, stderr=subprocess.PIPE)
+        self.assertEqual(result.returncode, EXIT_OK, result.stderr)
+        self.assertEqual(output.read_bytes().decode("utf-8").split("\0")[:-1], [
+            f"docs/exams/{PROJECT_DIR}/receipts/build.json",
+            "docs/exams/source-manifest.json", "docs/exams/missing-issues.md",
+        ])
+        self.fixture.write(ISSUES_TARGET, "# staged\n")
+        self.fixture.git("add", "docs/exams/missing-issues.md")
+        self.assertEqual(build_projects.check_staged(root, [ISSUES_TARGET]), [])
 
     def test_check_staged_accepts_exactly_the_ownership_range(self):
         # check-staged 没有 --manifest，仓库根按 cwd 解析（与 solution_sources 同语义）。
