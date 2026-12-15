@@ -1,6 +1,6 @@
 # 高考数学真题 LaTeX 题库
 
-1952–2026 年高考数学真题的转录与排版工程：每卷有规范 Markdown 源（题面、答案要点、解析正文），由工具生成 LaTeX，再编译出试题版、解析版、简答版、印刷版四个版本；题图全部用 TikZ/PGFPlots 重绘。
+1952–2026 年高考数学真题的转录与排版工程：每卷有规范 Markdown 源（题面、答案要点、解析正文），由工具生成 LaTeX，再编译出试题版、解析版、简答版、印刷版四个版本；题图以 TikZ/PGFPlots 重绘为主；少量需保留原始视觉信息的素材（如 2018 上海春季 Q19 的情境照片）例外。
 
 当前规模与状态见 [README_数学.md](README_数学.md)（由工具生成，勿手改），完整构建与复核报告见 [report.md](report.md)。
 
@@ -40,7 +40,7 @@ python3 -m unittest discover -s docs/exams/tests -t docs/exams
 
 维护者要比对历史构建的精确 PDF 字节和工具链，请看 [严格验证与复建](docs/exams/LAYOUT.md#构建与校验)。
 
-年份 Markdown 里的 `images/*.png` 题图链接与指向 `_raw/`、`原卷PDF/` 的原卷链接都是逻辑引用：位图与原卷 PDF 不入库，在本仓库里会显示为断图。题图以 `docs/exams/<卷>/figures/` 下的 TikZ 源为准；原卷可按 [`source-manifest.json`](docs/exams/source-manifest.json) 记录的上游提交号从 deekur/gaokaomath 取得。
+年份 Markdown 里的 `images/*.png` 题图链接与指向 `_raw/`、`原卷PDF/` 的原卷链接都是逻辑引用：位图与原卷 PDF 不入库，在本仓库里会显示为断图。题图以 `docs/exams/<卷>/figures/` 下的 TikZ 源为准；原卷可按 [来源清单](docs/exams/manifest.csv) 的生效提交号及 SHA-256 从 deekur/gaokaomath 取得；当个别来源采用勘误版本时，清单同时登记全局库存版本与该条生效版本。详见[来源与复核](docs/exams/docs/PROVENANCE.md)。
 
 ## 来源与许可
 

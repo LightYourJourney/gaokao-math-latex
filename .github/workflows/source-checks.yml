@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -25,3 +27,25 @@ jobs:
           test_build_projects.BuildTargetTests
           test_build_projects.SmokeModeTests
           test_build_projects.CommandLineTests.test_git_ownership_paths_resolve_the_checkout_compatibility_alias
+          test_baseline.LegacyIndexRecoveryTests
+          test_audit_fidelity_repairs
+
+
+  render-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the documented Linux PDF toolchain
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          texlive-xetex texlive-lang-chinese texlive-latex-extra
+          texlive-pictures latexmk poppler-utils
+      - name: Rebuild legacy and modern student PDFs without writing receipts
+        env:
+          PYTHONPATH: docs/exams/tests
+          GAOKAO_REQUIRE_PDF_TESTS: "1"
+        run: python -m unittest -v test_student_pdf_quality

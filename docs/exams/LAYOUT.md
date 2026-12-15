@@ -41,8 +41,8 @@ math-gaokao-latex -> docs/exams
 需 XeLaTeX、ctex、latexmk 和 Poppler 的真实 PDF 回归；以下命令在工具缺失时会报告失败而非跳过：
 
 ```bash
-GAOKAO_REQUIRE_PDF_TESTS=1 python3 -m unittest discover -s math-gaokao-latex/tests \
-  -t math-gaokao-latex -p test_student_pdf_quality.py
+GAOKAO_REQUIRE_PDF_TESTS=1 python3 -m unittest discover -s docs/exams/tests \
+  -t docs/exams -p test_student_pdf_quality.py
 ```
 
 ## 全量索引
