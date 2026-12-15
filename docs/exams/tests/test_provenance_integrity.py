@@ -63,6 +63,15 @@ class ProvenanceIntegrityTests(unittest.TestCase):
         self.assertEqual(issue["impact"], "blocks_completion")
         self.assertNotEqual(self.issues["ISSUE-1458"]["paper_id"], SHANDONG)
 
+    def test_shandong_q9_preserves_latex_in_the_derived_explanation(self):
+        paper = self.papers[SHANDONG]
+        solution = (REPO / paper["source_files"]["solution_body"]).read_text(encoding="utf8")
+        q9 = solution.split("### 第 9 题\n", 1)[1].split("### 第 10 题\n", 1)[0]
+        self.assertIn(r"\Delta=m^2-4m-12", q9)
+        self.assertIn(r"\beta=-\dfrac{\pi}{4}", q9)
+        self.assertIn(r"\complement_U", q9)
+        self.assertTrue(all(ch == "\n" or ord(ch) >= 32 for ch in q9))
+
     def test_export_uses_internal_order_instead_of_historic_printed_labels(self):
         document = build_question_ir(REPO, "gk-1985-regular-guangdong-arts")
         self.assertEqual([row["question_number"] for row in document["questions"]], list(range(1, 30)))
