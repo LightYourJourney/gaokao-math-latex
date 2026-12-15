@@ -20,7 +20,7 @@ import urllib.request
 import uuid
 import zipfile
 from collections import namedtuple
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, Iterator, List, Mapping, MutableMapping, Optional, Sequence
@@ -1224,6 +1224,7 @@ def _copy_verified_target(
     *,
     pdfinfo_version: Optional[str] = None,
     context: Optional[FetchContext] = None,
+    rollback_guard: Optional[ExitStack] = None,
 ) -> Dict[str, Any]:
     candidate = Path(candidate)
     target = Path(target)
@@ -1251,33 +1252,38 @@ def _copy_verified_target(
             str(temporary), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
         )
         try:
-            with candidate.open("rb") as source_handle, os.fdopen(
-                descriptor, "wb"
-            ) as target_handle:
-                shutil.copyfileobj(source_handle, target_handle, length=1024 * 1024)
+            with os.fdopen(descriptor, "wb") as target_handle:
+                with candidate.open("rb") as source_handle:
+                    shutil.copyfileobj(source_handle, target_handle, length=1024 * 1024)
                 target_handle.flush()
                 durable_fsync(target_handle.fileno())
-            artifact = _artifact_from_path(
-                temporary, source, pdfinfo,
-                pdfinfo_version=pdfinfo_version, context=context,
-            )
-            try:
-                os.link(str(temporary), str(target))
-            except FileExistsError:
-                state = inspect_existing(target, str(effective_source_oid(source)))
-                if state != "matching":
-                    raise RuntimeError(
-                        f"已有文件与固定 blob 不一致，拒绝覆盖：{target}"
-                    )
-                return _artifact_from_path(
-                    target, source, pdfinfo,
+                artifact = _artifact_from_path(
+                    temporary, source, pdfinfo,
                     pdfinfo_version=pdfinfo_version, context=context,
                 )
+                installed_identity = None
+                if rollback_guard is not None:
+                    # Pin the staging inode before publishing its other name.
+                    # A deleted/recreated target must not reuse our inode during
+                    # state commit/recovery, even if its bytes are identical.
+                    pinned = os.dup(target_handle.fileno())
+                    rollback_guard.callback(os.close, pinned)
+                    status = os.fstat(pinned)
+                    installed_identity = (status.st_dev, status.st_ino)
+                try:
+                    os.link(str(temporary), str(target))
+                except FileExistsError:
+                    state = inspect_existing(target, str(effective_source_oid(source)))
+                    if state != "matching":
+                        raise RuntimeError(
+                            f"已有文件与固定 blob 不一致，拒绝覆盖：{target}"
+                        )
+                    return _artifact_from_path(
+                        target, source, pdfinfo,
+                        pdfinfo_version=pdfinfo_version, context=context,
+                    )
             _fsync_directory(target.parent)
-            installed = target.stat()
-            return MaterializedArtifact(
-                artifact, (installed.st_dev, installed.st_ino)
-            )
+            return MaterializedArtifact(artifact, installed_identity)
         finally:
             temporary.unlink(missing_ok=True)
 
@@ -1289,7 +1295,9 @@ def materialize_source(
     fetcher: Callable[[Mapping[str, Any]], Any],
     pdfinfo: Optional[Path] = None,
     context: Optional[FetchContext] = None,
+    rollback_guard: Optional[ExitStack] = None,
 ) -> Dict[str, Any]:
+    """Materialize the effective PDF; only a caller with a guard may roll back a new install."""
     target = Path(target)
     tool = _resolve_pdfinfo(pdfinfo)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -1316,13 +1324,13 @@ def materialize_source(
             return _copy_verified_target(
                 candidate, source, target, tool,
                 pdfinfo_version=context.pdfinfo_version if context else None,
-                context=context,
+                context=context, rollback_guard=rollback_guard,
             )
     candidate = Path(fetched)
     return _copy_verified_target(
         candidate, source, target, tool,
         pdfinfo_version=context.pdfinfo_version if context else None,
-        context=context,
+        context=context, rollback_guard=rollback_guard,
     )
 
 
@@ -1817,14 +1825,19 @@ def _restore_new_target(
         return
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with _directory_lock(target.parent):
+    def is_our_inode() -> bool:
         try:
             status = target.lstat()
         except FileNotFoundError:
-            return
-        if (status.st_dev, status.st_ino) != installed_identity:
-            return
-        if inspect_existing(target, expected_oid) == "matching":
+            return False
+        return (status.st_dev, status.st_ino) == installed_identity
+
+    with _directory_lock(target.parent):
+        if (
+            is_our_inode()
+            and inspect_existing(target, expected_oid) == "matching"
+            and is_our_inode()
+        ):
             target.unlink()
             _fsync_directory(target.parent)
 
@@ -2911,44 +2924,45 @@ def _materialize_command(arguments: argparse.Namespace) -> int:
             break
         target = Path(arguments.repo) / str(source["upstream_path"])
         existed = target.exists() or target.is_symlink()
-        try:
-            artifact = materialize_source(
-                source,
-                target=target,
-                fetcher=lambda item: fetch_blob(
-                    arguments.repo, item, upstream_cache, context
-                ),
-                pdfinfo=arguments.pdfinfo,
-                context=context,
-            )
-        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
-            failed = True
-            issue_type = "source-unavailable"
-            message = str(error)
-            if "已有文件与固定 blob 不一致" in message:
-                issue_type = "source-mismatch"
-            elif "pdfinfo" in message or "%PDF-" in message:
-                issue_type = "source-unreadable"
-            _state_result_with_recovery(
-                project_repo, manifest_path, issues_path,
-                str(source["source_id"]), artifact=None,
-                issue_type=issue_type, evidence=message,
-            )
-            continue
-
-        try:
-            _state_result_with_recovery(
-                project_repo, manifest_path, issues_path,
-                str(source["source_id"]), artifact=artifact,
-            )
-        except BaseException:
-            if not existed:
-                _restore_new_target(
-                    target,
-                    str(effective_source_oid(source)),
-                    getattr(artifact, "installed_identity", None),
+        with ExitStack() as rollback_guard:
+            try:
+                artifact = materialize_source(
+                    source,
+                    target=target,
+                    fetcher=lambda item: fetch_blob(
+                        arguments.repo, item, upstream_cache, context
+                    ),
+                    pdfinfo=arguments.pdfinfo,
+                    context=context, rollback_guard=rollback_guard,
                 )
-            raise
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                failed = True
+                issue_type = "source-unavailable"
+                message = str(error)
+                if "已有文件与固定 blob 不一致" in message:
+                    issue_type = "source-mismatch"
+                elif "pdfinfo" in message or "%PDF-" in message:
+                    issue_type = "source-unreadable"
+                _state_result_with_recovery(
+                    project_repo, manifest_path, issues_path,
+                    str(source["source_id"]), artifact=None,
+                    issue_type=issue_type, evidence=message,
+                )
+                continue
+
+            try:
+                _state_result_with_recovery(
+                    project_repo, manifest_path, issues_path,
+                    str(source["source_id"]), artifact=artifact,
+                )
+            except BaseException:
+                if not existed:
+                    _restore_new_target(
+                        target,
+                        str(effective_source_oid(source)),
+                        getattr(artifact, "installed_identity", None),
+                    )
+                raise
     return 1 if failed else 0
 
 
