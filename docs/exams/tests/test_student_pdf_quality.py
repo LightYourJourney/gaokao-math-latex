@@ -1,18 +1,12 @@
 """学生版式回归：校勘说明不泄题；PDF 字符不得因宿主字体消失。"""
 
-import os
-from pathlib import Path
 import re
-import shutil
-import subprocess
-import sys
-import tempfile
 import unittest
 
-PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT / "tools"))
-
-import build_projects
+if __package__:
+    from .pdf_build_fixture import PDFBuildTestCase
+else:
+    from pdf_build_fixture import PDFBuildTestCase
 
 
 # 实际 PDF 所见的泄题短句，而不是笼统禁止「答案」等题面也会使用的词。
@@ -24,51 +18,9 @@ ANSWER_LEAKS = {
     "2013_春季上海卷": ("及参考答案7矛盾",),
     "2014_湖南卷_理科": ("唯一对应选项（B）",),
 }
-TOOLS = ("xelatex", "latexmk", "pdfinfo", "pdftotext", "kpsewhich")
 
 
-def tex_ready():
-    if not all(shutil.which(tool) for tool in TOOLS):
-        return False
-    result = subprocess.run(
-        ["kpsewhich", "--progname=xelatex", "ctexart.cls"],
-        capture_output=True, check=False, text=True,
-    )
-    return bool(result.stdout.strip())
-
-
-class StudentPDFQualityTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        if not tex_ready():
-            message = "XeLaTeX、ctex、latexmk、Poppler 不齐，不能实编 PDF"
-            if os.environ.get("GAOKAO_REQUIRE_PDF_TESTS") == "1":
-                raise RuntimeError(message)
-            raise unittest.SkipTest(message)
-        temporary = tempfile.TemporaryDirectory(prefix="gk-student-pdf-")
-        cls.addClassCleanup(temporary.cleanup)
-        cls.root = Path(temporary.name)
-        cls.project = cls.root / "math-gaokao-latex"
-        shutil.copytree(PROJECT / "common", cls.project / "common")
-        cls.chain = build_projects.resolve_toolchain()
-
-    def build_text(self, name, edition):
-        project = self.project / name
-        if not project.exists():
-            shutil.copytree(PROJECT / name, project, ignore=shutil.ignore_patterns(
-                "build", "receipts", ".work",
-            ))
-        record = build_projects.build_target(
-            self.root, name, edition, self.chain,
-        )["record"]
-        self.assertEqual("succeeded", record["result"], record)
-        pdf = self.root / record["pdf"]["path"]
-        text = subprocess.run(
-            ["pdftotext", "-layout", str(pdf), "-"],
-            check=True, capture_output=True, text=True, encoding="utf-8",
-        ).stdout
-        return record, text
-
+class StudentPDFQualityTests(PDFBuildTestCase):
     def test_answer_notes_do_not_reach_student_pdfs(self):
         for paper, snippets in ANSWER_LEAKS.items():
             with self.subTest(paper=paper):
