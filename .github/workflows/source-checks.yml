@@ -49,4 +49,8 @@ jobs:
         working-directory: docs/exams
         env:
           GAOKAO_REQUIRE_PDF_TESTS: "1"
-        run: python -m unittest -v tests.test_student_pdf_quality
+        run: >-
+          python -m unittest -v tests.test_student_pdf_quality
+          tests.test_2000_beijing_anhui_spring_arts_transcription
+          tests.test_2000_spring_beijing_anhui
+          tests.test_2016_shanghai_science_print_footer
