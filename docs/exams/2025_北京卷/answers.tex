@@ -286,20 +286,15 @@ $|2\overrightarrow{OC}|=2\times5=10$，而 $|\overrightarrow{OA}+\overrightarrow
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-\Needspace{5\baselineskip}
-由平行关系，底面 $ABCDEF$ 为六边形：$A(0,0)$，$B(8,0)$，$C(8,8)$，$D(4,8)$，$E(4,4)$，$F(0,4)$，其面积为
-\nopagebreak[4]
-\[8^2-4^2=48 .\]
-\Needspace{5\baselineskip}
-$RA=RF=\dfrac52$，$AF=4$，故 $R$ 到 $AF$ 的距离（即高度）为
-\nopagebreak[4]
-\[\sqrt{\left(\frac52\right)^2-2^2}=\frac32 .\]
-\Needspace{5\baselineskip}
-同理 $T$ 到 $CD$ 的高度也为 $\dfrac32$。由 $RS\parallel AB$、$ST\parallel BC$ 知 $R,S,T$ 在同一高度，顶面为水平面，故多面体是以 $ABCDEF$ 为底面、高为 $\dfrac32$ 的柱体，体积
-\nopagebreak[4]
-\[V=48\times\frac32=72 .\]
+按原图取底面为 $z=0$，令 $A=(0,0,0)$、$B=(8,0,0)$、$C=(8,8,0)$，则 $D=(12,8,0)$、$E=(12,-4,0)$、$F=(0,-4,0)$；图中的凹角在 $B$。由两个竖直等腰三角形，棱 $RS$、$ST$ 的高度都是 $h=\sqrt{(5/2)^2-2^2}=3/2$，因此 $R=(0,-2,h)$、$S=(10,-2,h)$、$T=(10,8,h)$。
 
-\gkanswer{答案：$72$。}
+过 $B,E,S$ 的竖直平面 $x+y=8$ 将多面体分成全等的两部分。看含 $A$ 的一半，取 $H=(8,-4,0)$、$U=(8,-2,h)$，沿 $x=8$ 切下直三棱柱 $AFR-BHU$，体积为 $8\cdot\tfrac12\cdot4\cdot h=24$。
+
+余下是以梯形 $HESU$ 为底、$B$ 为顶点的四棱锥，沿 $HS$ 将其分为四面体 $B-HES$ 和 $B-HSU$。前者以水平三角形 $BHE$ 为底，底面积 $8$、高 $h$，体积为 $4$；后者以三角形 $BHU$ 为底，底面积 $3$，$S$ 到该平面 $x=8$ 的距离为 $2$，体积为 $2$。
+
+故原多面体体积为 $2(24+4+2)=60$。
+
+\gkanswer{答案：$60$。}
 
 \end{answer}
 \begin{answer}
@@ -328,11 +323,11 @@ $RA=RF=\dfrac52$，$AF=4$，故 $R$ 到 $AF$ 的距离（即高度）为
 
 ③ 任取 $g(x)$（$x>0$），令 $f(x)=g(x)$，$f(-x)=\cos x-g(x)$，$f(0)=\dfrac12$，则 $f(x)+f(-x)=\cos x$，有无穷多个，③对。
 
-④ 任取 $g(x)$（$x>0$），令 $f(x)=g(x)$，$f(-x)=g(x)-\cos x$，$f(0)=0$，则 $f(x)-f(-x)=\cos x$，有无穷多个，④对。
+④ 取 $x=0$，左边 $f(0)-f(0)=0$，右边 $\cos 0=1$，得到矛盾 $0=1$，所以这样的函数不存在。
 
-故正确结论为 ②③④。
+故正确结论为 ②③。
 
-\gkanswer{答案：②③④。}
+\gkanswer{答案：②③。}
 
 \end{answer}
 \begin{answer}

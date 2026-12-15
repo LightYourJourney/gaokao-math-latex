@@ -35,9 +35,9 @@ $M=\{-2,-1,0,1\}$，$N=\{-1,0,1,2,3\}$，故交集为 $\{-1,0,1\}$，选 B。
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-令 $z=a+b\mathrm i$。$z^3$ 为实数且 $b\ne0$，故 $z$ 的辐角为 $\pi/3$ 或 $2\pi/3$（模 $\pi/3$），从而 $\lvert b/a\rvert=\sqrt3$，即 $a^2=3b^2$，选 B。
+$(a+b\mathrm i)^3$ 的虚部为 $3a^2b-b^3=b(3a^2-b^2)$。它是实数，故虚部为 $0$；又 $b\ne0$，所以 $b^2=3a^2$，选 A。
 
-\gkanswer{答案：C}
+\gkanswer{答案：A}
 
 \end{answer}
 \begin{answer}
@@ -69,9 +69,9 @@ $f(-x)=-f(x)$，图象关于原点对称，选 C。
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-令 $t=\ln x\in(-1,0)$，则 $a=t,b=2t,c=t^3$，比较得 $b<c<a$，选 D。
+令 $t=\ln x$，则 $-1<t<0$。因为 $2t<t$，且 $t^3-t=t(t^2-1)>0$，所以 $2t<t<t^3$，即 $b<a<c$，选 C。
 
-\gkanswer{答案：D}
+\gkanswer{答案：C}
 
 \end{answer}
 \begin{answer}
@@ -116,17 +116,18 @@ x\geqslant-2,
 \textbf{解析}
 
 \Needspace{5\baselineskip}
-总选法 $\binom{30}{3}$，减去全男与全女：
+补事件为三人全男或全女，两事件互斥。所求概率为
 
 \nopagebreak[4]
 \[
 1-\frac{\binom{20}{3}+\binom{10}{3}}{\binom{30}{3}}
-=\frac{19}{29}
+=1-\frac{1140+120}{4060}
+=\frac{20}{29}.
 \]
 
-选 C。
+选 D。
 
-\gkanswer{答案：C}
+\gkanswer{答案：D}
 
 \end{answer}
 \begin{answer}
@@ -141,9 +142,9 @@ $(1-\sqrt{x})^6(1+\sqrt{x})^4$ 的展开式中 $x$ 的系数是\mbox{（　　�
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-$(1-\sqrt x)^6(1+\sqrt x)^4=(1-\sqrt x)^2(1-x)^4$，取 $x$ 项得系数 $-4$，选 A。
+令 $t=\sqrt x$，则原式为 $(1-t)^2(1-t^2)^4$。要求的是 $t^2$ 的系数：它由 $t^2\cdot1$ 与 $1\cdot(-4t^2)$ 给出，即 $1-4=-3$，选 B。
 
-\gkanswer{答案：A}
+\gkanswer{答案：B}
 
 \end{answer}
 \begin{answer}
@@ -178,7 +179,7 @@ $(1-\sqrt x)^6(1+\sqrt x)^4=(1-\sqrt x)^2(1-x)^4$，取 $x$ 项得系数 $-4$，
 
 设 $a>1$，则双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{(a+1)^2}=1$ 的离心率 $e$ 的取值范围是\mbox{（　　）}
 
-（A）$(\sqrt2,2)$\quad（B）$(\sqrt2,\sqrt5)$\quad（C）$(2,\sqrt5)$\quad（D）$(2,\sqrt5]$
+（A）$(\sqrt2,2)$\quad（B）$(\sqrt2,\sqrt5)$\quad（C）$(2,5)$\quad（D）$(2,\sqrt5)$
 
 \Needspace{4\baselineskip}
 \textbf{解析}
@@ -209,9 +210,19 @@ $a>1$，故 $\sqrt2<e<\sqrt5$，选 B。
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-取正四棱锥底面边长和侧棱长均为 $1$，设底面中心为原点，直接计算 $\overrightarrow{AE}$ 与 $\overrightarrow{SD}$ 的内积及长度，得余弦为 $1/3$，选 A。
+令底面正方形边长为 $2$，取 $A=(-1,-1,0)$，$B=(1,-1,0)$，$D=(-1,1,0)$。锥高为 $\sqrt{2}$，所以 $S=(0,0,\sqrt{2})$，$E=(1/2,-1/2,\sqrt2/2)$。
 
-\gkanswer{答案：A}
+\Needspace{5\baselineskip}
+两直线方向向量可取 $\overrightarrow{AE}=(3/2,1/2,\sqrt2/2)$、$\overrightarrow{SD}=(-1,1,-\sqrt2)$。其内积为 $-2$，长度分别为 $\sqrt3$ 与 $2$，所以两直线所成角的余弦为
+
+\nopagebreak[4]
+\[
+\frac{|{-2}|}{2\sqrt3}=\frac{\sqrt3}{3}.
+\]
+
+选 C。
+
+\gkanswer{答案：C}
 
 \end{answer}
 \begin{answer}
@@ -226,9 +237,19 @@ $a>1$，故 $\sqrt2<e<\sqrt5$，选 B。
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-两腰直线交于顶点，原点在底边上。由等腰条件和两条腰的对称关系求得底边斜率为 $-1/3$，选 C。
+\Needspace{5\baselineskip}
+底边垂直于顶角的平分线。两腰所在直线的法向量长度分别为 $\sqrt2$、$5\sqrt2$，故两条角平分线满足
 
-\gkanswer{答案：C}
+\nopagebreak[4]
+\[
+5(x+y-2)=\pm(x-7y-4).
+\]
+
+它们的斜率为 $-1/3$、$3$，所以过原点的候选底边为 $y=3x$ 或 $y=-x/3$。前者与两腰的交点横坐标分别为 $1/2$、$-1/5$，原点在两点之间；后者的交点横坐标为 $3$、$6/5$，原点只在延长线上。
+
+因此底边的斜率为 $3$，选 A。
+
+\gkanswer{答案：A}
 
 \end{answer}
 \begin{answer}
@@ -317,9 +338,11 @@ $y=e^{ax}$ 在 $(0,1)$ 处切线斜率为 $a$。直线 $x+2y+1=0$ 斜率为 $-1/
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-可取两个充要条件：两个底面都是平行四边形；任意两个相邻侧面都是平行四边形。
+条件①：某个底面的两组对边分别平行。四棱柱的两个底面互为平移；底面是平行四边形时，连同本来就是平行四边形的各侧面，恰得到平行六面体。
 
-\gkanswer{答案：两组相对的侧面分别为平行四边形；两个底面都是平行四边形。}
+条件②：四条体对角线交于一点。每条体对角线与中截面的交点是该体对角线的中点，把这些中点平移回下底面，得到两条底面对角线的中点。因此四条体对角线共点等价于底面的两条对角线互相平分，也就等价于底面是平行四边形。
+
+\gkanswer{答案：① 某个底面的两组对边分别平行；② 四条体对角线交于一点。}
 
 \end{answer}
 \begin{answer}
@@ -487,7 +510,7 @@ a_n=(a-3)2^{n-2}+2\cdot3^{n-1}
 
 设椭圆中心在坐标原点，$A(2,0)$、$B(0,1)$ 是它的两个顶点，直线 $y=kx$（$k>0$）与 $AB$ 相交于点 $D$，与椭圆相交于 $E\text{、}F$ 两点。
 
-（1） 若 $\overline{ED}=6\overline{DF}$，求 $k$ 的值；
+（1） 若 $\overrightarrow{ED}=6\overrightarrow{DF}$，求 $k$ 的值；
 
 （2） 求四边形 $AEBF$ 面积的最大值。
 
@@ -548,7 +571,15 @@ f'(x)=\frac{2\cos x+1}{(2+\cos x)^2}
 
 \gksubpart{(2)}
 
-当 $x\to0^+$ 时 $f(x)/x\to1/3$，且可由 $2+\cos x\geqslant1$ 验证 $f(x)\leqslant x/3$ 对 $x\geqslant0$ 成立，故充要条件为 $a\geqslant1/3$。
+\Needspace{5\baselineskip}
+当 $x\to0^+$ 时，$f(x)/x\to1/3$，所以必须有 $a\geqslant1/3$。反过来，对 $0\leqslant x\leqslant\pi$，设 $g(x)=x(2+\cos x)-3\sin x$，则
+
+\nopagebreak[4]
+\[
+g'(x)=2\sin\frac{x}{2}\left(2\sin\frac{x}{2}-x\cos\frac{x}{2}\right).
+\]
+
+括号中的函数在 $0$ 处为零，导数为 $\dfrac x2\sin\dfrac x2\geqslant0$，故 $g'(x)\geqslant0$，从 $g(0)=0$ 得 $f(x)\leqslant x/3$。当 $x\geqslant\pi$ 时，$f(x)\leqslant 1\leqslant x/3$。因此 $a\geqslant1/3$ 亦充分。
 
 \gkanswer{答案（1）：$f(x)$ 在 $\cos x>-\dfrac12$ 的区间上递增，在 $\cos x<-\dfrac12$ 的区间上递减。}
 

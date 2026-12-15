@@ -58,10 +58,17 @@ $(3,4)$，选 B。
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-因 $\cot A<0$ 且 $0<A<\pi$，$\cos A<0$，所以
-$\cos A=-12/13$，选 C。
+\Needspace{5\baselineskip}
+因为 $0<A<\pi$ 且 $\cot A<0$，所以 $\cos A<0$。又
 
-\gkanswer{答案：C}
+\nopagebreak[4]
+\[
+\cos^2 A=\frac{\cot^2 A}{1+\cot^2 A}=\frac{144}{169}.
+\]
+
+故 $\cos A=-12/13$，选 D。
+
+\gkanswer{答案：D}
 
 \end{answer}
 \begin{answer}
@@ -142,26 +149,16 @@ $D_1=(0,1,2)$、$E=(0,0,1)$，则
 
 \textbf{题目}：
 
-设 $a=\log_3\pi$，$b=\log_2 3$，$c=\log_3 2$，则\mbox{（　　）}
+设 $a=\log_3\pi$，$b=\log_2\sqrt3$，$c=\log_3\sqrt2$，则\mbox{（　　）}
 
 （A）$a>b>c$\quad（B）$a>c>b$\quad（C）$b>a>c$\quad（D）$b>c>a$
 
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-利用换底公式，$a=\log_3\pi>1$，$b=\log_2 3>1$，
-\Needspace{5\baselineskip}
-$c=\log_3 2<1$。又
+由 $\pi>3$ 知 $a>1$。又 $\sqrt2<\sqrt3<2$，故 $\dfrac12<b<1$。而 $1<\sqrt2<\sqrt3$，故 $0<c<\dfrac12$。因此 $a>b>c$，选 A。
 
-\nopagebreak[4]
-\[
-\log_3\pi=\frac{\ln\pi}{\ln3}<\frac{\ln3}{\ln2}
-=\log_2 3,
-\]
-
-故 $b>a>c$，选 C。
-
-\gkanswer{答案：C}
+\gkanswer{答案：A}
 
 \end{answer}
 \begin{answer}
@@ -256,10 +253,24 @@ $36-6=30$，选 C。
 \Needspace{4\baselineskip}
 \textbf{解析}
 
-令抛物线参数为 $P(t)=(2t^2,4t)$，则
-$FP(t)=2(t^2+1)$。由 $FA=2FB$ 和交点参数积为 $1$，
-可得较远点参数平方为 $2$，故
-$k=2\sqrt2/3$，选 D。
+\Needspace{5\baselineskip}
+设右焦点为 $F=(c,0)$，$c^2=a^2+b^2$。把直线上的点表示成 $(c+u,\sqrt3u)$，代入双曲线方程得
+
+\nopagebreak[4]
+\[
+K u^2+\frac{2c}{a^2}u+\frac{b^2}{a^2}=0,\qquad K=\frac1{a^2}-\frac3{b^2}.
+\]
+
+\Needspace{5\baselineskip}
+题设有两个不同交点，故 $K\ne0$。由 $\overrightarrow{AF}=4\overrightarrow{FB}$，两根为 $-4t,t$（$t\ne0$），因此根和的平方与根积之比为 $-9/4$。韦达定理给出
+
+\nopagebreak[4]
+\[
+-\frac94=\frac{4c^2}{a^2b^2K},\qquad
+16c^2=27a^2-9b^2.
+\]
+
+代入 $b^2=c^2-a^2$，得 $25c^2=36a^2$，故 $e=c/a=6/5$，选 A。
 
 \gkanswer{答案：A}
 
@@ -338,7 +349,7 @@ $S_5=5(a_1+2d)=\dfrac52d$，比值为 $9$。
 与文科卷第 16 题相同，球心到截面的距离为 $R/\sqrt8$，而截面半径平方为
 $7R^2/8=7/4$，故 $R^2=2$，球面面积为 $8\pi$。
 
-\gkanswer{答案：$8$}
+\gkanswer{答案：$8\pi$}
 
 \end{answer}
 \begin{answer}
@@ -531,48 +542,41 @@ $1$ 人。
 \gksubpart{(3)}
 
 \Needspace{5\baselineskip}
-甲组抽到男工人数 $X$ 的分布为
+记甲组、乙组抽中的男工人数分别为 $X,Y$，则 $\xi=X+Y$。甲组有 $6$ 名男工、$4$ 名女工，乙组有 $2$ 名男工、$3$ 名女工，因而
 
 \nopagebreak[4]
 \[
-\Pr(X=0)=\frac13,\quad
+\Pr(X=0)=\frac{\binom42}{\binom{10}2}=\frac2{15},\quad
 \Pr(X=1)=\frac8{15},\quad
-\Pr(X=2)=\frac2{15}.
+\Pr(X=2)=\frac{\binom62}{\binom{10}2}=\frac13.
 \]
 
-乙组抽取一人，抽到男工的概率为 $2/5$，抽到女工的概率为 $3/5$。
 \Needspace{5\baselineskip}
-令 $\xi$ 为总男工数，则
+两组独立抽样，且 $\Pr(Y=1)=2/5$。对 $X+Y$ 分情况计算，得到
 
 \nopagebreak[4]
 \[
-\Pr(\xi=0)=\frac13\cdot\frac35=\frac15,
+\begin{aligned}
+\Pr(\xi=0)&=\frac2{15}\cdot\frac35=\frac{2}{25},\\
+\Pr(\xi=1)&=\frac2{15}\cdot\frac25+\frac8{15}\cdot\frac35=\frac{28}{75},\\
+\Pr(\xi=2)&=\frac8{15}\cdot\frac25+\frac13\cdot\frac35=\frac{31}{75},\\
+\Pr(\xi=3)&=\frac13\cdot\frac25=\frac{2}{15}.
+\end{aligned}
 \]
 
-\nopagebreak[4]
-\[
-\Pr(\xi=1)=\frac13\cdot\frac25+\frac8{15}\cdot\frac35
-=\frac{34}{75},
-\]
+\Needspace{5\baselineskip}
+甲组的每一名受抽工人是男工的概率均为 $6/10$；由期望的线性性，
 
 \nopagebreak[4]
 \[
-\Pr(\xi=2)=\frac8{15}\cdot\frac25+\frac2{15}\cdot\frac35
-=\frac{22}{75},
-\]
-
-\nopagebreak[4]
-\[
-\Pr(\xi=3)=\frac2{15}\cdot\frac25=\frac4{75},
-\qquad
-\mathbb E\xi=\frac65.
+\mathbb E\xi=2\cdot\frac6{10}+\frac25=\frac{8}{5}.
 \]
 
 \gkanswer{答案（1）：甲组抽取 $2$ 人，乙组抽取 $1$ 人。}
 
 \gkanswer{答案（2）：$\dfrac8{15}$。}
 
-\gkanswer{答案（3）：$\Pr(\xi=0)=\dfrac15$，$\Pr(\xi=1)=\dfrac{34}{75}$，$\Pr(\xi=2)=\dfrac{22}{75}$，$\Pr(\xi=3)=\dfrac4{75}$，$\mathbb E\xi=\dfrac65$。}
+\gkanswer{答案（3）：$\Pr(\xi=0)=\dfrac{2}{25}$，$\Pr(\xi=1)=\dfrac{28}{75}$，$\Pr(\xi=2)=\dfrac{31}{75}$，$\Pr(\xi=3)=\dfrac{2}{15}$，$\mathbb E\xi=\dfrac{8}{5}$。}
 
 \end{answer}
 \begin{answer}
@@ -645,9 +649,8 @@ f'(x)=2x+\frac a{1+x}
 =\frac{2x^2+2x+a}{1+x}.
 \]
 
-有两个极值点当且仅当 $1-2a>0$，即
 \Needspace{5\baselineskip}
-$0<a<1/2$。令
+抛物式分子须在两个临界点分别变号，需有两个不同的根，且两根均在 $(-1,+\infty)$。分子的对称轴为 $x=-1/2$，所以两根均在定义域内等价于 $\sqrt{1-2a}<1$；结合 $\sqrt{1-2a}>0$，即 $0<a<1/2$。令
 
 \nopagebreak[4]
 \[
@@ -660,17 +663,15 @@ $(x_1,x_2)$ 上递减。
 
 \gksubpart{(2)}
 
-令 $t=1+x_2$，则 $1/2<t<1$，由 $f'(x_2)=0$ 得
 \Needspace{5\baselineskip}
-$a=2t(1-t)$。因此
+令 $G(x)=x^2+\tfrac12\ln(1+x)$。由 $-1/2<x_2<0$、$\ln(1+x_2)<0$ 和 $a<1/2$，得 $f(x_2)>G(x_2)$。又
 
 \nopagebreak[4]
 \[
-f(x_2)=(1-t)^2+2t(1-t)\ln t.
+G'(x)=\frac{2(x+1/2)^2}{1+x}
 \]
 
-该式在 $t\in(1/2,1)$ 上严格大于其端点极限
-$1/4-\ln2/2=(1-2\ln2)/4$，结论成立。
+在 $x>-1/2$ 时为正，故 $G(x_2)>G(-1/2)=(1-2\ln2)/4$，即得结论。
 
 \gkanswer{答案（1）：$0<a<\dfrac12$；在 $\left(-1,\dfrac{-1-\sqrt{1-2a}}2\right)$ 和 $\left(\dfrac{-1+\sqrt{1-2a}}2,+\infty\right)$ 上单调递增，在两根之间单调递减。}
 
