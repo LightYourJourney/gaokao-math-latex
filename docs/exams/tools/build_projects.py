@@ -41,6 +41,7 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime
+import fcntl
 import hashlib
 import json
 import os
@@ -53,9 +54,10 @@ import sys
 import tempfile
 import uuid
 from collections import Counter
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent                       # math-gaokao-latex
@@ -1012,6 +1014,30 @@ def _guard_removable(root: Path, relative: str, expect_dir: bool) -> None:
         raise BuildError(f"删除目标未被 .gitignore 覆盖，零删除：{relative}")
 
 
+@contextmanager
+def _smoke_lock(root: Path, project_dir: str) -> Iterator[None]:
+    """Serialize writers to one paper's smoke dir; independent papers stay parallel.
+
+    Keep the lock outside build/. Deleting the build directory must never replace a
+    lock inode while a process still owns it.
+    """
+    work = Path(root) / PROJECT_RELATIVE / ".work"
+    locks = work / "smoke-locks"
+    for directory in (work, locks):
+        if directory.is_symlink():
+            raise BuildError(f"试编锁目录不得是符号链接：{directory}")
+        directory.mkdir(exist_ok=True)
+    lock = locks / (_sha256_text(project_dir) + ".lock")
+    fd = os.open(lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise BuildError(f"试编锁必须是普通文件：{lock}")
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
 def clean_build(
     root: Path,
     manifest: Mapping[str, Any],
@@ -1033,9 +1059,15 @@ def clean_build(
 
     removed: List[str] = []
     if execute:
-        for relative in sorted(targets):
-            shutil.rmtree(str(root / relative))
-            removed.append(relative)
+        with ExitStack() as locked:
+            for relative in sorted(targets):
+                locked.enter_context(_smoke_lock(root, PurePosixPath(relative).parent.name))
+            # Recheck after waiting for other writers, before the first deletion.
+            for relative in targets:
+                _guard_removable(root, relative, expect_dir=True)
+            for relative in sorted(targets):
+                shutil.rmtree(str(root / relative))
+                removed.append(relative)
     return {"targets": sorted(targets), "removed": sorted(removed)}
 
 
@@ -1776,7 +1808,7 @@ def build_smoke(
     search_path: Optional[str] = None,
     runner: Optional[Callable[..., Any]] = None,
 ) -> Dict[str, Any]:
-    """位置参数 smoke：只写 ignored 的 `build/smoke/`，不触碰正式产物与回执。
+    """位置参数 smoke：只在 ignored 目录内写试编产物和互斥锁，不触碰正式产物与回执。
 
     诊断落在 `build/smoke/<edition>.diagnostics.json`——同样在 ignored 目录里，绝不会被误当
     成正式回执提交。
@@ -1794,15 +1826,16 @@ def build_smoke(
     chain = resolve_toolchain(search_path=search_path)
 
     records = []
-    for item in (EDITIONS if edition is None else (edition,)):
-        outcome = build_target(root, project_dir, item, chain, runner=runner, smoke=True)
-        record = outcome["record"]
-        records.append(record)
-        atomic_write_json(
-            _project_path(root, matched[0]) / BUILD_DIR_NAME / SMOKE_DIR_NAME
-            / ("%s.diagnostics.json" % item),
-            record,
-        )
+    with _smoke_lock(root, project_dir):
+        for item in (EDITIONS if edition is None else (edition,)):
+            outcome = build_target(root, project_dir, item, chain, runner=runner, smoke=True)
+            record = outcome["record"]
+            records.append(record)
+            atomic_write_json(
+                _project_path(root, matched[0]) / BUILD_DIR_NAME / SMOKE_DIR_NAME
+                / ("%s.diagnostics.json" % item),
+                record,
+            )
     return {
         "code": "BUILD_FAILED" if any(
             item["result"] == "failed" for item in records

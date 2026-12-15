@@ -27,7 +27,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1447,6 +1449,45 @@ class SmokeModeTests(unittest.TestCase):
                 search_path=str(self.fixture.bin_dir),
             )
         self.assertFalse((build_dir / "试题版.pdf").exists())
+
+    def test_same_paper_smokes_serialize_while_other_paper_still_compiles(self):
+        fixture = RepositoryFixture(papers=[paper_entry(), paper_entry(OTHER_ID, OTHER_DIR)])
+        self.addCleanup(fixture.cleanup)
+        first_inside, let_first_finish = Event(), Event()
+        second_started, second_inside, other_inside = Event(), Event(), Event()
+
+        def build_target(root, project, edition, chain, **_kwargs):
+            if project == OTHER_DIR:
+                other_inside.set()
+            elif not first_inside.is_set():
+                first_inside.set()
+                if not let_first_finish.wait(10):
+                    raise AssertionError("test never released first mock compile")
+            else:
+                second_inside.set()
+            return {"record": {"edition": edition, "result": "succeeded"}}
+
+        def compile_edition(project, announce=None):
+            if announce:
+                announce.set()
+            return build_projects.build_smoke(fixture.manifest_path, project, "试题版")
+
+        with patch.object(build_projects, "resolve_toolchain", return_value={}), \
+                patch.object(build_projects, "build_target", side_effect=build_target), \
+                ThreadPoolExecutor(max_workers=3) as pool:
+            try:
+                first = pool.submit(compile_edition, PROJECT_DIR)
+                self.assertTrue(first_inside.wait(6))
+                second = pool.submit(compile_edition, PROJECT_DIR, second_started)
+                other = pool.submit(compile_edition, OTHER_DIR)
+                self.assertTrue(second_started.wait(6))
+                self.assertTrue(other_inside.wait(6), "different papers must not share a lock")
+                self.assertFalse(second_inside.wait(0.5), "same output was entered concurrently")
+            finally:
+                let_first_finish.set()
+            self.assertTrue(second_inside.wait(6))
+            self.assertEqual([future.result(timeout=6)["code"] for future in (first, second, other)],
+                             ["OK", "OK", "OK"])
 
     def test_a_failing_smoke_returns_the_build_failed_code(self):
         self.fixture.spec({"xelatex": {"write_pdf": False}})
