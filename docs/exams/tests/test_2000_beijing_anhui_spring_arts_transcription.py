@@ -147,7 +147,10 @@ class BeijingAnhuiSpring2000ArtsTranscriptionTests(unittest.TestCase):
         self.assertIn("**24．** (1) 降价后新增用电量", solutions)
         self.assertNotIn("f_1", solutions)
 
-    @unittest.skipUnless(shutil.which("latexmk") and shutil.which("pdftoppm"), "latexmk and Poppler are required")
+    @unittest.skipUnless(
+        all(shutil.which(tool) for tool in ("xelatex", "latexmk", "pdftoppm", "pdftotext")),
+        "XeLaTeX, latexmk and Poppler are required",
+    )
     def test_all_new_tikz_sources_compile_and_render(self):
         work_root = ROOT / ".work"
         work_root.mkdir(exist_ok=True)
@@ -158,28 +161,31 @@ class BeijingAnhuiSpring2000ArtsTranscriptionTests(unittest.TestCase):
                 for filename in FIGURE_FILES.values()
             )
             (build_dir / "figures.tex").write_text(
-                "\\documentclass{article}\n"
+                "\\documentclass[fontset=fandol]{ctexart}\n"
                 "\\usepackage[margin=1.5cm]{geometry}\n"
                 "\\usepackage{tikz}\n"
-                "\\usepackage{xeCJK}\n"
-                "\\setCJKmainfont{Songti SC}\n"
                 "\\pagestyle{empty}\n"
                 "\\begin{document}\n"
                 + inputs
                 + "\n\\end{document}\n",
                 encoding="utf-8",
             )
-            subprocess.run(
-                ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "figures.tex"],
+            compiled = subprocess.run(
+                ["latexmk", "-norc", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "figures.tex"],
                 cwd=build_dir,
-                check=True,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,
                 timeout=120,
             )
+            self.assertEqual(0, compiled.returncode, compiled.stdout)
+            log = (build_dir / "figures.log").read_text(encoding="utf-8")
+            self.assertNotIn("Missing character:", log)
             pdf = build_dir / "figures.pdf"
             self.assertTrue(pdf.is_file())
+            labels = subprocess.check_output(["pdftotext", str(pdf), "-"], encoding="utf-8")
+            for label in ("图一", "图二", "图三"):
+                self.assertIn(label, labels)
             subprocess.run(
                 ["pdftoppm", "-png", "-r", "120", str(pdf), str(build_dir / "figure")],
                 check=True,

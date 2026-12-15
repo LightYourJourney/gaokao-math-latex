@@ -1,14 +1,13 @@
 """2016 上海理科印刷版末页正文与页脚间距回归。"""
 
-import html
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -55,7 +54,7 @@ class ShanghaiScience2016PrintFooterTests(unittest.TestCase):
         ).stdout
         page = cls.result["record"]["pdf"]["page_count"]
         cls.bbox = subprocess.run(
-            [pdftotext, "-bbox", "-f", str(page), "-l", str(page), str(cls.pdf), "-"],
+            [pdftotext, "-bbox-layout", "-f", str(page), "-l", str(page), str(cls.pdf), "-"],
             check=True,
             capture_output=True,
             text=True,
@@ -71,22 +70,25 @@ class ShanghaiScience2016PrintFooterTests(unittest.TestCase):
         self.assertIn(record["pdf"]["page_count"], (15, 16))
         self.assertNotIn("三个答案框作为整体分页", self.full_text)
 
-        words = []
-        for match in re.finditer(r"<word\b([^>]*)>(.*?)</word>", self.bbox, re.DOTALL):
-            attributes, text = match.groups()
-            y_min = float(re.search(r'yMin="([0-9.]+)"', attributes).group(1))
-            y_max = float(re.search(r'yMax="([0-9.]+)"', attributes).group(1))
-            words.append((y_min, y_max, html.unescape(text)))
+        # Poppler 在同一行内将全角字、页码分成不同的词，其 yMin 未必相等。
+        # 取整行页脚，而不是把基线稍高的数字误当成最后一行正文。
+        lines = ET.fromstring(self.bbox).findall(".//{*}line")
+        def normalized_line(line):
+            return "".join("".join(line.itertext()).split())
 
-        footer = next((word for word in words if word[2].startswith("——第")), None)
-        self.assertIsNotNone(footer, "last page footer marker was not extracted")
-        extracted = "".join(word[2] for word in words)
+        footer_text = f"——第{record['pdf']['page_count']}页——"
+        footers = [line for line in lines if normalized_line(line) == footer_text]
+        self.assertEqual(1, len(footers), "last page footer line was not extracted")
+        footer = footers[0]
+        content = [line for line in lines if line is not footer]
+        extracted = "".join(normalized_line(line) for line in content)
         self.assertIn("该证明允许", extracted)
         for subpart in (1, 2, 3):
             with self.subTest(subpart=subpart):
                 self.assertIn(f"答案（{subpart}）", extracted)
-        last_content_y_max = max(y_max for y_min, y_max, _ in words if y_min < footer[0])
-        clearance = footer[0] - last_content_y_max
+        clearance = float(footer.attrib["yMin"]) - max(
+            float(line.attrib["yMax"]) for line in content
+        )
         self.assertGreaterEqual(
             clearance,
             10.0,
