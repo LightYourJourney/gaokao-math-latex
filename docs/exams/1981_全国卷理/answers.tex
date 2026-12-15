@@ -78,7 +78,10 @@ A\cap B=\varnothing.
 
 \nopagebreak[4]
 \[
-(A,B),\ (A,C),\ (A,D),\ (B,A),\ (B,C),\ (B,D),\ (C,A),\ (C,B),\ (C,D),\ (D,A),\ (D,B),\ (D,C).
+\begin{gathered}
+(A,B),\ (A,C),\ (A,D),\ (B,A),\ (B,C),\ (B,D),\ \\
+(C,A),\ (C,B),\ (C,D),\ (D,A),\ (D,B),\ (D,C).
+\end{gathered}
 \]
 
 \gksubpart{（2）}
@@ -206,14 +209,16 @@ a & x-b & c\\
 
 \nopagebreak[4]
 \[
-D=\begin{vmatrix}
+\begin{aligned}
+D&=\begin{vmatrix}
 x-a & b & -c\\
 a & x-b & c\\
 -a & b & x-c
-\end{vmatrix}
-=(x-a)\bigl[(x-b)(x-c)-bc\bigr]
--b\bigl[a(x-c)-c(-a)\bigr]
-+(-c)\bigl[ab-(x-b)(-a)\bigr].
+\end{vmatrix}\\
+&=(x-a)\bigl[(x-b)(x-c)-bc\bigr]\\
+&\quad -b\bigl[a(x-c)-c(-a)\bigr]\\
+&\quad +(-c)\bigl[ab-(x-b)(-a)\bigr].
+\end{aligned}
 \]
 
 \Needspace{5\baselineskip}
@@ -237,10 +242,12 @@ ab-(x-b)(-a)=ab+ax-ab=ax.
 
 \nopagebreak[4]
 \[
-D=x(x-a)(x-s)-abx-acx
-=x\bigl[(x-a)(x-s)-a(b+c)\bigr]
-=x\bigl[x^2-(a+b+c)x\bigr]
-=x^2\bigl(x-(a+b+c)\bigr).
+\begin{aligned}
+D&=x(x-a)(x-s)-abx-acx\\
+&=x\bigl[(x-a)(x-s)-a(b+c)\bigr]\\
+&=x\bigl[x^2-(a+b+c)x\bigr]\\
+&=x^2\bigl(x-(a+b+c)\bigr).
+\end{aligned}
 \]
 
 \Needspace{5\baselineskip}
@@ -463,8 +470,10 @@ $\lg 1.4568=0.16340$ & $\lg 1.4859=0.17200$ & $\lg 1.5157=0.18060$ \\
 
 \nopagebreak[4]
 \[
-\lvert AB\rvert^2=A'B'^2+B'B^2+A'A^2-2\,B'B\cdot A'A\cos120^\circ
-=A'B'^2+16+4-2\times4\times2\times\left(-\frac12\right)=A'B'^2+28.
+\begin{aligned}
+\lvert AB\rvert^2&=A'B'^2+B'B^2+A'A^2-2\,B'B\cdot A'A\cos120^\circ\\
+&=A'B'^2+16+4-2\times4\times2\times\left(-\frac12\right)=A'B'^2+28.
+\end{aligned}
 \]
 
 由 $AB=10$ 得 $A'B'^2=100-28=72$，$A'B'=6\sqrt2$。
@@ -541,8 +550,10 @@ h=\sqrt{A'A^2-1^2}=\sqrt{4-1}=\sqrt3.
 
 \nopagebreak[4]
 \[
-u_1=a-b,\quad u_2=a^2-ab+b^2,\quad u_3=a^3-a^2b+ab^2-b^3,\quad\cdots,\quad
+\begin{gathered}
+u_1=a-b,\quad u_2=a^2-ab+b^2,\quad u_3=a^3-a^2b+ab^2-b^3,\quad\cdots,\quad\\
 u_k=a^k-a^{k-1}b+a^{k-2}b^2-\cdots+(-1)^k b^k;
+\end{gathered}
 \]
 
 求证：$u_n=u_{n-1}+u_{n-2}$（$n\geqslant 3$）。

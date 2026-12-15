@@ -115,6 +115,36 @@ class StudentPDFQualityTests(unittest.TestCase):
         self.assertIn("ⅰ", text)
         self.assertIn("⑪", text)
 
+    def test_selected_long_formulas_stay_inside_the_text_block(self):
+        questions = {
+            "1981_全国卷理": "附加题10",
+            "2005_全国卷Ⅲ_文科": "的通项",
+            "2005_全国卷Ⅲ_理科": "的通项",
+        }
+        for paper, snippet in questions.items():
+            for edition in ("试题版", "解析版", "印刷版"):
+                with self.subTest(paper=paper, edition=edition):
+                    record, text = self.build_text(paper, edition)
+                    self.assertIn(snippet, re.sub(r"\s+", "", text))
+                    # Overfull 含种类字段，不能把可接受的 Underfull 与外溢混为一谈。
+                    warnings = [
+                        warning for warning in record["log"]["overfull"]
+                        if warning["kind"] == "Overfull"
+                    ]
+                    self.assertEqual([], warnings)
+
+    def test_shanghai_2015_printable_papers_begin_with_questions(self):
+        first_question = {
+            "2015_上海卷_文科": "最小正周期",
+            "2015_上海卷_理科": "设全集",
+        }
+        for paper, snippet in first_question.items():
+            for edition in ("试题版", "印刷版"):
+                with self.subTest(paper=paper, edition=edition):
+                    _, text = self.build_text(paper, edition)
+                    first_page = re.sub(r"\s+", "", text.split("\f")[0])
+                    self.assertTrue(snippet in first_page, f"第 1 页不含首题：{paper}/{edition}")
+
     def test_national_2_2026_question_labels_survive_every_edition(self):
         for edition in ("试题版", "解析版", "简答版", "印刷版"):
             with self.subTest(edition=edition):
