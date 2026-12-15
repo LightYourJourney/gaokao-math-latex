@@ -1914,13 +1914,30 @@ class LiveRepositoryTests(unittest.TestCase):
                 ).hexdigest()
                 self.assertEqual(question_text_digests(text)[last.number], expected)
 
-    def test_the_cached_states_match_the_recomputed_ones(self):
-        report = check_batch(
-            ROOT / "source-manifest.json", ROOT / "missing-issues.md", None,
+    def test_full_checkout_evidence_is_valid_without_claiming_current_pdfs(self):
+        # 公库不分发 PDF，也不限于产生历史回执的机器；严格批次门禁由上面的
+        # 合成回归覆盖。这里验证 773 卷的源、生成物及回执结构，不把已存回执
+        # 或待复核记录当成现场 PDF 已通过。
+        from checkout_evidence import check_checkout
+
+        evidence = check_checkout(
+            ROOT / "source-manifest.json", ROOT / "missing-issues.md",
         )
-        manifest = load_manifest(ROOT / "source-manifest.json")
+        report = evidence.summary()
         self.assertEqual(report["problems"], [])
-        self.assertEqual(report["papers"], len(manifest["papers"]))
+        self.assertTrue(report["accepted"])
+        self.assertFalse(report["local_artifacts_verified"])
+        self.assertEqual(report["papers"], len(self.manifest["papers"]))
+        self.assertEqual(
+            set(report["batches"]),
+            {batch["batch_id"] for batch in self.manifest["batches"]},
+        )
+        if report["code"] == "REVALIDATION_REQUIRED":
+            self.assertTrue(report["pending"])
+            self.assertFalse(evidence.summary(require_final=True)["accepted"])
+        else:
+            self.assertEqual(report["code"], "SOURCE_CHECKED")
+            self.assertEqual(report["pending"], [])
 
 
 if __name__ == "__main__":
