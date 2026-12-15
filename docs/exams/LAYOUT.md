@@ -34,6 +34,17 @@ math-gaokao-latex -> docs/exams
 `<年份>/` 下：`_试题.md`、`_答案要点.md`、`_解析正文.md`，`_含解析.md` 由生成器确定性
 合成。
 
+规范试题 Markdown 只写考生可见的题目和不泄题的说明。若校勘理由含推导、选项或数值答案，应另记于解析或独立的[校勘旁注](docs/STUDENT_EDITION_EDITORIAL_NOTES.md)，不能随试题版排印。
+
+字形优先由 ctex 当前的中文字库提供，缺失的罗马数字、圈号由[内置 OFL 字体子集](common/fonts/README.md)补足，无需另装 Noto 字体。共有字体发生变化后必须重编并重新复核，旧回执仍是旧 PDF 的历史证据。此方案不承诺不同主机的基本字体、分页或 PDF 字节完全一致。
+
+需 XeLaTeX、ctex、latexmk 和 Poppler 的真实 PDF 回归；以下命令在工具缺失时会报告失败而非跳过：
+
+```bash
+GAOKAO_REQUIRE_PDF_TESTS=1 python3 -m unittest discover -s math-gaokao-latex/tests \
+  -t math-gaokao-latex -p test_student_pdf_quality.py
+```
+
 ## 全量索引
 
 - `docs/exams/index.json`：逐卷静态身份（paper_id、目录、题数、结构、图稿）。
