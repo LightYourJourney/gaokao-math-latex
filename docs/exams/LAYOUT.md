@@ -54,20 +54,36 @@ GAOKAO_REQUIRE_PDF_TESTS=1 python3 -m unittest discover -s math-gaokao-latex/tes
 
 ## 构建与校验
 
+`build <项目目录> [版本]` 是读者使用的试编入口，产物在该卷的 `build/smoke/`。
+下面的 `--formal` 是维护者操作，写正式 `build/`、构建回执与状态；构建通过仍需独立的逐页复核。
+
 ```bash
+# 新克隆、无 PDF / TeX 环境：核对仓库内证据
+./docs/exams/compile.sh check-sources --all
+
 # 单卷四版正式构建（以 2009 重庆卷文科为例）
 python3 docs/exams/tools/build_projects.py build \
   --manifest docs/exams/source-manifest.json \
   --issues docs/exams/missing-issues.md \
   --paper gk-2009-chongqing-arts --formal
 
-# 全量回执与报告一致性
+# 严格对照已留存的正式 PDF、输入和工具链
 python3 docs/exams/tools/build_projects.py validate-receipts \
   --manifest docs/exams/source-manifest.json --all --require-final
+# 严格对照复核与构建证据（需要同一套正式产物和环境）
+python3 docs/exams/tools/review_receipts.py check-all --require-current-build \
+  --manifest docs/exams/source-manifest.json --issues docs/exams/missing-issues.md
+# 只核仓库内报告快照（不要求本机有 PDF）
 python3 docs/exams/tools/report.py check --all \
   --manifest docs/exams/source-manifest.json \
   --issues docs/exams/missing-issues.md
 ```
+
+严格校验要求留存该次正式 PDF 和与回执相同的工具链；工具链路径或字节变化也会令其失效。
+独立重编即使页数、文字、渲染一致，PDF 创建时间、字体或 TeX 包差异也可能改变 PDF SHA-256。
+请保留正式构建原件；若有意重新构建，请走新 attempt 和重审流程，不要用新哈希覆盖历史裁决。
+想比较**同工具链**的两次试编可为两次均设置相同的 `SOURCE_DATE_EPOCH` 与 `FORCE_SOURCE_DATE=1`，
+但这不保证跨 TeX 版本、字体或机器逐字节一致。
 
 未完成或存疑的卷不会伪装为完成：`blocked` 卷在 manifest 中带 `issue_ids` 与
 `resume_action`，逐题答案可为 `U/PENDING`；只有四版构建、逐页审查与门禁全部通过的卷
