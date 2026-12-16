@@ -44,7 +44,7 @@ jobs:
         run: >-
           sudo apt-get update && sudo apt-get install -y --no-install-recommends
           texlive-xetex texlive-lang-chinese texlive-latex-extra
-          texlive-pictures latexmk poppler-utils
+          texlive-pictures texlive-fonts-recommended latexmk poppler-utils
       - name: Rebuild legacy and modern student PDFs without writing receipts
         working-directory: docs/exams
         env:
