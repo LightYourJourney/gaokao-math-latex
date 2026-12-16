@@ -1,0 +1,57 @@
+name: Source evidence
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify portable source evidence
+        run: bash docs/exams/compile.sh check-sources --all
+      - name: Test release verification boundaries
+        working-directory: docs/exams
+        run: >-
+          python -m unittest -v tests.test_checkout_evidence
+          tests.test_build_projects.BuildTargetTests
+          tests.test_build_projects.SmokeModeTests
+          tests.test_build_projects.CommandLineTests.test_git_ownership_paths_resolve_the_checkout_compatibility_alias
+          tests.test_baseline.LegacyIndexRecoveryTests
+          tests.test_audit_fidelity_repairs
+          tests.test_source_override
+          tests.test_provenance_integrity
+
+
+  render-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the documented Linux PDF toolchain
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          texlive-xetex texlive-lang-chinese texlive-latex-extra
+          texlive-pictures texlive-fonts-recommended latexmk poppler-utils
+      - name: Rebuild legacy and modern student PDFs without writing receipts
+        working-directory: docs/exams
+        env:
+          GAOKAO_REQUIRE_PDF_TESTS: "1"
+        run: >-
+          python -m unittest -v tests.test_student_pdf_quality
+          tests.test_2000_beijing_anhui_spring_arts_transcription
+          tests.test_2000_spring_beijing_anhui
+          tests.test_2016_shanghai_science_print_footer
+          tests.test_pagination_regressions

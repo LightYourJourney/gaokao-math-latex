@@ -2,635 +2,635 @@
 
 - 来源总数：**775**（普通高考 734，春季高考 41）。
 - 来源状态：ready 775
-- 试卷总数：**773**；生产状态：blocked 120，complete 653
-- 批次总数：**619**；manifest 状态：closed 520，closed_with_blockers 99
-- 正式复核门禁：FINALIZED 619
-- 已编译版本：3092/3092；构建回执状态：succeeded 773
+- 试卷总数：**773**；manifest 登记生产状态：blocked 131，complete 642
+- 批次总数：**619**；manifest 状态：closed 512，closed_with_blockers 97，provenance_verified 10
+- 仓库内证据核验（未验本机 PDF 或工具链）：REVALIDATION_REQUIRED 619
+- 回执登记为已编译的版本：3092/3092；构建回执状态：succeeded 773
 - review 回执状态：passed 773
-- 问题总账：1567 条，未解决问题：366，阻塞完成 263。
+- 问题总账：1595 条，未解决问题：394，阻塞完成 291。
 - 回执日志警告汇总（包含待复核回执）：Overfull 35，Underfull 140，豁免记录 175。
 - 回执完整性：build 缺失 0 / 无效 0；review 缺失 0 / 无效 0。
-- 所有批次复核门禁通过。
+- 待复核或证据不通过：619 批；phase0-b01、phase0-b02、phase0-b03、phase0-b04、phase0-b05、phase0-b06、phase1-b07、phase1-b08、phase1-b09、phase1-b10、phase1-b11、phase1-b12 等（全量见 report.md）。
 ## 批次明细
 
-| 批次 | 试卷数 | manifest 状态 | 回执门禁 | ownership |
-|---|---:|---|---|---|
-| phase0-b01 | 4 | closed | FINALIZED | unavailable |
-| phase0-b02 | 4 | closed | FINALIZED | unavailable |
-| phase0-b03 | 3 | closed | FINALIZED | unavailable |
-| phase0-b04 | 4 | closed | FINALIZED | unavailable |
-| phase0-b05 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase0-b06 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b07 | 1 | closed | FINALIZED | unavailable |
-| phase1-b08 | 1 | closed | FINALIZED | unavailable |
-| phase1-b09 | 1 | closed | FINALIZED | unavailable |
-| phase1-b10 | 1 | closed | FINALIZED | unavailable |
-| phase1-b11 | 1 | closed | FINALIZED | unavailable |
-| phase1-b12 | 1 | closed | FINALIZED | unavailable |
-| phase1-b13 | 1 | closed | FINALIZED | unavailable |
-| phase1-b14 | 1 | closed | FINALIZED | unavailable |
-| phase1-b15 | 1 | closed | FINALIZED | unavailable |
-| phase1-b16 | 1 | closed | FINALIZED | unavailable |
-| phase1-b17 | 1 | closed | FINALIZED | unavailable |
-| phase1-b18 | 1 | closed | FINALIZED | unavailable |
-| phase1-b19 | 1 | closed | FINALIZED | unavailable |
-| phase1-b20 | 1 | closed | FINALIZED | unavailable |
-| phase1-b21 | 1 | closed | FINALIZED | unavailable |
-| phase1-b22 | 1 | closed | FINALIZED | unavailable |
-| phase2-b23 | 2 | closed | FINALIZED | unavailable |
-| phase2-b24 | 2 | closed | FINALIZED | unavailable |
-| phase2-b25 | 1 | closed | FINALIZED | unavailable |
-| phase2-b26 | 1 | closed | FINALIZED | unavailable |
-| phase2-b27 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b28 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b29 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b30 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b31 | 1 | closed | FINALIZED | unavailable |
-| phase2-b32 | 1 | closed | FINALIZED | unavailable |
-| phase2-b33 | 4 | closed | FINALIZED | unavailable |
-| phase2-b34 | 4 | closed | FINALIZED | unavailable |
-| phase2-b35 | 4 | closed | FINALIZED | unavailable |
-| phase2-b36 | 4 | closed | FINALIZED | unavailable |
-| phase2-b37 | 4 | closed | FINALIZED | unavailable |
-| phase2-b38 | 4 | closed | FINALIZED | unavailable |
-| phase2-b39 | 4 | closed | FINALIZED | unavailable |
-| phase2-b40 | 1 | closed | FINALIZED | unavailable |
-| phase2-b41 | 4 | closed | FINALIZED | unavailable |
-| phase2-b42 | 4 | closed | FINALIZED | unavailable |
-| phase2-b43 | 4 | closed | FINALIZED | unavailable |
-| phase2-b44 | 3 | closed | FINALIZED | unavailable |
-| phase2-b45 | 4 | closed | FINALIZED | unavailable |
-| phase2-b46 | 4 | closed | FINALIZED | unavailable |
-| phase2-b47 | 3 | closed | FINALIZED | unavailable |
-| phase2-b48 | 4 | closed | FINALIZED | unavailable |
-| phase2-b49 | 4 | closed | FINALIZED | unavailable |
-| phase2-b50 | 4 | closed | FINALIZED | unavailable |
-| phase2-b51 | 1 | closed | FINALIZED | unavailable |
-| phase2-b52 | 1 | closed | FINALIZED | unavailable |
-| phase2-b53 | 1 | closed | FINALIZED | unavailable |
-| phase2-b54 | 1 | closed | FINALIZED | unavailable |
-| phase2-b55 | 1 | closed | FINALIZED | unavailable |
-| phase2-b56 | 2 | closed | FINALIZED | unavailable |
-| phase2-b57 | 2 | closed | FINALIZED | unavailable |
-| phase2-b58 | 1 | closed | FINALIZED | unavailable |
-| phase2-b59 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b60 | 1 | closed | FINALIZED | unavailable |
-| phase2-b61 | 1 | closed | FINALIZED | unavailable |
-| phase2-b62 | 1 | closed | FINALIZED | unavailable |
-| phase2-b63 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b64 | 1 | closed | FINALIZED | unavailable |
-| phase2-b65 | 1 | closed | FINALIZED | unavailable |
-| phase2-b66 | 1 | closed | FINALIZED | unavailable |
-| phase2-b67 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b68 | 1 | closed | FINALIZED | unavailable |
-| phase2-b69 | 1 | closed | FINALIZED | unavailable |
-| phase2-b70 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b71 | 1 | closed | FINALIZED | unavailable |
-| phase2-b72 | 1 | closed | FINALIZED | unavailable |
-| phase2-b73 | 1 | closed | FINALIZED | unavailable |
-| phase2-b74 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b75 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b76 | 1 | closed | FINALIZED | unavailable |
-| phase2-b77 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b78 | 1 | closed | FINALIZED | unavailable |
-| phase2-b79 | 1 | closed | FINALIZED | unavailable |
-| phase2-b80 | 1 | closed | FINALIZED | unavailable |
-| phase2-b81 | 1 | closed | FINALIZED | unavailable |
-| phase2-b82 | 1 | closed | FINALIZED | unavailable |
-| phase2-b83 | 1 | closed | FINALIZED | unavailable |
-| phase2-b84 | 1 | closed | FINALIZED | unavailable |
-| phase2-b85 | 1 | closed | FINALIZED | unavailable |
-| phase2-b86 | 2 | closed | FINALIZED | unavailable |
-| phase2-b87 | 1 | closed | FINALIZED | unavailable |
-| phase2-b88 | 2 | closed | FINALIZED | unavailable |
-| phase2-b89 | 2 | closed | FINALIZED | unavailable |
-| phase2-b90 | 2 | closed | FINALIZED | unavailable |
-| phase2-b91 | 2 | closed | FINALIZED | unavailable |
-| phase2-b92 | 4 | closed | FINALIZED | unavailable |
-| phase2-b93 | 4 | closed | FINALIZED | unavailable |
-| phase2-b94 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b95 | 4 | closed | FINALIZED | unavailable |
-| phase2-b96 | 4 | closed | FINALIZED | unavailable |
-| phase2-b97 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b98 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b99 | 6 | closed | FINALIZED | unavailable |
-| phase2-b00 | 4 | closed | FINALIZED | unavailable |
-| phase2-b01 | 4 | closed | FINALIZED | unavailable |
-| phase2-b02 | 8 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b03 | 3 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b04 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b05 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b06 | 3 | closed | FINALIZED | unavailable |
-| phase2-b07 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b08 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b09 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b10 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b11 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b12 | 1 | closed | FINALIZED | unavailable |
-| phase2-b13 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase2-b14 | 2 | closed | FINALIZED | unavailable |
-| phase2-b15 | 1 | closed | FINALIZED | unavailable |
-| phase2-b16 | 1 | closed | FINALIZED | unavailable |
-| phase2-b17 | 1 | closed | FINALIZED | unavailable |
-| phase2-b18 | 1 | closed | FINALIZED | unavailable |
-| phase2-b19 | 1 | closed | FINALIZED | unavailable |
-| phase2-b20 | 1 | closed | FINALIZED | unavailable |
-| phase2-b21 | 1 | closed | FINALIZED | unavailable |
-| phase2-b22 | 1 | closed | FINALIZED | unavailable |
-| phase3-b00 | 1 | closed | FINALIZED | unavailable |
-| phase3-b01 | 1 | closed | FINALIZED | unavailable |
-| phase3-b02 | 1 | closed | FINALIZED | unavailable |
-| phase3-b03 | 1 | closed | FINALIZED | unavailable |
-| phase3-b04 | 1 | closed | FINALIZED | unavailable |
-| phase3-b05 | 1 | closed | FINALIZED | unavailable |
-| phase3-b06 | 1 | closed | FINALIZED | unavailable |
-| phase3-b07 | 1 | closed | FINALIZED | unavailable |
-| phase3-b08 | 1 | closed | FINALIZED | unavailable |
-| phase3-b09 | 1 | closed | FINALIZED | unavailable |
-| phase3-b10 | 1 | closed | FINALIZED | unavailable |
-| phase3-b11 | 1 | closed | FINALIZED | unavailable |
-| phase3-b12 | 1 | closed | FINALIZED | unavailable |
-| phase3-b13 | 1 | closed | FINALIZED | unavailable |
-| phase3-b14 | 1 | closed | FINALIZED | unavailable |
-| phase3-b15 | 1 | closed | FINALIZED | unavailable |
-| phase4-b01 | 1 | closed | FINALIZED | unavailable |
-| phase4-b02 | 1 | closed | FINALIZED | unavailable |
-| phase4-b03 | 1 | closed | FINALIZED | unavailable |
-| phase4-b04 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b05 | 1 | closed | FINALIZED | unavailable |
-| phase4-b06 | 1 | closed | FINALIZED | unavailable |
-| phase4-b07 | 1 | closed | FINALIZED | unavailable |
-| phase1-b23 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b24 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase3-b16 | 1 | closed | FINALIZED | unavailable |
-| phase3-b17 | 1 | closed | FINALIZED | unavailable |
-| phase3-b18 | 1 | closed | FINALIZED | unavailable |
-| phase3-b19 | 1 | closed | FINALIZED | unavailable |
-| phase3-b20 | 1 | closed | FINALIZED | unavailable |
-| phase3-b21 | 1 | closed | FINALIZED | unavailable |
-| phase3-b22 | 1 | closed | FINALIZED | unavailable |
-| phase3-b23 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b08 | 1 | closed | FINALIZED | unavailable |
-| phase4-b09 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b10 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b11 | 1 | closed | FINALIZED | unavailable |
-| phase4-b12 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b13 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b14 | 1 | closed | FINALIZED | unavailable |
-| phase4-b15 | 2 | closed | FINALIZED | unavailable |
-| phase4-b16 | 1 | closed | FINALIZED | unavailable |
-| phase4-b17 | 2 | closed | FINALIZED | unavailable |
-| phase4-b18 | 2 | closed | FINALIZED | unavailable |
-| phase4-b19 | 2 | closed | FINALIZED | unavailable |
-| phase4-b20 | 2 | closed | FINALIZED | unavailable |
-| phase4-b21 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b22 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b23 | 1 | closed | FINALIZED | unavailable |
-| phase4-b24 | 1 | closed | FINALIZED | unavailable |
-| phase4-b25 | 1 | closed | FINALIZED | unavailable |
-| phase4-b26 | 1 | closed | FINALIZED | unavailable |
-| phase4-b27 | 1 | closed | FINALIZED | unavailable |
-| phase4-b28 | 1 | closed | FINALIZED | unavailable |
-| phase4-b29 | 1 | closed | FINALIZED | unavailable |
-| phase4-b30 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b31 | 1 | closed | FINALIZED | unavailable |
-| phase4-b32 | 1 | closed | FINALIZED | unavailable |
-| phase4-b33 | 1 | closed | FINALIZED | unavailable |
-| phase4-b34 | 1 | closed | FINALIZED | unavailable |
-| phase4-b35 | 1 | closed | FINALIZED | unavailable |
-| phase1-b36 | 2 | closed | FINALIZED | unavailable |
-| phase1-b37 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b36 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b38 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b39 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b40 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b41 | 1 | closed | FINALIZED | unavailable |
-| phase1-b42 | 1 | closed | FINALIZED | unavailable |
-| phase1-b43 | 1 | closed | FINALIZED | unavailable |
-| phase1-b44 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b45 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b46 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b47 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b48 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b49 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b50 | 1 | closed | FINALIZED | unavailable |
-| phase1-b51 | 1 | closed | FINALIZED | unavailable |
-| phase1-b52 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b53 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b54 | 1 | closed | FINALIZED | unavailable |
-| phase1-b55 | 1 | closed | FINALIZED | unavailable |
-| phase4-b37 | 1 | closed | FINALIZED | unavailable |
-| phase4-b38 | 1 | closed | FINALIZED | unavailable |
-| phase4-b39 | 1 | closed | FINALIZED | unavailable |
-| phase4-b40 | 1 | closed | FINALIZED | unavailable |
-| phase4-b41 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b56 | 1 | closed | FINALIZED | unavailable |
-| phase1-b57 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b58 | 2 | closed | FINALIZED | unavailable |
-| phase1-b59 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b60 | 1 | closed | FINALIZED | unavailable |
-| phase1-b61 | 1 | closed | FINALIZED | unavailable |
-| phase1-b62 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase0-b07 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase0-b08 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase0-b09 | 1 | closed | FINALIZED | unavailable |
-| phase0-b10 | 1 | closed | FINALIZED | unavailable |
-| phase0-b11 | 1 | closed | FINALIZED | unavailable |
-| phase0-b12 | 1 | closed | FINALIZED | unavailable |
-| phase0-b13 | 1 | closed | FINALIZED | unavailable |
-| phase0-b14 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase0-b15 | 1 | closed | FINALIZED | unavailable |
-| phase0-b16 | 1 | closed | FINALIZED | unavailable |
-| phase0-b17 | 1 | closed | FINALIZED | unavailable |
-| phase0-b18 | 1 | closed | FINALIZED | unavailable |
-| phase0-b19 | 1 | closed | FINALIZED | unavailable |
-| phase0-b20 | 1 | closed | FINALIZED | unavailable |
-| phase0-b21 | 1 | closed | FINALIZED | unavailable |
-| phase0-b22 | 1 | closed | FINALIZED | unavailable |
-| phase0-b23 | 1 | closed | FINALIZED | unavailable |
-| phase0-b24 | 1 | closed | FINALIZED | unavailable |
-| phase0-b25 | 1 | closed | FINALIZED | unavailable |
-| phase1-b63 | 1 | closed | FINALIZED | unavailable |
-| phase1-b64 | 1 | closed | FINALIZED | unavailable |
-| phase1-b65 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b66 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b67 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b68 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b69 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b70 | 3 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b71 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b72 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b73 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b74 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b75 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b76 | 1 | closed | FINALIZED | unavailable |
-| phase1-b77 | 1 | closed | FINALIZED | unavailable |
-| phase1-b78 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b80 | 4 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b81 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b82 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase1-b83 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase3-b24 | 1 | closed | FINALIZED | unavailable |
-| phase3-b25 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase3-b26 | 1 | closed | FINALIZED | unavailable |
-| phase4-b42 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b43 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b44 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b45 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b46 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b47 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b48 | 2 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b49 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b50 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b51 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b52 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase4-b53 | 1 | closed | FINALIZED | unavailable |
-| phase4-b54 | 1 | closed | FINALIZED | unavailable |
-| phase4-b55 | 1 | closed | FINALIZED | unavailable |
-| phase4-b56 | 1 | closed | FINALIZED | unavailable |
-| phase4-b57 | 1 | closed | FINALIZED | unavailable |
-| phase4-b58 | 1 | closed | FINALIZED | unavailable |
-| phase4-b59 | 1 | closed | FINALIZED | unavailable |
-| phase4-b60 | 1 | closed | FINALIZED | unavailable |
-| phase4-b61 | 1 | closed | FINALIZED | unavailable |
-| phase4-b62 | 1 | closed | FINALIZED | unavailable |
-| phase4-b63 | 1 | closed | FINALIZED | unavailable |
-| phase4-b64 | 1 | closed | FINALIZED | unavailable |
-| phase4-b65 | 1 | closed | FINALIZED | unavailable |
-| phase4-b66 | 1 | closed | FINALIZED | unavailable |
-| phase4-b67 | 1 | closed | FINALIZED | unavailable |
-| phase4-b68 | 1 | closed | FINALIZED | unavailable |
-| phase4-b69 | 1 | closed | FINALIZED | unavailable |
-| phase4-b70 | 1 | closed | FINALIZED | unavailable |
-| phase4-b71 | 1 | closed | FINALIZED | unavailable |
-| phase4-b72 | 1 | closed | FINALIZED | unavailable |
-| phase4-b73 | 1 | closed | FINALIZED | unavailable |
-| phase4-b74 | 1 | closed | FINALIZED | unavailable |
-| phase4-b75 | 1 | closed | FINALIZED | unavailable |
-| phase4-b76 | 1 | closed | FINALIZED | unavailable |
-| phase4-b77 | 1 | closed | FINALIZED | unavailable |
-| phase4-b78 | 1 | closed | FINALIZED | unavailable |
-| phase4-b79 | 1 | closed | FINALIZED | unavailable |
-| phase4-b80 | 1 | closed | FINALIZED | unavailable |
-| phase4-b81 | 1 | closed | FINALIZED | unavailable |
-| phase4-b82 | 1 | closed | FINALIZED | unavailable |
-| phase4-b83 | 1 | closed | FINALIZED | unavailable |
-| phase4-b84 | 1 | closed | FINALIZED | unavailable |
-| phase4-b85 | 1 | closed | FINALIZED | unavailable |
-| phase4-b86 | 1 | closed | FINALIZED | unavailable |
-| phase4-b87 | 1 | closed | FINALIZED | unavailable |
-| phase4-b88 | 1 | closed | FINALIZED | unavailable |
-| phase4-b89 | 1 | closed | FINALIZED | unavailable |
-| phase4-b90 | 1 | closed | FINALIZED | unavailable |
-| phase4-b91 | 1 | closed | FINALIZED | unavailable |
-| phase4-b92 | 1 | closed | FINALIZED | unavailable |
-| phase4-b93 | 1 | closed | FINALIZED | unavailable |
-| phase4-b94 | 1 | closed | FINALIZED | unavailable |
-| phase4-b95 | 1 | closed | FINALIZED | unavailable |
-| phase4-b96 | 1 | closed | FINALIZED | unavailable |
-| phase4-b97 | 1 | closed | FINALIZED | unavailable |
-| phase4-b98 | 1 | closed | FINALIZED | unavailable |
-| phase4-b99 | 1 | closed | FINALIZED | unavailable |
-| phase5-b01 | 1 | closed | FINALIZED | unavailable |
-| phase5-b02 | 1 | closed | FINALIZED | unavailable |
-| phase5-b03 | 1 | closed | FINALIZED | unavailable |
-| phase5-b04 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase5-b05 | 1 | closed | FINALIZED | unavailable |
-| phase5-b06 | 1 | closed | FINALIZED | unavailable |
-| phase5-b07 | 1 | closed | FINALIZED | unavailable |
-| phase5-b08 | 1 | closed | FINALIZED | unavailable |
-| phase5-b09 | 1 | closed | FINALIZED | unavailable |
-| phase5-b10 | 1 | closed | FINALIZED | unavailable |
-| phase5-b11 | 1 | closed | FINALIZED | unavailable |
-| phase5-b12 | 1 | closed | FINALIZED | unavailable |
-| phase5-b13 | 1 | closed | FINALIZED | unavailable |
-| phase5-b14 | 1 | closed | FINALIZED | unavailable |
-| phase5-b15 | 1 | closed | FINALIZED | unavailable |
-| phase5-b16 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase5-b17 | 1 | closed | FINALIZED | unavailable |
-| phase5-b18 | 1 | closed | FINALIZED | unavailable |
-| phase5-b19 | 1 | closed | FINALIZED | unavailable |
-| phase5-b20 | 1 | closed | FINALIZED | unavailable |
-| phase5-b21 | 1 | closed | FINALIZED | unavailable |
-| phase5-b22 | 1 | closed | FINALIZED | unavailable |
-| phase5-b23 | 1 | closed | FINALIZED | unavailable |
-| phase5-b24 | 1 | closed | FINALIZED | unavailable |
-| phase5-b25 | 1 | closed | FINALIZED | unavailable |
-| phase5-b26 | 1 | closed | FINALIZED | unavailable |
-| phase5-b27 | 1 | closed | FINALIZED | unavailable |
-| phase5-b28 | 1 | closed | FINALIZED | unavailable |
-| phase6-b01 | 1 | closed | FINALIZED | unavailable |
-| phase6-b02 | 1 | closed | FINALIZED | unavailable |
-| phase6-b03 | 1 | closed | FINALIZED | unavailable |
-| phase6-b04 | 1 | closed | FINALIZED | unavailable |
-| phase6-b06 | 1 | closed | FINALIZED | unavailable |
-| phase6-b07 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b08 | 1 | closed | FINALIZED | unavailable |
-| phase6-b09 | 1 | closed | FINALIZED | unavailable |
-| phase6-b10 | 1 | closed | FINALIZED | unavailable |
-| phase6-b11 | 1 | closed | FINALIZED | unavailable |
-| phase6-b12 | 1 | closed | FINALIZED | unavailable |
-| phase6-b13 | 1 | closed | FINALIZED | unavailable |
-| phase6-b14 | 1 | closed | FINALIZED | unavailable |
-| phase6-b18 | 1 | closed | FINALIZED | unavailable |
-| phase6-b19 | 1 | closed | FINALIZED | unavailable |
-| phase6-b20 | 1 | closed | FINALIZED | unavailable |
-| phase6-b21 | 1 | closed | FINALIZED | unavailable |
-| phase6-b22 | 1 | closed | FINALIZED | unavailable |
-| phase6-b23 | 1 | closed | FINALIZED | unavailable |
-| phase6-b24 | 1 | closed | FINALIZED | unavailable |
-| phase6-b25 | 1 | closed | FINALIZED | unavailable |
-| phase6-b26 | 1 | closed | FINALIZED | unavailable |
-| phase6-b27 | 1 | closed | FINALIZED | unavailable |
-| phase6-b28 | 1 | closed | FINALIZED | unavailable |
-| phase6-b30 | 1 | closed | FINALIZED | unavailable |
-| phase6-b31 | 1 | closed | FINALIZED | unavailable |
-| phase6-b32 | 1 | closed | FINALIZED | unavailable |
-| phase6-b33 | 1 | closed | FINALIZED | unavailable |
-| phase6-b34 | 1 | closed | FINALIZED | unavailable |
-| phase6-b35 | 1 | closed | FINALIZED | unavailable |
-| phase6-b36 | 1 | closed | FINALIZED | unavailable |
-| phase6-b37 | 1 | closed | FINALIZED | unavailable |
-| phase6-b38 | 1 | closed | FINALIZED | unavailable |
-| phase6-b39 | 1 | closed | FINALIZED | unavailable |
-| phase6-b40 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b41 | 1 | closed | FINALIZED | unavailable |
-| phase6-b42 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b43 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b44 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b45 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b46 | 1 | closed | FINALIZED | unavailable |
-| phase6-b47 | 1 | closed | FINALIZED | unavailable |
-| phase6-b48 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b49 | 1 | closed | FINALIZED | unavailable |
-| phase6-b50 | 1 | closed | FINALIZED | unavailable |
-| phase6-b51 | 1 | closed | FINALIZED | unavailable |
-| phase6-b52 | 1 | closed | FINALIZED | unavailable |
-| phase6-b53 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b54 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b55 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b56 | 1 | closed | FINALIZED | unavailable |
-| phase6-b57 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b58 | 1 | closed | FINALIZED | unavailable |
-| phase6-b59 | 1 | closed_with_blockers | FINALIZED | unavailable |
-| phase6-b60 | 1 | closed | FINALIZED | unavailable |
-| phase6-b61 | 1 | closed | FINALIZED | unavailable |
-| phase6-b62 | 1 | closed | FINALIZED | unavailable |
-| phase6-b63 | 1 | closed | FINALIZED | unavailable |
-| phase6-b64 | 1 | closed | FINALIZED | unavailable |
-| phase6-b65 | 1 | closed | FINALIZED | unavailable |
-| phase6-b66 | 1 | closed | FINALIZED | unavailable |
-| phase6-b67 | 1 | closed | FINALIZED | unavailable |
-| phase6-b68 | 1 | closed | FINALIZED | unavailable |
-| phase6-b69 | 1 | closed | FINALIZED | unavailable |
-| phase6-b70 | 1 | closed | FINALIZED | unavailable |
-| phase6-b71 | 1 | closed | FINALIZED | unavailable |
-| phase6-b72 | 1 | closed | FINALIZED | unavailable |
-| phase6-b73 | 1 | closed | FINALIZED | unavailable |
-| phase6-b74 | 1 | closed | FINALIZED | unavailable |
-| phase6-b75 | 1 | closed | FINALIZED | unavailable |
-| phase6-b76 | 1 | closed | FINALIZED | unavailable |
-| phase6-b77 | 1 | closed | FINALIZED | unavailable |
-| phase6-b78 | 1 | closed | FINALIZED | unavailable |
-| phase6-b79 | 1 | closed | FINALIZED | unavailable |
-| phase6-b80 | 1 | closed | FINALIZED | unavailable |
-| phase6-b81 | 1 | closed | FINALIZED | unavailable |
-| phase6-b82 | 1 | closed | FINALIZED | unavailable |
-| phase6-b83 | 1 | closed | FINALIZED | unavailable |
-| phase6-b84 | 1 | closed | FINALIZED | unavailable |
-| phase6-b85 | 1 | closed | FINALIZED | unavailable |
-| phase6-b86 | 1 | closed | FINALIZED | unavailable |
-| phase6-b87 | 1 | closed | FINALIZED | unavailable |
-| phase6-b88 | 1 | closed | FINALIZED | unavailable |
-| phase6-b89 | 1 | closed | FINALIZED | unavailable |
-| phase6-b90 | 1 | closed | FINALIZED | unavailable |
-| phase6-b91 | 1 | closed | FINALIZED | unavailable |
-| phase6-b92 | 1 | closed | FINALIZED | unavailable |
-| phase6-b93 | 1 | closed | FINALIZED | unavailable |
-| phase6-b94 | 1 | closed | FINALIZED | unavailable |
-| phase6-b95 | 1 | closed | FINALIZED | unavailable |
-| phase6-b96 | 1 | closed | FINALIZED | unavailable |
-| phase6-b97 | 1 | closed | FINALIZED | unavailable |
-| phase6-b98 | 1 | closed | FINALIZED | unavailable |
-| phase6-b99 | 1 | closed | FINALIZED | unavailable |
-| phase7-b01 | 1 | closed | FINALIZED | unavailable |
-| phase7-b02 | 1 | closed | FINALIZED | unavailable |
-| phase7-b03 | 1 | closed | FINALIZED | unavailable |
-| phase7-b04 | 1 | closed | FINALIZED | unavailable |
-| phase7-b05 | 1 | closed | FINALIZED | unavailable |
-| phase7-b06 | 1 | closed | FINALIZED | unavailable |
-| phase7-b07 | 1 | closed | FINALIZED | unavailable |
-| phase7-b08 | 1 | closed | FINALIZED | unavailable |
-| phase7-b09 | 1 | closed | FINALIZED | unavailable |
-| phase7-b10 | 1 | closed | FINALIZED | unavailable |
-| phase7-b11 | 1 | closed | FINALIZED | unavailable |
-| phase7-b12 | 1 | closed | FINALIZED | unavailable |
-| phase7-b13 | 1 | closed | FINALIZED | unavailable |
-| phase7-b14 | 1 | closed | FINALIZED | unavailable |
-| phase7-b15 | 1 | closed | FINALIZED | unavailable |
-| phase7-b16 | 1 | closed | FINALIZED | unavailable |
-| phase7-b18 | 1 | closed | FINALIZED | unavailable |
-| phase7-b19 | 1 | closed | FINALIZED | unavailable |
-| phase7-b20 | 1 | closed | FINALIZED | unavailable |
-| phase7-b17 | 1 | closed | FINALIZED | unavailable |
-| phase7-b21 | 1 | closed | FINALIZED | unavailable |
-| phase7-b22 | 1 | closed | FINALIZED | unavailable |
-| phase7-b23 | 1 | closed | FINALIZED | unavailable |
-| phase7-b24 | 1 | closed | FINALIZED | unavailable |
-| phase7-b25 | 1 | closed | FINALIZED | unavailable |
-| phase7-b26 | 1 | closed | FINALIZED | unavailable |
-| phase7-b27 | 1 | closed | FINALIZED | unavailable |
-| phase7-b28 | 1 | closed | FINALIZED | unavailable |
-| phase7-b29 | 1 | closed | FINALIZED | unavailable |
-| phase7-b30 | 1 | closed | FINALIZED | unavailable |
-| phase7-b31 | 1 | closed | FINALIZED | unavailable |
-| phase7-b32 | 1 | closed | FINALIZED | unavailable |
-| phase7-b33 | 1 | closed | FINALIZED | unavailable |
-| phase7-b34 | 1 | closed | FINALIZED | unavailable |
-| phase7-b35 | 1 | closed | FINALIZED | unavailable |
-| phase7-b36 | 1 | closed | FINALIZED | unavailable |
-| phase7-b38 | 1 | closed | FINALIZED | unavailable |
-| phase7-b39 | 1 | closed | FINALIZED | unavailable |
-| phase7-b40 | 1 | closed | FINALIZED | unavailable |
-| phase7-b41 | 1 | closed | FINALIZED | unavailable |
-| phase7-b42 | 1 | closed | FINALIZED | unavailable |
-| phase7-b43 | 1 | closed | FINALIZED | unavailable |
-| phase7-b44 | 1 | closed | FINALIZED | unavailable |
-| phase7-b45 | 1 | closed | FINALIZED | unavailable |
-| phase7-b46 | 1 | closed | FINALIZED | unavailable |
-| phase7-b47 | 1 | closed | FINALIZED | unavailable |
-| phase7-b48 | 1 | closed | FINALIZED | unavailable |
-| phase7-b49 | 1 | closed | FINALIZED | unavailable |
-| phase7-b50 | 1 | closed | FINALIZED | unavailable |
-| phase7-b51 | 1 | closed | FINALIZED | unavailable |
-| phase7-b52 | 1 | closed | FINALIZED | unavailable |
-| phase7-b53 | 1 | closed | FINALIZED | unavailable |
-| phase7-b54 | 1 | closed | FINALIZED | unavailable |
-| phase7-b55 | 1 | closed | FINALIZED | unavailable |
-| phase7-b56 | 1 | closed | FINALIZED | unavailable |
-| phase7-b57 | 1 | closed | FINALIZED | unavailable |
-| phase7-b58 | 1 | closed | FINALIZED | unavailable |
-| phase7-b59 | 1 | closed | FINALIZED | unavailable |
-| phase7-b60 | 1 | closed | FINALIZED | unavailable |
-| phase7-b61 | 1 | closed | FINALIZED | unavailable |
-| phase7-b62 | 1 | closed | FINALIZED | unavailable |
-| phase7-b63 | 1 | closed | FINALIZED | unavailable |
-| phase7-b64 | 1 | closed | FINALIZED | unavailable |
-| phase7-b65 | 1 | closed | FINALIZED | unavailable |
-| phase7-b66 | 1 | closed | FINALIZED | unavailable |
-| phase7-b67 | 1 | closed | FINALIZED | unavailable |
-| phase7-b68 | 1 | closed | FINALIZED | unavailable |
-| phase7-b69 | 1 | closed | FINALIZED | unavailable |
-| phase7-b70 | 1 | closed | FINALIZED | unavailable |
-| phase7-b71 | 1 | closed | FINALIZED | unavailable |
-| phase7-b72 | 1 | closed | FINALIZED | unavailable |
-| phase7-b73 | 1 | closed | FINALIZED | unavailable |
-| phase7-b74 | 1 | closed | FINALIZED | unavailable |
-| phase7-b75 | 1 | closed | FINALIZED | unavailable |
-| phase7-b76 | 1 | closed | FINALIZED | unavailable |
-| phase7-b77 | 1 | closed | FINALIZED | unavailable |
-| phase7-b78 | 1 | closed | FINALIZED | unavailable |
-| phase7-b79 | 1 | closed | FINALIZED | unavailable |
-| phase7-b80 | 1 | closed | FINALIZED | unavailable |
-| phase7-b81 | 1 | closed | FINALIZED | unavailable |
-| phase7-b82 | 1 | closed | FINALIZED | unavailable |
-| phase7-b83 | 1 | closed | FINALIZED | unavailable |
-| phase7-b85 | 1 | closed | FINALIZED | unavailable |
-| phase7-b86 | 1 | closed | FINALIZED | unavailable |
-| phase7-b87 | 1 | closed | FINALIZED | unavailable |
-| phase7-b88 | 1 | closed | FINALIZED | unavailable |
-| phase7-b89 | 1 | closed | FINALIZED | unavailable |
-| phase7-b90 | 1 | closed | FINALIZED | unavailable |
-| phase7-b91 | 1 | closed | FINALIZED | unavailable |
-| phase7-b92 | 1 | closed | FINALIZED | unavailable |
-| phase7-b93 | 1 | closed | FINALIZED | unavailable |
-| phase7-b94 | 1 | closed | FINALIZED | unavailable |
-| phase7-b95 | 1 | closed | FINALIZED | unavailable |
-| phase7-b96 | 1 | closed | FINALIZED | unavailable |
-| phase7-b97 | 1 | closed | FINALIZED | unavailable |
-| phase7-b98 | 1 | closed | FINALIZED | unavailable |
-| phase7-b99 | 1 | closed | FINALIZED | unavailable |
-| phase8-b01 | 1 | closed | FINALIZED | unavailable |
-| phase8-b02 | 1 | closed | FINALIZED | unavailable |
-| phase8-b03 | 1 | closed | FINALIZED | unavailable |
-| phase8-b05 | 1 | closed | FINALIZED | unavailable |
-| phase8-b06 | 1 | closed | FINALIZED | unavailable |
-| phase8-b07 | 1 | closed | FINALIZED | unavailable |
-| phase8-b08 | 1 | closed | FINALIZED | unavailable |
-| phase8-b09 | 1 | closed | FINALIZED | unavailable |
-| phase8-b10 | 1 | closed | FINALIZED | unavailable |
-| phase8-b11 | 1 | closed | FINALIZED | unavailable |
-| phase8-b12 | 1 | closed | FINALIZED | unavailable |
-| phase8-b13 | 1 | closed | FINALIZED | unavailable |
-| phase8-b14 | 1 | closed | FINALIZED | unavailable |
-| phase8-b15 | 1 | closed | FINALIZED | unavailable |
-| phase8-b16 | 1 | closed | FINALIZED | unavailable |
-| phase8-b17 | 1 | closed | FINALIZED | unavailable |
-| phase8-b18 | 1 | closed | FINALIZED | unavailable |
-| phase8-b19 | 1 | closed | FINALIZED | unavailable |
-| phase8-b20 | 1 | closed | FINALIZED | unavailable |
-| phase8-b21 | 1 | closed | FINALIZED | unavailable |
-| phase8-b22 | 1 | closed | FINALIZED | unavailable |
-| phase8-b23 | 1 | closed | FINALIZED | unavailable |
-| phase8-b24 | 1 | closed | FINALIZED | unavailable |
-| phase8-b25 | 1 | closed | FINALIZED | unavailable |
-| phase8-b26 | 1 | closed | FINALIZED | unavailable |
-| phase8-b27 | 1 | closed | FINALIZED | unavailable |
-| phase8-b28 | 1 | closed | FINALIZED | unavailable |
-| phase8-b29 | 1 | closed | FINALIZED | unavailable |
-| phase8-b30 | 1 | closed | FINALIZED | unavailable |
-| phase8-b31 | 1 | closed | FINALIZED | unavailable |
-| phase8-b32 | 1 | closed | FINALIZED | unavailable |
-| phase8-b33 | 1 | closed | FINALIZED | unavailable |
-| phase8-b34 | 1 | closed | FINALIZED | unavailable |
-| phase8-b35 | 1 | closed | FINALIZED | unavailable |
-| phase8-b36 | 1 | closed | FINALIZED | unavailable |
-| phase8-b37 | 1 | closed | FINALIZED | unavailable |
-| phase8-b38 | 1 | closed | FINALIZED | unavailable |
-| phase8-b39 | 1 | closed | FINALIZED | unavailable |
-| phase8-b40 | 1 | closed | FINALIZED | unavailable |
-| phase8-b41 | 1 | closed | FINALIZED | unavailable |
-| phase8-b42 | 1 | closed | FINALIZED | unavailable |
-| phase8-b43 | 1 | closed | FINALIZED | unavailable |
-| phase8-b44 | 1 | closed | FINALIZED | unavailable |
-| phase8-b45 | 1 | closed | FINALIZED | unavailable |
-| phase8-b46 | 1 | closed | FINALIZED | unavailable |
-| phase8-b47 | 1 | closed | FINALIZED | unavailable |
-| phase8-b48 | 1 | closed | FINALIZED | unavailable |
-| phase8-b49 | 1 | closed | FINALIZED | unavailable |
-| phase8-b50 | 1 | closed | FINALIZED | unavailable |
-| phase8-b51 | 1 | closed | FINALIZED | unavailable |
-| phase8-b52 | 1 | closed | FINALIZED | unavailable |
-| phase8-b53 | 1 | closed | FINALIZED | unavailable |
-| phase8-b54 | 1 | closed | FINALIZED | unavailable |
-| phase8-b55 | 1 | closed | FINALIZED | unavailable |
-| phase8-b56 | 1 | closed | FINALIZED | unavailable |
-| phase8-b57 | 1 | closed | FINALIZED | unavailable |
-| phase8-b58 | 1 | closed | FINALIZED | unavailable |
-| phase8-b59 | 1 | closed | FINALIZED | unavailable |
-| phase8-b60 | 1 | closed | FINALIZED | unavailable |
-| phase8-b61 | 1 | closed | FINALIZED | unavailable |
-| phase8-b62 | 1 | closed | FINALIZED | unavailable |
-| phase8-b63 | 1 | closed | FINALIZED | unavailable |
-| phase8-b64 | 1 | closed | FINALIZED | unavailable |
-| phase8-b65 | 1 | closed | FINALIZED | unavailable |
-| phase8-b66 | 1 | closed | FINALIZED | unavailable |
-| phase8-b67 | 1 | closed | FINALIZED | unavailable |
-| phase8-b68 | 1 | closed | FINALIZED | unavailable |
-| phase8-b69 | 1 | closed | FINALIZED | unavailable |
-| phase8-b70 | 1 | closed | FINALIZED | unavailable |
-| phase8-b71 | 1 | closed | FINALIZED | unavailable |
-| phase8-b72 | 1 | closed | FINALIZED | unavailable |
-| phase8-b73 | 1 | closed | FINALIZED | unavailable |
-| phase8-b74 | 1 | closed | FINALIZED | unavailable |
-| phase8-b75 | 1 | closed | FINALIZED | unavailable |
-| phase8-b76 | 1 | closed | FINALIZED | unavailable |
-| phase8-b77 | 1 | closed | FINALIZED | unavailable |
-| phase8-b78 | 1 | closed | FINALIZED | unavailable |
-| phase8-b79 | 1 | closed | FINALIZED | unavailable |
-| phase8-b80 | 1 | closed | FINALIZED | unavailable |
-| phase8-b81 | 1 | closed | FINALIZED | unavailable |
-| phase8-b82 | 1 | closed | FINALIZED | unavailable |
-| phase8-b04 | 1 | closed | FINALIZED | unavailable |
-| phase8-b83 | 1 | closed | FINALIZED | unavailable |
-| phase8-b84 | 1 | closed | FINALIZED | unavailable |
+| 批次 | 试卷数 | manifest 登记状态 | 仓库内证据 |
+|---|---:|---|---|
+| phase0-b01 | 4 | closed | REVALIDATION_REQUIRED |
+| phase0-b02 | 4 | closed | REVALIDATION_REQUIRED |
+| phase0-b03 | 3 | closed | REVALIDATION_REQUIRED |
+| phase0-b04 | 4 | closed | REVALIDATION_REQUIRED |
+| phase0-b05 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase0-b06 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b07 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b23 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b24 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b27 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b28 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b29 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b30 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b31 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b32 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b33 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b34 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b35 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b36 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b37 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b38 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b39 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b40 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b41 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b42 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b43 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b44 | 3 | closed | REVALIDATION_REQUIRED |
+| phase2-b45 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b46 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b47 | 3 | closed | REVALIDATION_REQUIRED |
+| phase2-b48 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b49 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b50 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b51 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b52 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b53 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b54 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b55 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b56 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b57 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b58 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b59 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b60 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b61 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b62 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b63 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b64 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b65 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b66 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b67 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b68 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b69 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b70 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b71 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b72 | 1 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b73 | 1 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b74 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b75 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b76 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b77 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b78 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b79 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b80 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b81 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b82 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b83 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b84 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b85 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b86 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b87 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b88 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b89 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b90 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b91 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b92 | 4 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b93 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b94 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b95 | 4 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b96 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b97 | 4 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b98 | 4 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b99 | 6 | closed | REVALIDATION_REQUIRED |
+| phase2-b00 | 4 | closed | REVALIDATION_REQUIRED |
+| phase2-b01 | 4 | provenance_verified | REVALIDATION_REQUIRED |
+| phase2-b02 | 8 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b03 | 3 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b04 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b05 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b06 | 3 | closed | REVALIDATION_REQUIRED |
+| phase2-b07 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b08 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b09 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b10 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b11 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b13 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase2-b14 | 2 | closed | REVALIDATION_REQUIRED |
+| phase2-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase2-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b00 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b01 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b02 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b03 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b04 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b05 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b06 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b07 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b01 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b02 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b03 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b04 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b05 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b06 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b07 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b23 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b24 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase3-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b23 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b09 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b10 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b12 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b13 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b15 | 2 | closed | REVALIDATION_REQUIRED |
+| phase4-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b17 | 2 | closed | REVALIDATION_REQUIRED |
+| phase4-b18 | 2 | closed | REVALIDATION_REQUIRED |
+| phase4-b19 | 2 | closed | REVALIDATION_REQUIRED |
+| phase4-b20 | 2 | closed | REVALIDATION_REQUIRED |
+| phase4-b21 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b22 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b23 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b27 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b28 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b29 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b30 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b31 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b32 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b33 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b34 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b35 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b36 | 2 | closed | REVALIDATION_REQUIRED |
+| phase1-b37 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b36 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b38 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b39 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b40 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b41 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b42 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b43 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b44 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b45 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b46 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b47 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b48 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b49 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b50 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b51 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b52 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b53 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b54 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b55 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b37 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b38 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b39 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b40 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b41 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b56 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b57 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b58 | 2 | closed | REVALIDATION_REQUIRED |
+| phase1-b59 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b60 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b61 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b62 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase0-b07 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase0-b08 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase0-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b14 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase0-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b23 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase0-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b63 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b64 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b65 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b66 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b67 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b68 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b69 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b70 | 3 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b71 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b72 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b73 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b74 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b75 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b76 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b77 | 1 | closed | REVALIDATION_REQUIRED |
+| phase1-b78 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b80 | 4 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b81 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b82 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase1-b83 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase3-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase3-b25 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase3-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b42 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b43 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b44 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b45 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b46 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b47 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b48 | 2 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b49 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b50 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b51 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b52 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase4-b53 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b54 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b55 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b56 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b57 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b58 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b59 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b60 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b61 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b62 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b63 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b64 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b65 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b66 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b67 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b68 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b69 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b70 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b71 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b72 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b73 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b74 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b75 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b76 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b77 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b78 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b79 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b80 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b81 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b82 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b83 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b84 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b85 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b86 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b87 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b88 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b89 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b90 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b91 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b92 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b93 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b94 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b95 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b96 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b97 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b98 | 1 | closed | REVALIDATION_REQUIRED |
+| phase4-b99 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b01 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b02 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b03 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b04 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase5-b05 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b06 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b07 | 1 | provenance_verified | REVALIDATION_REQUIRED |
+| phase5-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b16 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase5-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b23 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b27 | 1 | closed | REVALIDATION_REQUIRED |
+| phase5-b28 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b01 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b02 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b03 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b04 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b06 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b07 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b23 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b27 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b28 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b30 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b31 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b32 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b33 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b34 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b35 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b36 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b37 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b38 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b39 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b40 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b41 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b42 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b43 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b44 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b45 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b46 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b47 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b48 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b49 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b50 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b51 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b52 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b53 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b54 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b55 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b56 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b57 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b58 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b59 | 1 | closed_with_blockers | REVALIDATION_REQUIRED |
+| phase6-b60 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b61 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b62 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b63 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b64 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b65 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b66 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b67 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b68 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b69 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b70 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b71 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b72 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b73 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b74 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b75 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b76 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b77 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b78 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b79 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b80 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b81 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b82 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b83 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b84 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b85 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b86 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b87 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b88 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b89 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b90 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b91 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b92 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b93 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b94 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b95 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b96 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b97 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b98 | 1 | closed | REVALIDATION_REQUIRED |
+| phase6-b99 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b01 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b02 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b03 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b04 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b05 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b06 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b07 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b23 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b27 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b28 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b29 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b30 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b31 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b32 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b33 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b34 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b35 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b36 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b38 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b39 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b40 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b41 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b42 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b43 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b44 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b45 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b46 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b47 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b48 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b49 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b50 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b51 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b52 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b53 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b54 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b55 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b56 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b57 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b58 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b59 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b60 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b61 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b62 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b63 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b64 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b65 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b66 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b67 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b68 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b69 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b70 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b71 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b72 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b73 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b74 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b75 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b76 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b77 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b78 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b79 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b80 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b81 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b82 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b83 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b85 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b86 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b87 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b88 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b89 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b90 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b91 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b92 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b93 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b94 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b95 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b96 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b97 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b98 | 1 | closed | REVALIDATION_REQUIRED |
+| phase7-b99 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b01 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b02 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b03 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b05 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b06 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b07 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b08 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b09 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b10 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b11 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b12 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b13 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b14 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b15 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b16 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b17 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b18 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b19 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b20 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b21 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b22 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b23 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b24 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b25 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b26 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b27 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b28 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b29 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b30 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b31 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b32 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b33 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b34 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b35 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b36 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b37 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b38 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b39 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b40 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b41 | 1 | provenance_verified | REVALIDATION_REQUIRED |
+| phase8-b42 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b43 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b44 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b45 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b46 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b47 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b48 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b49 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b50 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b51 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b52 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b53 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b54 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b55 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b56 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b57 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b58 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b59 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b60 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b61 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b62 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b63 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b64 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b65 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b66 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b67 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b68 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b69 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b70 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b71 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b72 | 1 | provenance_verified | REVALIDATION_REQUIRED |
+| phase8-b73 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b74 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b75 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b76 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b77 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b78 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b79 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b80 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b81 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b82 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b04 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b83 | 1 | closed | REVALIDATION_REQUIRED |
+| phase8-b84 | 1 | closed | REVALIDATION_REQUIRED |

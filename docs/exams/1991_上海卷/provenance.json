@@ -215,12 +215,14 @@
     },
     {
       "answer_evidence": {
-        "evidence": "固定源卷内答案与评分结论（等级 C：卷内所载、出版者未核实）。答案取卷内所载；27 题（填空 1–10、选择 11–20、解答 21–27）；Q8 题面指数与卷内答案 60 冲突；Q13 选项 (A) 印作 32/72·√3；Q26 卷内推导有笔误但最终答案自洽。",
-        "grade": "C"
+        "evidence": "按固定源上标 8，展开式没有常数项；印载 60 与上标 6 相符。无法据现有证据改字或给无条件印载答案。",
+        "grade": "U"
       },
       "answer_sha256": "13ffa008f158138f98048f44dde5cb2eecb224f4d5f1488eae6c36a7692f7a91",
-      "conflict_status": "none",
-      "issue_ids": [],
+      "conflict_status": "unresolved",
+      "issue_ids": [
+        "ISSUE-1178"
+      ],
       "printed_label": "8",
       "printed_number": 8,
       "question_id": "gk-1991-regular-shanghai-q08",

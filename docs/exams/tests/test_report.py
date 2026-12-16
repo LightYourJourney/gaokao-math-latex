@@ -41,30 +41,27 @@ class ReportFactsTest(unittest.TestCase):
         self.assertGreaterEqual(facts["current"]["underfull"], 0)
         self.assertGreaterEqual(facts["current"]["warning_exemptions"], 0)
 
-    def test_reports_every_batch_even_when_review_or_ownership_is_incomplete(self):
+    def test_reports_every_batch_even_when_recorded_evidence_is_incomplete(self):
         facts = self.facts
         self.assertGreater(len(facts["batches"]), 6)
         self.assertEqual(
             len(facts["batches"]), len({row["batch_id"] for row in facts["batches"]})
         )
-        self.assertTrue(all(
-            row["git_state"] in {"validated", "committed", "unavailable"}
-            for row in facts["batches"]
-        ))
         # 全库批次可能已全部 FINALIZED；用一条降级副本验证未完成批次仍进入报告，
         # 不依赖 live 仓库恰好存在失败批次。
         incomplete = dict(
-            facts["batches"][0], validation="VISUAL_FAILED", git_state="unavailable"
+            facts["batches"][0], validation="REVALIDATION_REQUIRED"
         )
         report_text = report.render_outputs(dict(facts, batches=[incomplete]))[
             "report.md"
         ]
         self.assertIn(
             f"| {incomplete['batch_id']} | {incomplete['paper_count']} | {incomplete['status']}"
-            " | VISUAL_FAILED | unavailable |",
+            " | REVALIDATION_REQUIRED |",
             report_text,
         )
-        self.assertIn(f"门禁未通过批次：{incomplete['batch_id']}", report_text)
+        self.assertIn(f"待复核或证据不通过：1 批；{incomplete['batch_id']}", report_text)
+        self.assertIn("未验本机 PDF 或工具链", report_text)
 
     def test_render_outputs_has_exactly_six_targets(self):
         outputs = report.render_outputs(self.facts)
@@ -140,11 +137,11 @@ class ReportCurrentScopeContractTest(unittest.TestCase):
 
         self.assertIn("来源总数：**3**", inventory)
         self.assertIn("试卷总数：**2**", project)
-        self.assertIn("已编译版本：8/8", project)
+        self.assertIn("回执登记为已编译的版本：8/8", project)
         self.assertIn("review 回执状态：passed 1，pending 1", project)
         self.assertIn("回执日志警告汇总", full_report)
         self.assertNotIn("当前警告", full_report)
-        self.assertIn("门禁未通过批次：phase2-b04", full_report)
+        self.assertIn("待复核或证据不通过：1 批；phase2-b04", full_report)
         self.assertIn("未解决问题：1", full_report)
         self.assertNotIn("阶段 0 的机器事实", full_report)
 

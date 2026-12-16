@@ -397,6 +397,33 @@
             "none"
           ]
         },
+        "upstream_override": {
+          "additionalProperties": false,
+          "properties": {
+            "base_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "base_size_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "commit": {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "git_blob_oid": {
+              "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+              "type": "string"
+            },
+            "issue_id": {
+              "pattern": "^ISSUE-[0-9]+$",
+              "type": "string"
+            }
+          },
+          "required": ["base_sha256", "base_size_bytes", "commit", "git_blob_oid", "issue_id"],
+          "type": "object"
+        },
         "upstream_path": {
           "pattern": "^.+$",
           "type": "string"

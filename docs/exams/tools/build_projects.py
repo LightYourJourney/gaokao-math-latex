@@ -41,6 +41,7 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime
+import fcntl
 import hashlib
 import json
 import os
@@ -52,8 +53,11 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from collections import Counter
+from contextlib import ExitStack, contextmanager
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent                       # math-gaokao-latex
@@ -86,6 +90,7 @@ DEFAULT_ISSUES = PROJECT_ROOT / "missing-issues.md"
 
 EDITIONS: Tuple[str, ...] = ("试题版", "解析版", "简答版", "印刷版")
 BUILD_DIR_NAME = "build"
+SMOKE_DIR_NAME = "smoke"
 RECEIPT_RELATIVE = status_core.BUILD_RECEIPT_NAME
 REVIEW_RELATIVE = status_core.REVIEW_RECEIPT_NAME
 PROVENANCE_RELATIVE = status_core.PROVENANCE_NAME
@@ -99,6 +104,10 @@ GENERATOR_SOURCES: Tuple[str, ...] = (
     PROJECT_RELATIVE + "/tools/make_short_answers.py",
     PROJECT_RELATIVE + "/tools/solution_sources.py",
     "math-gaokao-2017-2026/tools/md2tex.py",
+)
+COMMON_SYMBOL_FONTS = tuple(
+    f"{PROJECT_RELATIVE}/common/fonts/GaokaoArchiveSymbols-{weight}.otf"
+    for weight in ("Regular", "Bold")
 )
 CANONICAL_SOURCE_KEYS: Tuple[str, ...] = ("answer_key", "questions", "solution_body")
 
@@ -237,14 +246,17 @@ def projection_digest(manifest: Mapping[str, Any], paper_id: str) -> str:
 # ---------------------------------------------------------------- 文件树
 
 
-def file_tree(root: Path, relatives: Sequence[str]) -> Dict[str, Any]:
+def file_tree(
+    root: Path, relatives: Sequence[str],
+    digest: Callable[[Path], str] = file_sha256,
+) -> Dict[str, Any]:
     """一组仓库内输入的逐字节哈希；缺一个文件就是算不出来，绝不用 null 混过去。"""
     records: List[Dict[str, str]] = []
     for relative in sorted(set(_assert_safe_relative(item) for item in relatives)):
         path = Path(root) / relative
         if not path.is_file():
             raise BuildError(f"输入缺失：{relative}")
-        records.append({"path": relative, "sha256": file_sha256(path)})
+        records.append({"path": relative, "sha256": digest(path)})
     return {"tree_sha256": _sha256_text(canonical_json(records)), "files": records}
 
 
@@ -270,9 +282,31 @@ def generation_input_paths(
 
 
 def generation_input_tree(
-    root: Path, manifest: Mapping[str, Any], paper_id: str
+    root: Path, manifest: Mapping[str, Any], paper_id: str,
+    *, digest: Callable[[Path], str] = file_sha256,
 ) -> Dict[str, Any]:
-    return file_tree(root, generation_input_paths(manifest, paper_id))
+    paths = generation_input_paths(manifest, paper_id)
+    # XeTeX 的 recorder 不一定列出 fontspec 运行时打开的本地字体。按公共宏的声明
+    # 明确纳入两个字体，不能按「现有文件」筛选，否则误删字体反而看不见。
+    macros = Path(root) / PROJECT_RELATIVE / "common/macros.tex"
+    if "GaokaoArchiveSymbols-" in _read_text_lenient(macros):
+        paths += COMMON_SYMBOL_FONTS
+    return file_tree(root, paths, digest=digest)
+
+
+def verification_digester() -> Callable[[Path], str]:
+    """一次只读核对中按路径与文件状态复用哈希；绝不跨命令或写事务缓存。"""
+    @lru_cache(maxsize=256)
+    def memoized(path: Path, key: Tuple[int, ...]) -> str:
+        return file_sha256(path)
+
+    def digest(path: Path) -> str:
+        info = path.stat()
+        return memoized(path, (
+            info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns,
+        ))
+
+    return digest
 
 
 def _build_input_records(tree: Mapping[str, Any]) -> List[Dict[str, str]]:
@@ -458,8 +492,10 @@ def build_target(
     edition: str,
     toolchain: Mapping[str, Any],
     runner: Optional[Callable[..., Any]] = None,
+    *,
+    smoke: bool = False,
 ) -> Dict[str, Any]:
-    """latexmk 驱动 XeLaTeX 至稳定，再用 pdfinfo 校验；只写 `<project>/build/`。
+    """latexmk 驱动 XeLaTeX 至稳定，再用 pdfinfo 校验；试编与正式产物隔离。
 
     返回 `{"record": <回执 edition 段>, "dependencies": (...)}`。latexmk 作为唯一构建
     driver，自行决定 XeLaTeX 重跑次数；自定义命令固定 `-halt-on-error`、
@@ -473,8 +509,13 @@ def build_target(
     source = "%s/%s/%s.tex" % (PROJECT_RELATIVE, project_dir, edition)
     if not (Path(root) / source).is_file():
         raise BuildError(f"版本壳不存在：{source}")
-    build_dir = project_path / BUILD_DIR_NAME
+    output = BUILD_DIR_NAME + ("/" + SMOKE_DIR_NAME if smoke else "")
+    build_dir = project_path / output
+    if (project_path / BUILD_DIR_NAME).is_symlink() or build_dir.is_symlink():
+        raise BuildError("构建目录不得是符号链接：%s" % build_dir)
     build_dir.mkdir(parents=True, exist_ok=True)
+    if any(item.is_symlink() for item in build_dir.iterdir()):
+        raise BuildError("构建目录不得含符号链接：%s" % build_dir)
 
     xelatex_command = " ".join((
         shlex.quote(_tool(toolchain, "xelatex")),
@@ -482,8 +523,8 @@ def build_target(
         "-no-shell-escape", "-recorder", "%O", "%S",
     ))
     argv = [
-        _tool(toolchain, "latexmk"), "-pdfxe", "-gt",
-        "-outdir=%s" % BUILD_DIR_NAME,
+        _tool(toolchain, "latexmk"), "-norc", "-pdfxe", "-gt",
+        "-outdir=%s" % output,
         "-xelatex=" + xelatex_command, "%s.tex" % edition,
     ]
     passes: List[Dict[str, int]] = []
@@ -508,6 +549,22 @@ def build_target(
         findings = scan_log(_read_text_lenient(log_path))
         if findings["undefined_references"]:
             problems.append("latexmk 稳定构建后仍有未解析引用")
+        if findings["missing_characters"]:
+            problems.append(
+                "XeLaTeX 缺字 %d 处（%s）" % (
+                    len(findings["missing_characters"]),
+                    findings["missing_characters"][0]["text"],
+                )
+            )
+        if findings["errors"]:
+            problems.append("XeLaTeX 日志含错误：%s" % findings["errors"][0]["text"])
+    if code:
+        # 例如 TeX 格式缺失时甚至没有 .log。保留一小段诊断，而不是只给退出码。
+        for stream in (result.stderr, result.stdout):
+            if stream:
+                detail = stream.decode("utf-8", errors="replace").strip()
+                if detail:
+                    problems.append("latexmk: " + detail[-2048:])
 
     dependencies: set = set()
     fls_path = build_dir / (edition + ".fls")
@@ -697,8 +754,15 @@ def validate_receipt(receipt: Mapping[str, Any]) -> None:
         _assert_safe_relative(item["source"])
         if item["pdf"] is not None:
             _assert_safe_relative(item["pdf"]["path"])
-    for item in receipt["generation_input_tree"]["files"]:
-        _assert_safe_relative(item["path"])
+    for key in ("generation_input_tree", "dependency_tree"):
+        tree = receipt[key]
+        if tree is None:
+            continue
+        paths = [_assert_safe_relative(item["path"]) for item in tree["files"]]
+        if paths != sorted(set(paths)):
+            raise BuildError(f"{key} 文件清单必须排序且无重复路径")
+        if _sha256_text(canonical_json(tree["files"])) != tree["tree_sha256"]:
+            raise BuildError(f"{key} 摘要与回执文件清单不符")
 
     editions = [item["edition"] for item in receipt["editions"]]
     if receipt["status"] == "running":
@@ -724,7 +788,7 @@ def validate_receipt(receipt: Mapping[str, Any]) -> None:
         raise BuildError(f"succeeded 版本必须带 PDF 记录：{without_pdf}")
 
 
-def load_receipt(path: Path) -> Dict[str, Any]:
+def load_receipt(path: Path, *, expected_paper_id: Optional[str] = None) -> Dict[str, Any]:
     try:
         receipt = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
@@ -732,6 +796,8 @@ def load_receipt(path: Path) -> Dict[str, Any]:
     if not isinstance(receipt, dict):
         raise BuildError(f"build 回执顶层必须是对象：{path}")
     validate_receipt(receipt)
+    if expected_paper_id is not None and receipt["paper_id"] != expected_paper_id:
+        raise BuildError(f"build 回执身份不符：应为 {expected_paper_id}，实际 {receipt['paper_id']}")
     return receipt
 
 
@@ -753,23 +819,15 @@ def assert_transition(
 # ---------------------------------------------------------------- 当前性
 
 
-def receipt_currency(
+def receipt_source_currency(
     root: Path,
     manifest: Mapping[str, Any],
     receipt: Mapping[str, Any],
-    toolchain: Optional[Mapping[str, Any]] = None,
+    *,
+    digest: Callable[[Path], str] = file_sha256,
 ) -> Tuple[bool, List[str]]:
-    """重算四条证据；返回 (是否当前, 失效原因清单)。
+    """仅核对回执与版本库输入，不证明 PDF 字节或本地工具链已经核验。"""
 
-    ⚠️ `toolchain=None` 会**跳过**第四条证据（工具链指纹），那正是 fail-open：换了
-    TeX Live 的机器上旧回执照样绿。调用方一律显式传 toolchain；解析不出工具链时传一个
-    与任何真实指纹都不相等的哨兵（见 `provenance.UNRESOLVED_TOOLCHAIN`），让回执当场
-    降级为 stale——绝不要靠传 None 蒙混过去。默认值保留只为兼容既有调用点。
-
-    生成器源码指纹仍保存在 generation_input_tree 中供溯源和 running attempt 比较；
-    但源码不是已生成 PDF 的直接输入。生成器对产物的影响由 provenance 探针现场重算并逐
-    字节比较；因此完成态回执不会仅因生成器源码哈希变化而 stale，任何物化输入变化仍 stale。
-    """
     reasons: List[str] = []
     if receipt["status"] == "running":
         return False, ["running 回执尚无依赖闭包，永远不能算作当前"]
@@ -782,7 +840,7 @@ def receipt_currency(
         reasons.append("manifest 投影变化")
 
     try:
-        tree = generation_input_tree(root, manifest, receipt["paper_id"])
+        tree = generation_input_tree(root, manifest, receipt["paper_id"], digest=digest)
     except BuildError as error:
         reasons.append(f"生成输入缺失：{error}")
     else:
@@ -795,8 +853,27 @@ def receipt_currency(
         path = Path(root) / item["path"]
         if not path.is_file():
             reasons.append("依赖缺失：%s" % item["path"])
-        elif file_sha256(path) != item["sha256"]:
+        elif digest(path) != item["sha256"]:
             reasons.append("依赖变化：%s" % item["path"])
+    return not reasons, reasons
+
+
+def receipt_currency(
+    root: Path,
+    manifest: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    toolchain: Optional[Mapping[str, Any]] = None,
+    *,
+    digest: Callable[[Path], str] = file_sha256,
+) -> Tuple[bool, List[str]]:
+    """严格核对版本库输入、PDF 字节和工具链。正式 CLI 必须显式提供本机指纹。
+
+    `toolchain=None` 仅保留调用兼容性，不用于 release 或校验入口。生成器本身的旧
+    哈希供溯源，生成物是否与当前生成逻辑一致由 provenance 探针另外比对，不靠源码时间戳。
+    """
+    _, reasons = receipt_source_currency(root, manifest, receipt, digest=digest)
+    if receipt["status"] == "running":
+        return False, reasons
 
     for edition in receipt["editions"]:
         record = edition["pdf"]
@@ -810,9 +887,9 @@ def receipt_currency(
         if not path.is_file():
             reasons.append("PDF 缺失：%s" % record["path"])
             continue
-        if file_sha256(path) != record["sha256"] or path.stat().st_size != record[
+        if path.stat().st_size != record[
             "size_bytes"
-        ]:
+        ] or digest(path) != record["sha256"]:
             reasons.append("PDF 已变化：%s" % record["path"])
 
     if toolchain is not None and toolchain != receipt["toolchain_fingerprint"]:
@@ -923,7 +1000,9 @@ def _guard_removable(root: Path, relative: str, expect_dir: bool) -> None:
     if not (real == root_real or real.startswith(root_real + os.sep)):
         raise BuildError(f"删除目标越出仓库根：{relative}")
 
-    pathspec = relative + "/" if expect_dir else relative
+    pathspec = cli_common.git_worktree_path(root, relative)
+    if expect_dir:
+        pathspec += "/"
     tracked = _git_output(root, ["ls-files", "-z", "--", pathspec])
     if tracked:
         raise BuildError(f"删除目标含 tracked 内容，零删除：{relative}")
@@ -933,6 +1012,30 @@ def _guard_removable(root: Path, relative: str, expect_dir: bool) -> None:
     )
     if ignored.returncode != 0:
         raise BuildError(f"删除目标未被 .gitignore 覆盖，零删除：{relative}")
+
+
+@contextmanager
+def _smoke_lock(root: Path, project_dir: str) -> Iterator[None]:
+    """Serialize writers to one paper's smoke dir; independent papers stay parallel.
+
+    Keep the lock outside build/. Deleting the build directory must never replace a
+    lock inode while a process still owns it.
+    """
+    work = Path(root) / PROJECT_RELATIVE / ".work"
+    locks = work / "smoke-locks"
+    for directory in (work, locks):
+        if directory.is_symlink():
+            raise BuildError(f"试编锁目录不得是符号链接：{directory}")
+        directory.mkdir(exist_ok=True)
+    lock = locks / (_sha256_text(project_dir) + ".lock")
+    fd = os.open(lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise BuildError(f"试编锁必须是普通文件：{lock}")
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
 
 
 def clean_build(
@@ -956,9 +1059,15 @@ def clean_build(
 
     removed: List[str] = []
     if execute:
-        for relative in sorted(targets):
-            shutil.rmtree(str(root / relative))
-            removed.append(relative)
+        with ExitStack() as locked:
+            for relative in sorted(targets):
+                locked.enter_context(_smoke_lock(root, PurePosixPath(relative).parent.name))
+            # Recheck after waiting for other writers, before the first deletion.
+            for relative in targets:
+                _guard_removable(root, relative, expect_dir=True)
+            for relative in sorted(targets):
+                shutil.rmtree(str(root / relative))
+                removed.append(relative)
     return {"targets": sorted(targets), "removed": sorted(removed)}
 
 
@@ -1432,13 +1541,9 @@ def run_formal(
     """两阶段正式构建：running 事务 → 串行构建 → 结果事务。"""
     manifest_path = Path(manifest_path).resolve()
     root = cli_common.repository_root(manifest_path.parent)
-    manifest_alias = MANIFEST_TARGET.replace("math-gaokao-latex/", "docs/exams/", 1)
-    if _relative_to(root, manifest_path) not in (MANIFEST_TARGET, manifest_alias):
-        raise BuildError(f"--manifest 必须是 {MANIFEST_TARGET}")
+    _require_state_target(root, manifest_path, MANIFEST_TARGET, "--manifest")
     issues_path = Path(issues_path).resolve()
-    issues_alias = ISSUES_TARGET.replace("math-gaokao-latex/", "docs/exams/", 1)
-    if _relative_to(root, issues_path) not in (ISSUES_TARGET, issues_alias):
-        raise BuildError(f"--issues 必须是 {ISSUES_TARGET}")
+    _require_state_target(root, issues_path, ISSUES_TARGET, "--issues")
     loader = facts_loader or default_facts_loader
     build_one = builder or build_paper_result
 
@@ -1578,6 +1683,12 @@ def _relative_to(root: Path, path: Path) -> str:
         raise BuildError(f"路径不在仓库内：{path}") from error
 
 
+def _require_state_target(root: Path, path: Path, target: str, flag: str) -> None:
+    expected = cli_common.git_worktree_path(root, target)
+    if _relative_to(root, path) != expected:
+        raise BuildError(f"{flag} 必须是 {expected}")
+
+
 # ---------------------------------------------------------------- 只读核对
 
 
@@ -1617,6 +1728,7 @@ def validate_receipts(
         report.update(counters)
         return report
     problems: List[str] = []
+    digest = verification_digester()
     for paper_id in selected:
         path = Path(root) / build_receipt_path(_paper(manifest, paper_id))
         if not path.is_file():
@@ -1624,7 +1736,7 @@ def validate_receipts(
             problems.append(f"{paper_id}: 缺 build 回执")
             continue
         try:
-            receipt = load_receipt(path)
+            receipt = load_receipt(path, expected_paper_id=paper_id)
         except BuildError as error:
             counters["invalid"] += 1
             problems.append(f"{paper_id}: {error}")
@@ -1637,7 +1749,7 @@ def validate_receipts(
             counters["failed"] += 1
             problems.append(f"{paper_id}: 构建失败")
             continue
-        current, reasons = receipt_currency(root, manifest, receipt, toolchain=chain)
+        current, reasons = receipt_currency(root, manifest, receipt, toolchain=chain, digest=digest)
         if not current:
             counters["stale"] += 1
             problems.append("%s: 回执已失效（%s）" % (paper_id, "；".join(reasons)))
@@ -1696,9 +1808,9 @@ def build_smoke(
     search_path: Optional[str] = None,
     runner: Optional[Callable[..., Any]] = None,
 ) -> Dict[str, Any]:
-    """位置参数 smoke：只写 ignored 的 `build/`，**不碰任何 tracked 文件**。
+    """位置参数 smoke：只在 ignored 目录内写试编产物和互斥锁，不触碰正式产物与回执。
 
-    诊断落在 `build/<edition>.diagnostics.json`——同样在 ignored 目录里，绝不会被误当
+    诊断落在 `build/smoke/<edition>.diagnostics.json`——同样在 ignored 目录里，绝不会被误当
     成正式回执提交。
     """
     manifest_path = Path(manifest_path).resolve()
@@ -1714,15 +1826,16 @@ def build_smoke(
     chain = resolve_toolchain(search_path=search_path)
 
     records = []
-    for item in (EDITIONS if edition is None else (edition,)):
-        outcome = build_target(root, project_dir, item, chain, runner=runner)
-        record = outcome["record"]
-        records.append(record)
-        atomic_write_json(
-            _project_path(root, matched[0]) / BUILD_DIR_NAME
-            / ("%s.diagnostics.json" % item),
-            record,
-        )
+    with _smoke_lock(root, project_dir):
+        for item in (EDITIONS if edition is None else (edition,)):
+            outcome = build_target(root, project_dir, item, chain, runner=runner, smoke=True)
+            record = outcome["record"]
+            records.append(record)
+            atomic_write_json(
+                _project_path(root, matched[0]) / BUILD_DIR_NAME / SMOKE_DIR_NAME
+                / ("%s.diagnostics.json" % item),
+                record,
+            )
     return {
         "code": "BUILD_FAILED" if any(
             item["result"] == "failed" for item in records
@@ -1774,6 +1887,20 @@ def _parser() -> argparse.ArgumentParser:
         help="显式声明「要求输入当前」；语义已并入默认校验，传不传结果一致",
     )
     validate.add_argument("--json", action="store_true")
+
+    source_check = subparsers.add_parser(
+        "check-sources", help="核对仓库内证据，不读取本机工具链或 PDF"
+    )
+    source_check.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
+    source_check.add_argument("--issues", default=str(DEFAULT_ISSUES))
+    source_scope = source_check.add_mutually_exclusive_group(required=True)
+    source_scope.add_argument("--all", action="store_true")
+    source_scope.add_argument("--batch", metavar="BATCH_ID")
+    source_check.add_argument(
+        "--require-final", action="store_true",
+        help="历史证据待复核时也退出非零；仍不验本机 PDF",
+    )
+    source_check.add_argument("--json", action="store_true")
 
     clean = subparsers.add_parser("clean-build")
     clean.add_argument("--manifest", required=True)
@@ -1865,7 +1992,11 @@ def _build_command(
         print("error: %s" % error, file=sys.stderr)
         return EXIT_USAGE
     _emit(report, arguments.json, [
-        "%s %s" % (item["result"], item["edition"]) for item in report["editions"]
+        "%s %s：%s" % (
+            item["result"], item["edition"],
+            item["pdf"]["path"] if item["pdf"] else "；".join(item["problems"]),
+        )
+        for item in report["editions"]
     ])
     return EXIT_BUILD_FAILED if report["code"] == "BUILD_FAILED" else EXIT_OK
 
@@ -1879,10 +2010,11 @@ def _output_paths_command(arguments: argparse.Namespace) -> int:
         manifest, select_paper_ids(manifest, selector, value)
     ))
     if arguments.include_state:
-        if _relative_to(root, Path(arguments.issues)) != ISSUES_TARGET:
-            raise BuildError(f"--issues 必须是 {ISSUES_TARGET}")
+        _require_state_target(root, manifest_path, MANIFEST_TARGET, "--manifest")
+        _require_state_target(root, Path(arguments.issues), ISSUES_TARGET, "--issues")
         paths.extend([MANIFEST_TARGET, ISSUES_TARGET])
-    duplicates = sorted({item for item in paths if paths.count(item) > 1})
+    paths = [cli_common.git_worktree_path(root, item) for item in paths]
+    duplicates = sorted(item for item, count in Counter(paths).items() if count > 1)
     if duplicates:
         raise BuildError(f"所有权范围内路径重复：{duplicates}")
     sys.stdout.buffer.write(
@@ -1902,6 +2034,28 @@ def main(
 
     if arguments.command == "build":
         return _build_command(arguments, parser, facts_loader, search_path)
+
+    if arguments.command == "check-sources":
+        from checkout_evidence import check_checkout
+
+        try:
+            result = check_checkout(
+                Path(arguments.manifest), Path(arguments.issues), arguments.batch
+            )
+            report = result.summary(require_final=arguments.require_final)
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            _emit({"code": "INVALID", "problems": [str(error)]}, arguments.json, [str(error)])
+            return EXIT_INVALID
+        _emit(report, arguments.json, [
+            "%s：仓库内证据核对 %d 卷；未验证本机 PDF 或工具链"
+            % (report["code"], report["papers"]),
+            "批次：%s" % "，".join(
+                f"{key} {count}" for key, count in sorted(report["counts"].items())
+            ),
+        ] + report["problems"] + report["pending"][:12] + (
+            ["其余待复核原因见 --json"] if len(report["pending"]) > 12 else []
+        ))
+        return EXIT_OK if report["accepted"] else EXIT_INVALID
 
     if arguments.command == "validate-receipts":
         selector, value = _selection(arguments)

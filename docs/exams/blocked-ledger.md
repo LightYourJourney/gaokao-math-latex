@@ -1,22 +1,22 @@
-# Blocked 卷终局结论台账（120 卷）
+# Blocked 卷台账（131 卷）
 
 - 生成方式：由 `source-manifest.json` 中 `production_state = "blocked"` 的卷逐条导出，**只读派生**，不新增判断。
-- 结论口径：每卷的终局结论统一为**「维持 blocked：不进入题库正文」**，并按 `blocked_from` 与 `resume_action` 记明不可解除的具体原因与解除条件。
-本台账是这些卷的**终局登记**，不是待办清单——解除条件未出现前不再重复尝试。
+- 结论口径：每卷的当前结论统一为**「维持 blocked：不进入题库正文」**，并按 `blocked_from` 与 `resume_action` 记明原因和解除条件。
+本台账是暂不交付的登记，不是永久裁定。内容修订待独立复核与来源无法裁决两种情况均保留为 blocked。
 
 ## 分类统计
 
 | blocked_from | 卷数 |
 | --- | --- |
 | `compiled` | 2 |
-| `complete` | 10 |
+| `complete` | 21 |
 | `legacy_unverified` | 2 |
 | `planned` | 105 |
 | `transcription_draft` | 1 |
 
 ## 逐卷结论
 
-| 年份 | 卷 | blocked_from | issue 数 | 终局结论与解除条件 |
+| 年份 | 卷 | blocked_from | issue 数 | 当前结论与解除条件 |
 | --- | --- | --- | --- | --- |
 | 1977 | `gk-1977-regular-fujian-arts` | `planned` | 5 | 维持 blocked；取得更清晰源卷或独立权威版本，确认第 3 题是否遗漏一月至十月产量规律；确认前保留第 3(1) 的条件式 10% 与第 3(2) 的不可唯一确定结论。 |
 | 1977 | `gk-1977-regular-fujian-science` | `planned` | 4 | 维持 blocked；取得更清晰源卷或权威答案，确认第 5 题一个角度、点位或图示是否存在排印错误；确认前不得补造 AP 距离。 |
@@ -43,6 +43,8 @@
 | 1997 | `gk-1997-regular-national-science` | `complete` | 6 | 维持 blocked；取得独立同版题面或权威勘误；此前保留缺符号并维持阻断。 |
 | 1998 | `gk-1998-regular-national-arts` | `planned` | 3 | 维持 blocked；取得可绑定到同一版次或官方勘误材料，核定原卷更正说明；核定前保留 U/PENDING，不把该卷标记为完成。 |
 | 1999 | `gk-1999-regular-guangdong` | `planned` | 6 | 维持 blocked；取得可核验的同版完整题面、勘误或更清晰原页，确认该距离所指平面；此前题面保留字面，答案维持 U。 |
+| 1999 | `gk-1999-regular-national-arts` | `complete` | 1 | 维持 blocked；独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
+| 1999 | `gk-1999-regular-national-science` | `complete` | 1 | 维持 blocked；独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 1999 | `gk-1999-regular-shanghai-arts` | `planned` | 7 | 维持 blocked；取得同版可追溯原刊、勘误或可靠的题面/答案分开来源后复核；在此之前保留题面推导A与卷内C并列，不将任一方定为官方答案。 |
 | 2000 | `gk-2000-regular-guangdong-unspecified` | `planned` | 5 | 维持 blocked；取得可追溯同版勘误或独立版本/可靠答案材料，确认题面或图示是否有缺漏；此前保留原文并将答案记为U/PENDING，不按选项猜填。 |
 | 2000 | `gk-2000-regular-national-new-science` | `complete` | 1 | 维持 blocked；取得可追溯的同版勘误或可靠答案材料，确认题面是否漏字/图示是否另有解释；在此之前保留原题文字，将答案记为 U/PENDING，不选 A–D。 |
@@ -54,6 +56,7 @@
 | 2002 | `gk-2002-regular-suyuyuegui` | `planned` | 5 | 维持 blocked；取得可绑定到同一版次或同一固定 PDF 的答案、勘误或可追溯定义材料，核定零公比约定；核定前保留 U/PENDING 与条件分支，不把该卷标记为完成。 |
 | 2003 | `gk-2003-regular-beijing-arts` | `planned` | 4 | 维持 blocked；取得可追溯的同版勘误、答案材料或独立同版原件，确认 Q18 顶点记号的原卷意图；在此之前继续照录原文和图示，不静默统一字母。 |
 | 2003 | `gk-2003-regular-beijing-science` | `planned` | 6 | 维持 blocked；取得可追溯的同版勘误、答案材料或独立同版原件以确认 Q17 边长原文；在此之前保留“底面边长的 3”的字面，不增补缺字。 |
+| 2003 | `gk-2003-regular-national-old-arts` | `complete` | 1 | 维持 blocked；独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2003 | `gk-2003-regular-shanghai-arts` | `planned` | 5 | 维持 blocked；取得可追溯的同版答案、勘误或考试编写约定，确认“平面平行”是否包含重合或是否默认 α≠β；据新证据重新判断 Q14。在此之前保持 U/PENDING，不把预期选项 D 写成确定答案或官方答案。 |
 | 2003 | `gk-2003-regular-shanghai-science` | `planned` | 5 | 维持 blocked；取得可追溯的同版答案、勘误或考试编写约定，确认“平面平行”是否包含重合或是否默认 α≠β；据新证据重新判断 Q14。在此之前保持 U/PENDING，不把预期选项 D 写成确定答案或官方答案。 |
 | 2003 | `gk-2003-regular-yuegui` | `planned` | 1 | 维持 blocked；取得可绑定到同一版次或官方勘误材料，核定原卷选项勘误说明；核定前保留 U/PENDING，不把该卷标记为完成。 |
@@ -76,6 +79,7 @@
 | 2006 | `gk-2006-regular-hunan-science` | `planned` | 1 | 维持 blocked；取得同版权威答案、勘误或明确适用于整改复查阶段的跨矿联合独立性材料后裁定；此前保留 Q17（3）为 U/PENDING，不把 0.41 写成无条件答案。 |
 | 2006 | `gk-2006-regular-jiangxi-arts` | `planned` | 4 | 维持 blocked；取得可追溯的同版可靠复本、正式勘误或可裁决答案材料；在此之前不推定应改题干、选项或逻辑方向。 |
 | 2006 | `gk-2006-regular-liaoning-arts` | `planned` | 1 | 维持 blocked；取得可追溯的同版完整复本、正式勘误或其他能说明 P 定义的可靠材料后再裁定；此前保留 APCD 原字样和 U/PENDING，不推测改为 ABCD，也不据此求 a,d。 |
+| 2006 | `gk-2006-regular-national-1-arts` | `complete` | 1 | 维持 blocked；独立复核本卷第 8 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2006 | `gk-2006-regular-shaanxi-arts` | `planned` | 4 | 维持 blocked；取得可追溯的同版题面、勘误或能确认遗漏条件的独立材料；此前保留 U/PENDING，不从选项反推条件或选择唯一答案。 |
 | 2006 | `gk-2006-regular-shaanxi-science` | `planned` | 4 | 维持 blocked；取得可追溯的独立题面或明确勘误，消除“甲和乙不同去”的语义歧义；此前保留原字，不推断选派关系或给唯一方案数。 |
 | 2006 | `gk-2006-regular-shandong-science` | `planned` | 4 | 维持 blocked；取得可追溯的同版可靠复本、正式勘误或其他可裁决材料；此前保留固定题面原文及 U/PENDING，不猜题面或答案。 |
@@ -83,29 +87,35 @@
 | 2006 | `gk-2006-regular-tianjin-science` | `planned` | 6 | 维持 blocked；查找并核对同版可靠复本、正式勘误或可追溯答案材料；未取得可核来源前，题面保持原样，Q2答案记 U，不选择不匹配选项。 |
 | 2007 | `gk-2007-regular-beijing-arts` | `planned` | 5 | 维持 blocked；取得可追溯的同版材料，明确六位乘客下车选择之间的联合独立性，或取得可裁定的正式答案/勘误；此前保持 Q18 两问为 U/PENDING，不将独立模型条件值写作无条件答案。 |
 | 2007 | `gk-2007-regular-beijing-science` | `transcription_draft` | 1 | 维持 blocked；找到可逐页比对的独立同期题面或清晰版本核实 Q19 术语；核实前保留“半轴长”原文，不静默改成“长半轴长”，并将依赖图示尺寸得到的公式明确标作编者推导。 |
+| 2007 | `gk-2007-regular-shandong-science` | `complete` | 1 | 维持 blocked；取得可核查的官方原卷或同版勘误，核实①的负号与②的函数定义域后重新定案；未定案前原样保留试题，答案待核，不进入题库正文。 |
 | 2007 | `gk-2007-regular-shanghai-arts` | `planned` | 1 | 维持 blocked；取得可追溯的同版答案、解析或勘误以明确 Q21(3) 是否承接（1）的等边焦点条件；在此之前保留两种条件结果和 U/PENDING，不把特例写成一般答案。 |
 | 2007 | `gk-2007-regular-sichuan-arts` | `planned` | 4 | 维持 blocked；取得同版官方答案或勘误确认第 12 题正确选项的字面（应为 2√21/3）；在此之前保留原页四个选项与独立推导结论，不擅自改选项，也不把该题标作已解决。 |
 | 2007 | `gk-2007-regular-sichuan-science` | `planned` | 3 | 维持 blocked；取得同版答案、解析或勘误确认 (D) 是否应为 2√21/3；在此之前保留原页四个选项与独立推导结论，不擅自把 (D) 改成正解，也不把该题标作已完成。 |
 | 2007 | `gk-2007-zhejiang-arts` | `complete` | 1 | 维持 blocked；原页第 9 题 (A)、(B) 两选项逐字均印作 \|2b\|<\|a−2b\|（pdftotext 文字层与 400 dpi 放大两次核对，非渲染伪影）。在本题约定下该式恒成立、(C)(D) 所述 \|2a\|≷\|2a−b\| 不由题设确定，导致 (A)(B) 同真、无唯一正确项。按 U 保留、不擅改选项；取得同版题面或勘误确定 (A)(B) 哪项本意为真（另一项应为假命题）后改正并复核答案，再解除阻断。 |
 | 2008 | `gk-2008-anhui-arts` | `complete` | 1 | 维持 blocked；原页第 6 题 (C)、(D) 两选项逐字均印作 f⁻¹(x)=1−√(x−1)（x≥2）（pdftotext 文字层与 300 dpi 放大核对，非渲染伪影）。独立推导即此式，故 (C)(D) 同真、本题无唯一正确项。按 U 保留、不擅改选项；取得同版题面或勘误确定 (C)(D) 哪项本意为真后改正并复核，再解除阻断。 |
 | 2008 | `gk-2008-beijing-arts` | `planned` | 2 | 维持 blocked；取得同版官方勘误或更清晰原页，确认第 14 题是否应删除混入的植树题文字；确认后按官方字面重录该题并重跑 provenance 与逐页复核。在此之前照录固定源，只回答可判定的条件序号。 |
+| 2008 | `gk-2008-regular-national-1-arts` | `complete` | 2 | 维持 blocked；独立复核本卷第 11、12 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2008 | `gk-2008-regular-national-2-arts` | `planned` | 1 | 维持 blocked；取得同版官方答案或清晰勘误，确认是否隐含排除公差为零；在此之前保留两个合法值，并在解析中说明分支。 |
+| 2008 | `gk-2008-regular-national-2-science` | `complete` | 10 | 维持 blocked；独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2008 | `gk-2008-spring-shanghai` | `planned` | 2 | 维持 blocked；取得可追溯同版原件或可靠正式勘误，核定‘凹多面体’题面与印载答案符号的冲突；此前保留答案 U 与两种证据并列，不改题面、不将副本答案称官方答案，并保持整卷完成阻断。 |
 | 2009 | `gk-2009-beijing-arts` | `planned` | 1 | 维持 blocked；取得同版官方勘误或更清晰原页，确认第 14 题定义是否应有「且 k+1∉A」；确认后按官方字面重录并重跑该题 provenance 与逐页复核。在此之前照录原页，答案同时给出字面 0 与官方同题 6。 |
 | 2009 | `gk-2009-jiangsu` | `planned` | 3 | 维持 blocked；取得同版完整原页或官方勘误，确认第 19 题是否印有 3≤m_A≤12、5≤m_B≤20 的单价范围；确认后按补全的题面重解 (2)(3)，把该题答案由 U 改为实际取值，并重跑本题 provenance 与逐页复核。 |
 | 2009 | `gk-2009-liaoning-arts` | `planned` | 2 | 维持 blocked；取得同版官方勘误或更清晰原页，确认第 17 题第 (2) 问首字是「求」还是「若」；确认后按官方字面改写该句并重跑本题 provenance 与逐页复核。 |
 | 2009 | `gk-2009-nceq-science` | `complete` | 6 | 维持 blocked；取得同版官方勘误或官方答案，确认第 21 题第 (2) 问结论应为 β−α>6；确认后改正题面符号并重跑本题 provenance 与逐页复核。 |
 | 2009 | `gk-2009-regular-national-1-arts` | `planned` | 1 | 维持 blocked；取得同版官方勘误或其他可靠版本，确认第 12、13 题是否确为重复题；在此之前保留固定源字面与两个相同的独立计算结果。 |
+| 2009 | `gk-2009-regular-national-2-science` | `complete` | 6 | 维持 blocked；独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2009 | `gk-2009-shandong-arts` | `planned` | 2 | 维持 blocked；取得同版官方勘误或更清晰原页，确认第 17 题极值点是否应为 5π/6（或其它值）；确认后按官方字面重录该句并重跑本题 provenance 与逐页复核。 |
 | 2009 | `gk-2009-shandong-science` | `complete` | 1 | 维持 blocked；取得同版官方勘误或更清晰原页，确认第 17 题第 (2) 问的自变量是 C/3 还是 C/2、以及「C 为锐角」是否为衍文；确认后按官方字面改编并重跑本题 provenance 与逐页复核。 |
 | 2009 | `gk-2009-shanghai-arts` | `planned` | 1 | 维持 blocked；取得同版官方勘误或更清晰原页，确认丙的区间下限是否为 127；确认后按官方字面重录并重跑该题 provenance 与逐页复核。在此之前照录原页，答案记为乙并注明重叠。 |
 | 2009 | `gk-2009-shanghai-science` | `planned` | 1 | 维持 blocked；取得同版官方勘误或更清晰原页，确认丙的区间下限是否为 127；确认后按官方字面重录并重跑该题 provenance 与逐页复核。在此之前照录原页，答案记为乙并注明重叠。 |
 | 2009 | `gk-2009-sichuan-science` | `planned` | 2 | 维持 blocked；取得同版官方勘误或更清晰原页，确认第 11 题 (B) 是否为 288；确认后按官方字面重录该选项并重跑本题 provenance 与逐页复核。在此之前照录原页四个选项，第 11 题记 U。 |
 | 2009 | `gk-2009-spring-shanghai` | `planned` | 2 | 维持 blocked；取得可追溯的同版清晰题页或可靠正式勘误以核定 ∠A₁AC 条件，再重新求解并盲核；此前保留题面缺项、答案 U，并保持整卷完成阻断。 |
+| 2012 | `gk-2012-regular-national-outline-science` | `complete` | 2 | 维持 blocked；独立复核本卷第 8 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2013 | `gk-2013-regular-national-1-arts` | `planned` | 4 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
 | 2013 | `gk-2013-regular-national-1-science` | `planned` | 4 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
 | 2013 | `gk-2013-regular-national-2-arts` | `planned` | 3 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
 | 2013 | `gk-2013-regular-national-2-science` | `planned` | 3 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
+| 2014 | `gk-2014-regular-fujian-arts` | `complete` | 1 | 维持 blocked；独立复核本卷第 6 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。 |
 | 2014 | `gk-2014-regular-national-1-arts` | `planned` | 3 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
 | 2014 | `gk-2014-regular-national-1-science` | `planned` | 3 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
 | 2014 | `gk-2014-regular-national-2-arts` | `planned` | 3 | 维持 blocked；取得可审计的原卷作答规则页，明确第22–24题作答属性后复核并结案；当前保留题面全部24题，不猜必答或选答。 |
@@ -135,6 +145,7 @@
 | 2021 | `gk-2021-regular-national-b-science` | `planned` | 6 | 维持 blocked；取得该版官方答案、勘误或其他权威同版文本，确认第 23(2) 题省略量词是否为源卷原貌；在证据到位前保留题面原文，并将 a>−3/2 仅标作全称解释下的条件答案，同时注明存在解释对应全体实数。 |
 | 2021 | `gk-2021-spring-shanghai` | `planned` | 4 | 维持 blocked；核对本卷采用的等比数列定义或可追溯命题约定；取得证据前保留两种范围与U/PENDING。 |
 | 2022 | `gk-2022-regular-national-b-science` | `planned` | 6 | 维持 blocked；核实源题对 N 分支及 M、N 顺序的定义；补足条件后再确定选项。 |
+| 2025 | `gk-2025-beijing` | `complete` | 3 | 维持 blocked；独立复核本卷第 14、15 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。第 14 题须另对照原图核对实际渲染的拓扑和实虚线。 |
 | 2025 | `gk-2025-regular-national-1` | `legacy_unverified` | 7 | 维持 blocked；对官方原卷该处做正面定向核查后二选一：若官方为 sin²C，则补一条与 2024 新高考Ⅱ Q19 同规格的勘误裁决（来源页 + 旧/新题面 SHA-256 + 删改理由），本题转 passed；若官方与上游源印同为 sin C，则规范源 2025/2025_数学真题_试题.md 第 74 行须改回源印字面。在官方层面核实之前，两个方向都不得径自执行 |
 | 2026 | `gk-2026-regular-beijing-recall` | `planned` | 9 | 维持 blocked；取得可追溯至考试机构的完整同版正式卷或勘误，逐项裁定 Q10 选项；之前保留固定来源字面、条件性区间和 U/PENDING，不选定版本。 |
 | 2026 | `gk-2026-regular-national-1-recall` | `legacy_unverified` | 13 | 维持 blocked；需从上游之外获得教育部考试院发布的 2026 全国 1 卷官方正式卷，方可解除本身份问题；上游件页眉自陈回忆版（对照件 sha256 f6f8ed7cdab86bedd7b3d261b7066c97a9fe24e3ad71538d1d01e6ce03f3fcb1），绑定通道关闭——在取得官方正式卷之前，不得将本卷与任何上游 source 绑定，也不得据「与回忆版逐题一致」推断与正式卷一致 |

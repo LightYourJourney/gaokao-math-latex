@@ -26427,3 +26427,479 @@
   "type": "transcription-ambiguous"
 }
 ```
+
+## ISSUE-1570
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "固定来源 PDF 第 1 页（印面 397）既有核验照录①「m<2 或 m>6」。取 m=0，判别式 −12，①不成立，不能给含①的 D；②若 f(x)=0，分式没有定义。③取 α=π/4、β=−π/4，余弦相等但正切不同；④由集合包含关系成立。因此 A/B/C/D 均不能作为字面题面的无条件正确答案；无同版勘误可据。原 Q9 错引的 ISSUE-1458 属于重庆理的构建诊断。",
+  "fingerprint": "b190b2d90e923ace786f18984c3a28b042466e2a974697348bc8c862dc06a313",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2007-regular-shandong-science",
+  "question_id": "gk-2007-regular-shandong-science-q09",
+  "resume_action": "取得可核查的官方原卷或同版勘误，核实①的负号与②的函数定义域后重新定案；未定案前原样保留试题，答案待核，不进入题库正文。",
+  "source_id": "src-d43bf248683b681c3c19c3fea57269beff21bf43e07e70e2270e8c3f06da6979",
+  "status": "open",
+  "type": "answer-conflict"
+}
+```
+
+## ISSUE-1571
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 b51b6bd72d0c59fc472c3a6117245d76accc34f7576252b52a902bed9089a57b）：三角不等式的原解串为人员分配；两步由负角、正切平方小于 1 得 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "358b57573ec6e817016a40f04f105040ea673aa9182963e93b9900039e78929a",
+  "impact": "blocks_completion",
+  "paper_id": "gk-1999-regular-national-science",
+  "question_id": "gk-1999-regular-national-science-q11",
+  "resume_action": "独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-5129c42c66c33e0330ffd67024b0ac5fc5167dd4fa9b76597dfb86e8e91542e7",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1572
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 8c15b937e5cbd7653dd1fe7eb2e4cdaa2f500b5e62f9f2cdfd675cf2db334074）：三角不等式的原解串为人员分配；两步由负角、正切平方小于 1 得 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "ccf3ca3e616ed44057d7f88508b50ac78a908e2f39875bcb5b5a9e074d23156d",
+  "impact": "blocks_completion",
+  "paper_id": "gk-1999-regular-national-arts",
+  "question_id": "gk-1999-regular-national-arts-q11",
+  "resume_action": "独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-2a6d695a9010eb081aa23c3e34d36994d3c5ad1571206edfb5dc1c3e27c33a7a",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1573
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 4c27f10550cec0e9322b2302d1acb0396e2aaaa34477d74c26d3f4512f695a81）：展开反射后终点像为 (5,2)，由 (1,0) 出发的斜率 1/2，对应原图选项 C。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "73c1481b96a50a6fae0401b61f9b9d24bca99351af6dd5ddb4d72e2b63a6eb6c",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2003-regular-national-old-arts",
+  "question_id": "gk-2003-regular-national-old-arts-q11",
+  "resume_action": "独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-8029e29df29623f528ee2fa4af275a49872530b12c47faf25df544e38a5d0764",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1574
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 da763094f6147200405df8123fde6908b21217c5d98d661ea929fc686635b7dc）：用 b²=ac 和 c=2a 代入余弦定理得 3/4，对应原图 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "c745bf765554c70996e63d569da1fbeafae436f4ca9fbb4396d8b99ea74196e0",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2006-regular-national-1-arts",
+  "question_id": "gk-2006-regular-national-1-arts-q08",
+  "resume_action": "独立复核本卷第 8 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-79ad6318d9179a267b85e2ff189460a0e1260d375820014a6ff28b2166d6132d",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1575
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 e6660941e055ee9bc1f76481939d74e9680a5f583900965c0712c269cce332dc）：正三棱柱斜置情形的高为 sqrt(2/3)、AB1 长 sqrt(3)（边长取 1）；线面角正弦 sqrt(2)/3，对应 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "fd6bd47918825e97de3b6e03760bae042556df13bae20d6c18aad29e3e289540",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-1-arts",
+  "question_id": "gk-2008-regular-national-1-arts-q11",
+  "resume_action": "独立复核本卷第 11、12 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c7b18e92731c23b13a45b367a0a4d49f65ae00b9c95c3bc2e800b7656a181da0",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1576
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 e6660941e055ee9bc1f76481939d74e9680a5f583900965c0712c269cce332dc）：数三阶拉丁方，第一行 6 种、第二行 2 种、第三行唯一，共 12 种，对应 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "d693b9966694babb9fd72f31d70c00559bd89d68ad729431e85bbd3b4730ca3f",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-1-arts",
+  "question_id": "gk-2008-regular-national-1-arts-q12",
+  "resume_action": "独立复核本卷第 11、12 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c7b18e92731c23b13a45b367a0a4d49f65ae00b9c95c3bc2e800b7656a181da0",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1577
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：虚部为 b(3a²−b²) 且 b 非零，故 b²=3a²，选 A。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "a531998e65a9f96256d3d4a29248d89b53fa2dace47d51c68545e5662ee22628",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q02",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1578
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：令 t=ln x，−1<t<0 时 2t<t<t³，选 C。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "f505dcb4d1ca791471cf3fe81158bdfff4be83b77ca92c7af3ab16cefec6235b",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q04",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1579
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：20 男 10 女的三人样本减全男与全女，概率 20/29，选 D。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "1b1972eaedb8c8f1d5529709ee23fe96f54f3f1606dab1e344f66838af1bd944",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q06",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1580
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：取 t=根号 x 后 (1−t)^2(1−t²)^4 的 t² 项系数为 1−4=−3，选 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "3e2b6f7922b934264f3bedf244dfd2acdbcc2946f3ab8893ed0aa904380afef1",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q07",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1581
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：固定源印刷页 437 选项 C 为 (2,5)，D 为 (2,√5)，不含方括号；按源恢复，正确选项仍为 B。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "100e36f03afaf8a34b131d20ddc50f68e2fb15a137e9604893d1021ede061668",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q09",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1582
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：底边长取 2，AE、SD 的方向向量内积绝对值为 2，向量模长分别为 √3 与 2，选 C。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "dd0e0cd8118496d3ba4f402a216924ab60ff25f205049741b8a336a66be216e2",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q10",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1583
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：对称关系给斜率 3 或 −1/3，只有前者的底边线段包含原点，选 A。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "078c48fcd37586d5236257051e6d2884cbb2bb67efbbd36ec3fd21e0728d4a77",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q11",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1584
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：侧面为平行四边形是四棱柱定义的结果，非充分条件；改用底面两组对边分别平行、四条体对角线共点。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "aedc229bf7f0ead26bfd902283a0b375fa0421bc5a4acdb685e23a64133238b2",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q16",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1585
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 2 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：固定源印刷页 438 的 ED、DF 均为向量，恢复两枚箭头；给定线段相对位置下原数值结论不变。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "9c99936b2666c412c74ef0abb32112f08f0b10b89c03e6628e6a919ef695db5d",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q21",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1586
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 2 页（SHA-256 2ef333268eb067c8c84f11d4a9a5d528d140a8f84fdc65bf01e2dcee4b2a0b8d）：证明分 0≤x≤π 的辅助函数及 x≥π 的上界，补全 f(x)≤x/3 的充分性。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "c7c4fd9bb7e02e3a4d15aa4f484c176fb996350a28f36f38a79f200fca1d7a0b",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2008-regular-national-2-science",
+  "question_id": "gk-2008-regular-national-2-science-q22",
+  "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-0176740b76ccd590afa627caea2741691bf1c9b6bb1105c1acf619d207d4958f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1587
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2f97c083d0b7b7d146686f06f44fb2b7e04453a01aa2fd18016469a05057a5bf）：由 cot A=−12/5 且 0<A<π 得 cos A=−12/13，对应选项 D。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "5c4d030b3f6e37713502c34d4fb47bc0356e94247fb10e3201ae0f682e6476e4",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2009-regular-national-2-science",
+  "question_id": "gk-2009-regular-national-2-science-q03",
+  "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c67c9d5fa4334b77af6704bdd5481285a086273318d9f6e7dd228f39786ebf4f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1588
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2f97c083d0b7b7d146686f06f44fb2b7e04453a01aa2fd18016469a05057a5bf）：固定源印刷页 511 的 b、c 中真数为 √3、√2；恢复后 a>1>b>1/2>c，对应选项 A。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "e6b7662046098236a665b0d46ed6fa61ba5a5418b45f7f32f1d081d75a5d659b",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2009-regular-national-2-science",
+  "question_id": "gk-2009-regular-national-2-science-q07",
+  "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c67c9d5fa4334b77af6704bdd5481285a086273318d9f6e7dd228f39786ebf4f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1589
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2f97c083d0b7b7d146686f06f44fb2b7e04453a01aa2fd18016469a05057a5bf）：原解析误抄 Q9 的抛物线。由两根之和的平方除以根积为 −9/4 得 25c²=36a²，选 A。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "6ec96d418e25eac00036bc9fc4bc2c90832faec99eb00b1b3d264843e565ffe6",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2009-regular-national-2-science",
+  "question_id": "gk-2009-regular-national-2-science-q11",
+  "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c67c9d5fa4334b77af6704bdd5481285a086273318d9f6e7dd228f39786ebf4f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1590
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 2f97c083d0b7b7d146686f06f44fb2b7e04453a01aa2fd18016469a05057a5bf）：截面面积 7π/4 对应球半径平方 2，球面面积 8π；速查原值缺 π。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "2cd35bb0a65a49ac108ebef357bc7f1a626e709d4162952f38576165dc3e8073",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2009-regular-national-2-science",
+  "question_id": "gk-2009-regular-national-2-science-q15",
+  "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c67c9d5fa4334b77af6704bdd5481285a086273318d9f6e7dd228f39786ebf4f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1591
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 2 页（SHA-256 2f97c083d0b7b7d146686f06f44fb2b7e04453a01aa2fd18016469a05057a5bf）：固定源印刷页 512 的 ξ 统计男工。225 种等可能抽样中 ξ=0,1,2,3 的计数为 18,84,93,30，期望 8/5。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "0e26d8fe637ba3a730a1d8c1be21900990e88892e437fec937c10153647ca6f4",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2009-regular-national-2-science",
+  "question_id": "gk-2009-regular-national-2-science-q20",
+  "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c67c9d5fa4334b77af6704bdd5481285a086273318d9f6e7dd228f39786ebf4f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1592
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 2 页（SHA-256 2f97c083d0b7b7d146686f06f44fb2b7e04453a01aa2fd18016469a05057a5bf）：两个导数零点都须在 x>−1；用 a=1/2 的比较函数证明下界，移除原证明的断言跳步。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "3a518ec766a517b99e14414fb1ca4566ba9c973ba304aac0568f0844a746e519",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2009-regular-national-2-science",
+  "question_id": "gk-2009-regular-national-2-science-q22",
+  "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-c67c9d5fa4334b77af6704bdd5481285a086273318d9f6e7dd228f39786ebf4f",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1593
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 977d5ecc3b90904f7b2ba261a69e1a7fea6555ac99c635e360a0f697a3095f9e）：双曲线焦半径差为 2√2，两焦半径分别 4√2 和 2√2，余弦定理得 3/4，选 C。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "03ce59cb0f1eb37e34b6653e8b8f3061b8c62010afbf9018c96f8e6e7840090d",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2012-regular-national-outline-science",
+  "question_id": "gk-2012-regular-national-outline-science-q08",
+  "resume_action": "独立复核本卷第 8 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-7f0b0f1da8f8f1cd330807f110972306ef01c21820e35933f4df5d306d608929",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1594
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 7be2c0bc95a4bea933dbffdd56c350dc92230846d306275052bab4682e59ef09）：过圆心 (0,3) 且斜率为 1，直线为 x−y+3=0，对应选项 D。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "3b0d5abe5d7b39766ec6f20d26fd65b66553bb164bf231e22c7f61a346bab4d3",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2014-regular-fujian-arts",
+  "question_id": "gk-2014-regular-fujian-arts-q06",
+  "resume_action": "独立复核本卷第 6 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
+  "source_id": "src-d0001f6fd073f1131b457d44ff5a0bd97b0c93c010ba39ae84674b012d02e5c3",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1595
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 e116dd3e9d9c5af0cfc0515ad48996cdfb78f15750dbe8187fe5e63f85a1a894）：固定源印刷页 1211 图中底面凹角是 B；每半体由棱柱 24 加两个四面体 4+2，总体积 60；第二种截面法独立复算为 60。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "01a0ae2dd107b8d4978cfa598ed329db6cab0185fb241588448519a8835cce9b",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2025-beijing",
+  "question_id": "gk-2025-beijing-q14",
+  "resume_action": "独立复核本卷第 14、15 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。第 14 题须另对照原图核对实际渲染的拓扑和实虚线。",
+  "source_id": "src-8ec65fa4a0aa2416fe65637f11cf3e14f65744f203e3e1f42e5e297d859e9cca",
+  "status": "open",
+  "type": "answer-missing"
+}
+```
+
+## ISSUE-1596
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 e116dd3e9d9c5af0cfc0515ad48996cdfb78f15750dbe8187fe5e63f85a1a894）：固定源印刷页 1211 图中底面凹角是 B；每半体由棱柱 24 加两个四面体 4+2，总体积 60；第二种截面法独立复算为 60。已重绘但新图需独立检查实际渲染。",
+  "fingerprint": "d7505708f098808932df0b0ba2651cc76f94c043d43df78159215fb809597f29",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2025-beijing",
+  "question_id": "gk-2025-beijing-q14",
+  "resume_action": "独立复核本卷第 14、15 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。第 14 题须另对照原图核对实际渲染的拓扑和实虚线。",
+  "source_id": "src-8ec65fa4a0aa2416fe65637f11cf3e14f65744f203e3e1f42e5e297d859e9cca",
+  "status": "open",
+  "type": "transcription-ambiguous"
+}
+```
+
+## ISSUE-1597
+
+```json
+{
+  "affected_paper_ids": [],
+  "current_evidence": "2026-12-15 固定源 PDF 第 1 页（SHA-256 e116dd3e9d9c5af0cfc0515ad48996cdfb78f15750dbe8187fe5e63f85a1a894）：④ 令 x=0 即得到 0=1，故仅 ②③；原答案错含 ④。规范稿已修正；U 指独立复核证据未签署，并非没有暂定结论。",
+  "fingerprint": "0f6df5cfb85c915ff68f5d0bc266d8eb4d789ed28016317f1bbf80e268f1b614",
+  "impact": "blocks_completion",
+  "paper_id": "gk-2025-beijing",
+  "question_id": "gk-2025-beijing-q15",
+  "resume_action": "独立复核本卷第 14、15 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。第 14 题须另对照原图核对实际渲染的拓扑和实虚线。",
+  "source_id": "src-8ec65fa4a0aa2416fe65637f11cf3e14f65744f203e3e1f42e5e297d859e9cca",
+  "status": "open",
+  "type": "answer-missing"
+}
+```

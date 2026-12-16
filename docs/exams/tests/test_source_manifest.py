@@ -1453,6 +1453,85 @@ class MaterializationTests(unittest.TestCase):
             self.assertEqual((status.st_dev, status.st_ino), replacement_identity[0])
             self.assertEqual(target.read_bytes(), value)
 
+    @unittest.skipUnless(Path("/proc/self/fd").is_dir(), "requires /proc file descriptor enumeration")
+    def test_materialization_pins_own_inode_through_state_update_and_releases_it(self):
+        def descriptors_for(identity):
+            found = set()
+            for entry in Path("/proc/self/fd").iterdir():
+                try:
+                    status = os.fstat(int(entry.name))
+                except OSError:  # /proc enumeration may include its own now-closed fd.
+                    continue
+                if (status.st_dev, status.st_ino) == identity:
+                    found.add(int(entry.name))
+            return found
+
+        value = b"%PDF-ownership\n"
+        for fail in (True, False):
+            with self.subTest(fail=fail), tempfile.TemporaryDirectory() as tmp:
+                source = source_fixture(value)
+                repo, manifest_path, issues_path = init_state_repository(tmp, source)
+                upstream = Path(tmp) / "upstream"
+                subprocess.run(["git", "init", "-q", str(upstream)], check=True)
+                subprocess.run(
+                    ["git", "-C", str(upstream), "hash-object", "-w", "--stdin"],
+                    input=value, stdout=subprocess.PIPE, check=True,
+                )
+                target = upstream / source["upstream_path"]
+                identity = ()
+                during_transaction = set()
+
+                def factory(root):
+                    def hook(event, unused_path):
+                        nonlocal identity, during_transaction
+                        if event != "staged_durable":
+                            return
+                        status = target.stat()
+                        identity = (status.st_dev, status.st_ino)
+                        during_transaction = descriptors_for(identity)
+                        if fail:
+                            raise InjectedTransactionFailure("ownership check")
+                    return RealTransaction(root, event_hook=hook)
+
+                args = [
+                    "materialize", "--repo", str(upstream),
+                    "--manifest", str(manifest_path), "--issues", str(issues_path),
+                    "--source", source["source_id"], "--jobs", "1",
+                    "--deadline-seconds", "30", "--pdfinfo", str(write_pdfinfo(tmp)),
+                ]
+                with mock.patch("source_manifest.Transaction", side_effect=factory), \
+                        mock.patch("source_manifest.probe_transports", return_value={"ok": True}):
+                    if fail:
+                        with self.assertRaisesRegex(InjectedTransactionFailure, "ownership check"):
+                            main(args)
+                    else:
+                        self.assertEqual(main(args), 0)
+
+                self.assertTrue(during_transaction, "installed inode was not pinned during the transaction")
+                self.assertEqual(descriptors_for(identity), set(), "installed inode's descriptor leaked")
+                self.assertEqual(target.exists(), not fail)
+
+    def test_rollback_rechecks_target_identity_after_hashing(self):
+        value = b"%PDF-same-bytes\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "target.pdf"
+            replacement = Path(tmp) / "replacement.pdf"
+            target.write_bytes(value)
+            replacement.write_bytes(value)
+            original_stat = target.stat()
+
+            def inspect_and_replace(path, oid):
+                self.assertEqual(inspect_existing(path, oid), "matching")
+                replacement.replace(path)
+                return "matching"
+
+            with mock.patch("source_manifest.inspect_existing", side_effect=inspect_and_replace):
+                source_manifest_module._restore_new_target(
+                    target, git_blob_oid(value), (original_stat.st_dev, original_stat.st_ino)
+                )
+            self.assertTrue(target.is_file())
+            self.assertEqual(target.read_bytes(), value)
+
     def test_state_cas_failure_restores_new_target_and_propagates(self):
         value = b"%PDF-cas\n"
         artifact = artifact_fixture(value)

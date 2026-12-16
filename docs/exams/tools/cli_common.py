@@ -90,6 +90,16 @@ def git_lines(root: Path, arguments: Sequence[str]) -> List[str]:
     return [item.decode("utf-8") for item in raw.split(b"\0") if item]
 
 
+def git_worktree_path(root: Path, relative: str) -> str:
+    """把已知兼容别名映射到 Git 的实体路径，不跟随任意符号链接。"""
+    alias = "math-gaokao-latex"
+    if relative.startswith(alias + "/"):
+        link = Path(root) / alias
+        if link.is_symlink() and os.readlink(link) == "docs/exams":
+            return "docs/exams/" + relative[len(alias) + 1:]
+    return relative
+
+
 def read_pathspec(path: Path, error_type: ErrorType) -> List[str]:
     """读 NUL 分隔的 pathspec 文件；每条都必须是安全的仓库相对路径。
 
@@ -127,7 +137,7 @@ def check_staged(root: Path, scope: Sequence[str]) -> List[str]:
     **只此一份**：`solution_sources.py` 与 `build_projects.py` 曾各存一份逐字副本，
     那意味着修了一处、另一处照旧，而没有任何测试会发现只改了一处。
     """
-    scoped = set(scope)
+    scoped = {git_worktree_path(root, relative) for relative in scope}
     staged = set(git_lines(root, ["diff", "--cached", "--name-only", "-z", "HEAD", "--"]))
     unstaged = set(git_lines(root, ["diff", "--name-only", "-z", "--"]))
     untracked = set(git_lines(root, ["ls-files", "--others", "--exclude-standard", "-z"]))

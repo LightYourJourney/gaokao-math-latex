@@ -49,12 +49,14 @@ class QuestionIRExportTests(unittest.TestCase):
             questions_path = copy_root / "2017/2017_数学真题_理_试题.md"
             questions_path.parent.mkdir(parents=True)
             shutil.copy2(ROOT / "source-manifest.json", project)
+            shutil.copy2(ROOT / "missing-issues.md", project)
+            shutil.copy2(repo / "2017/2017_数学真题_理_答案要点.md", questions_path.parent)
             shutil.copy2(ROOT / "2017_全国Ⅰ卷_理科/provenance.json", project / "2017_全国Ⅰ卷_理科")
             shutil.copy2(repo / "2017/2017_数学真题_理_试题.md", questions_path)
             questions_text = questions_path.read_text(encoding="utf-8")
             questions_path.write_text(questions_text.replace("$A=", "$AA=", 1), encoding="utf-8")
 
-            with self.assertRaisesRegex(QuestionIRExportError, "题面哈希与 provenance 不一致"):
+            with self.assertRaisesRegex(QuestionIRExportError, "题面哈希已变化"):
                 build_question_ir(copy_root, PAPER_ID)
 
     def test_export_rejects_unknown_paper_id(self):

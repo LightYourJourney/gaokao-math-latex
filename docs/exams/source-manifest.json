@@ -643,7 +643,7 @@
       "paper_ids": [
         "gk-1999-regular-national-science"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b73",
@@ -651,7 +651,7 @@
       "paper_ids": [
         "gk-1999-regular-national-arts"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b74",
@@ -811,7 +811,7 @@
         "gk-2003-regular-national-old-arts",
         "gk-2003-regular-national-old-science"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b93",
@@ -844,7 +844,7 @@
         "gk-2006-regular-national-2-arts",
         "gk-2006-regular-national-2-science"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b96",
@@ -866,7 +866,7 @@
         "gk-2008-regular-national-2-arts",
         "gk-2008-regular-national-2-science"
       ],
-      "status": "closed_with_blockers"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b98",
@@ -877,7 +877,7 @@
         "gk-2009-regular-national-2-arts",
         "gk-2009-regular-national-2-science"
       ],
-      "status": "closed_with_blockers"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b99",
@@ -912,7 +912,7 @@
         "gk-2012-regular-national-new-arts",
         "gk-2012-regular-national-new-science"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase2-b02",
@@ -2735,11 +2735,13 @@
     },
     {
       "batch_id": "phase5-b07",
-      "issues": [],
+      "issues": [
+        "ISSUE-1570"
+      ],
       "paper_ids": [
         "gk-2007-regular-shandong-science"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase5-b08",
@@ -4755,7 +4757,7 @@
       "paper_ids": [
         "gk-2014-regular-fujian-arts"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase8-b42",
@@ -5003,7 +5005,7 @@
       "paper_ids": [
         "gk-2025-beijing"
       ],
-      "status": "closed"
+      "status": "provenance_verified"
     },
     {
       "batch_id": "phase8-b73",
@@ -5117,7 +5119,7 @@
     },
     "total_sources": 775
   },
-  "last_transaction_id": "071900a0-5bb2-4160-a55d-4af878defd3c",
+  "last_transaction_id": "bb1c710b-7e3d-43e5-a109-0db1c8472d8e",
   "papers": [
     {
       "blocked_from": null,
@@ -13518,7 +13520,7 @@
       "year": 1998
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -13560,15 +13562,17 @@
         "track": "理科",
         "variant": "全国理科"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1571"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-1999-regular-national-science",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "1999_全国卷_理科",
       "question_count": 25,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "1999/1999_数学真题_全国理_答案要点.md",
         "combined_rendered": "1999/1999_数学真题_全国理_含解析.md",
@@ -13583,7 +13587,7 @@
       "year": 1999
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -13625,15 +13629,17 @@
         "track": "文科",
         "variant": "全国文科"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1572"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-1999-regular-national-arts",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "1999_全国卷_文科",
       "question_count": 24,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "1999/1999_数学真题_全国文_答案要点.md",
         "combined_rendered": "1999/1999_数学真题_全国文_含解析.md",
@@ -15354,7 +15360,7 @@
       "year": 2003
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -15407,15 +15413,17 @@
         "track": "文科",
         "variant": "全国旧课程文"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1573"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2003-regular-national-old-arts",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2003_全国旧课程卷_文科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 11 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2003/2003_数学真题_全国旧课程文_答案要点.md",
         "combined_rendered": "2003/2003_数学真题_全国旧课程文_含解析.md",
@@ -16023,7 +16031,7 @@
       "year": 2005
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -16060,15 +16068,17 @@
         "track": "文科",
         "variant": "全国1文"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1574"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2006-regular-national-1-arts",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2006_全国Ⅰ卷_文科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 8 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2006/2006_数学真题_全国1文_答案要点.md",
         "combined_rendered": "2006/2006_数学真题_全国1文_含解析.md",
@@ -16538,7 +16548,7 @@
       "year": 2007
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -16579,15 +16589,18 @@
         "track": "文科",
         "variant": "全国1文"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1575",
+        "ISSUE-1576"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2008-regular-national-1-arts",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2008_全国Ⅰ卷_文科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 11、12 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2008/2008_数学真题_全国1文_答案要点.md",
         "combined_rendered": "2008/2008_数学真题_全国1文_含解析.md",
@@ -16732,7 +16745,7 @@
       "year": 2008
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -16769,15 +16782,26 @@
         "track": "理科",
         "variant": "全国2理"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1577",
+        "ISSUE-1578",
+        "ISSUE-1579",
+        "ISSUE-1580",
+        "ISSUE-1581",
+        "ISSUE-1582",
+        "ISSUE-1583",
+        "ISSUE-1584",
+        "ISSUE-1585",
+        "ISSUE-1586"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2008-regular-national-2-science",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2008_全国Ⅱ卷_理科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 2、4、6、7、9、10、11、16、21、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2008/2008_数学真题_全国2理_答案要点.md",
         "combined_rendered": "2008/2008_数学真题_全国2理_含解析.md",
@@ -16992,7 +17016,7 @@
       "year": 2009
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -17033,15 +17057,22 @@
         "track": "理科",
         "variant": "全国2理"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1587",
+        "ISSUE-1588",
+        "ISSUE-1589",
+        "ISSUE-1590",
+        "ISSUE-1591",
+        "ISSUE-1592"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2009-regular-national-2-science",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2009_全国Ⅱ卷_理科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 3、7、11、15、20、22 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2009/2009_数学真题_全国2理_答案要点.md",
         "combined_rendered": "2009/2009_数学真题_全国2理_含解析.md",
@@ -17798,7 +17829,7 @@
       "year": 2012
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -17836,16 +17867,17 @@
         "variant": "全国大纲理"
       },
       "issue_ids": [
-        "ISSUE-0850"
+        "ISSUE-0850",
+        "ISSUE-1593"
       ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2012-regular-national-outline-science",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2012_全国大纲卷_理科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 8 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2012/2012_数学真题_全国大纲理_答案要点.md",
         "combined_rendered": "2012/2012_数学真题_全国大纲理_含解析.md",
@@ -36798,7 +36830,7 @@
       "year": 2007
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -36848,15 +36880,17 @@
         "track": "理科",
         "variant": "山东理科"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1570"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2007-regular-shandong-science",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2007_山东卷_理科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "取得可核查的官方原卷或同版勘误，核实①的负号与②的函数定义域后重新定案；未定案前原样保留试题，答案待核，不进入题库正文。",
       "source_files": {
         "answer_key": "2007/2007_数学真题_山东理_答案要点.md",
         "combined_rendered": "2007/2007_数学真题_山东理_含解析.md",
@@ -54784,7 +54818,7 @@
       "year": 2014
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -54834,15 +54868,17 @@
         "track": "文科",
         "variant": "福建文科 2014"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1594"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2014-regular-fujian-arts",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2014_福建卷_文科",
       "question_count": 22,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 6 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。",
       "source_files": {
         "answer_key": "2012/2014_数学真题_福建文_答案要点.md",
         "combined_rendered": "2012/2014_数学真题_福建文_含解析.md",
@@ -56924,7 +56960,7 @@
       "year": 2024
     },
     {
-      "blocked_from": null,
+      "blocked_from": "complete",
       "figure_files": [
         {
           "expected_occurrences": 2,
@@ -56962,15 +56998,19 @@
         "track": "不分文理",
         "variant": "北京卷"
       },
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1595",
+        "ISSUE-1596",
+        "ISSUE-1597"
+      ],
       "last_verified_hash": null,
       "legacy_ids": [],
       "legacy_source_files": [],
       "paper_id": "gk-2025-beijing",
-      "production_state": "complete",
+      "production_state": "blocked",
       "project_dir": "2025_北京卷",
       "question_count": 21,
-      "resume_action": null,
+      "resume_action": "独立复核本卷第 14、15 题的修订与固定原页，登记可复算证据后按新输入重建并重审四版；不可沿用旧签名。第 14 题须另对照原图核对实际渲染的拓扑和实虚线。",
       "source_files": {
         "answer_key": "2025/2025_数学真题_北京_答案要点.md",
         "combined_rendered": "2025/2025_数学真题_北京_含解析.md",
@@ -57938,7 +57978,7 @@
       "year": 2014
     }
   ],
-  "revision": 15045,
+  "revision": 15047,
   "schema_version": 1,
   "sources": [
     {
@@ -68853,7 +68893,7 @@
         "size_bytes": 550524
       },
       "exam_type": "regular",
-      "git_blob_oid": "48839f75efbc4cb09f96524c31638c732411346c",
+      "git_blob_oid": "be265ea97b98a1cb28f28f7761c1fe965e3f6601",
       "issue_ids": [],
       "paper_id": "gk-2010-tianjin-arts",
       "paper_relation": "canonical",
@@ -68862,6 +68902,13 @@
       "source_id": "src-70e91cde2c185ebe92ffcf383f7b72ebd13279e14753a10eb33b48bda17615ac",
       "source_state": "ready",
       "track": null,
+      "upstream_override": {
+        "base_sha256": "1210823b6018020b1915f17ba0ebf3d74ea26f62471c180d0283a48a66599462",
+        "base_size_bytes": 519846,
+        "commit": "8e715a8248b82886271c169c56206cda5fdcebef",
+        "git_blob_oid": "48839f75efbc4cb09f96524c31638c732411346c",
+        "issue_id": "ISSUE-1523"
+      },
       "upstream_path": "普通高考/2010/2010天津文.pdf",
       "year": 2010
     },

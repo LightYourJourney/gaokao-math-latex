@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Mapping, Optional, Sequence
 
 from cli_common import repository_root
-from manifest import file_sha256, load_manifest
+from manifest import effective_source_commit, effective_source_oid, file_sha256, load_manifest
 from transaction import RepoLock, Transaction
 
 
@@ -42,6 +42,11 @@ CSV_FIELDS = [
     "batch_ids",
     "issue_ids",
     "status_note",
+    "inventory_commit",
+    "inventory_git_blob_oid",
+    "effective_commit",
+    "effective_git_blob_oid",
+    "override_issue_id",
 ]
 
 
@@ -84,6 +89,8 @@ def _row(manifest: Mapping[str, Any], source: Mapping[str, Any]) -> Dict[str, st
         if production_state == "blocked":
             status_note = str(paper.get("resume_action") or "存在未解决阻塞项")
 
+    base_commit = manifest.get("upstream", {}).get("commit")
+    override = source.get("upstream_override") or {}
     values = {
         "record_type": "source",
         "source_id": str(source.get("source_id") or ""),
@@ -100,6 +107,11 @@ def _row(manifest: Mapping[str, Any], source: Mapping[str, Any]) -> Dict[str, st
         "batch_ids": _batch_ids(manifest, paper_id),
         "issue_ids": _issue_ids(source, paper),
         "status_note": status_note,
+        "inventory_commit": str(base_commit or ""),
+        "inventory_git_blob_oid": str(source.get("git_blob_oid") or ""),
+        "effective_commit": str(effective_source_commit(source, base_commit) or ""),
+        "effective_git_blob_oid": str(effective_source_oid(source) or ""),
+        "override_issue_id": str(override.get("issue_id") or ""),
     }
     return values
 

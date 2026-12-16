@@ -59,3 +59,16 @@
 % 罗马数字Ⅰ-Ⅻ（U+2160）与圈号①②③（U+2460）划入 CJK 字符类，
 % 用中文字体渲染——西文字体 Latin Modern 缺这些字形，否则整段静默丢字
 \xeCJKDeclareCharClass{CJK}{"2160 -> "217F, "2460 -> "24FF}
+
+% ctex 按系统选择中文字库：例如 Linux Fandol 缺 ⅰ、ⅱ、⑪。只在原字库无字形时
+% 启用仓库内的小型符号回退字库，不替换正文字体/数学字体，也不改规范转录的码位。
+% 相对本文件解析字体目录，使独立样稿也可从其他工作目录 \input 这份宏。
+\edef\gksymbolfontdir{\CurrentFilePathUsed}
+\ifx\gksymbolfontdir\empty\def\gksymbolfontdir{.}\fi
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfallbackfamilyfont{\CJKrmdefault}[
+  Path=\gksymbolfontdir/fonts/,
+  BoldFont=GaokaoArchiveSymbols-Bold.otf,
+  ItalicFont=GaokaoArchiveSymbols-Regular.otf,
+  BoldItalicFont=GaokaoArchiveSymbols-Bold.otf
+]{GaokaoArchiveSymbols-Regular.otf}

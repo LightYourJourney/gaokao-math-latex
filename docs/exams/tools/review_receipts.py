@@ -1684,14 +1684,9 @@ def check_batch(
     manifest_path = Path(manifest_path).resolve()
     root = cli_common.repository_root(manifest_path.parent)
     _require_canonical(root, manifest_path, MANIFEST_TARGET, "--manifest")
-    _require_canonical(root, Path(issues_path), ISSUES_TARGET, "--issues")
+    issues_path = _require_canonical(root, Path(issues_path), ISSUES_TARGET, "--issues")
     manifest = load_manifest(manifest_path)
     batch = _batch(manifest, batch_id)
-
-    problems: List[str] = []
-    visual_failed = False
-    builds: Dict[str, Dict[str, Any]] = {}
-    reviews: Dict[str, Dict[str, Any]] = {}
     try:
         chain = toolchain or build_projects.resolve_toolchain(search_path=search_path)
     except build_projects.BuildError as error:
@@ -1700,7 +1695,30 @@ def check_batch(
             "papers": list(batch["paper_ids"]),
             "problems": [f"工具链不可用：{error}"],
         }
-    visual = visual_fingerprint(chain)
+    return _check_batch(
+        root, manifest, issues_path, batch, chain, visual_fingerprint(chain),
+        require_current_build, facts_loader, digest=build_projects.verification_digester(),
+    )
+
+
+def _check_batch(
+    root: Path,
+    manifest: Mapping[str, Any],
+    issues_path: Path,
+    batch: Mapping[str, Any],
+    chain: Mapping[str, Any],
+    visual: Mapping[str, Any],
+    require_current_build: bool,
+    facts_loader: Optional[Callable[..., Mapping[str, Mapping[str, Any]]]],
+    *,
+    digest: Callable[[Path], str],
+    records: Optional[Sequence[Mapping[str, Any]]] = None,
+) -> Dict[str, Any]:
+    batch_id = batch["batch_id"]
+    problems: List[str] = []
+    visual_failed = False
+    builds: Dict[str, Dict[str, Any]] = {}
+    reviews: Dict[str, Dict[str, Any]] = {}
 
     for paper_id in batch["paper_ids"]:
         paper = _paper(manifest, paper_id)
@@ -1710,13 +1728,13 @@ def check_batch(
             problems.append(f"{paper_id}: 缺 build 回执")
             continue
         try:
-            build = build_projects.load_receipt(build_path)
+            build = build_projects.load_receipt(build_path, expected_paper_id=paper_id)
         except build_projects.BuildError as error:
             problems.append(f"{paper_id}: {error}")
             continue
         if require_current_build:
             current, reasons = build_projects.receipt_currency(
-                root, manifest, build, toolchain=chain
+                root, manifest, build, toolchain=chain, digest=digest
             )
             if not current:
                 problems.append(
@@ -1728,6 +1746,8 @@ def check_batch(
             continue
         try:
             review = load_review(review_path)
+            if review["paper_id"] != paper_id or review["batch_id"] != batch_id:
+                raise ReviewError("review 回执的卷或批次身份不符")
         except ReviewError as error:
             problems.append(f"{paper_id}: {error}")
             continue
@@ -1769,10 +1789,19 @@ def check_batch(
     if not problems:
         try:
             paper_ids = list(batch["paper_ids"])
-            records = issues_module.load_issues(Path(issues_path))
-            loaded = _loaded_facts(
-                root, manifest, paper_ids, Path(issues_path), facts_loader
-            )
+            if records is None:
+                records = issues_module.load_issues(issues_path)
+            if facts_loader is None:
+                # 本函数正是该报告的验证器，不能让 provenance 再递归查同一份报告。
+                import provenance
+
+                loaded = provenance.load_provenance_facts(
+                    root, manifest, paper_ids, issue_records=records,
+                    review_state=lambda _root, _manifest, p: (reviews[p]["status"], "current"),
+                    batch_report_valid=lambda *_: False,
+                )
+            else:
+                loaded = _loaded_facts(root, manifest, paper_ids, issues_path, facts_loader)
             facts = build_projects.assemble_facts(
                 root, manifest, paper_ids, loaded, builds,
                 issue_records=records, toolchain=chain,
@@ -1824,23 +1853,38 @@ def check_all(
     toolchain: Optional[Mapping[str, Any]] = None,
     search_path: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """只读：逐批次跑 `check_batch()`，汇总成一个退出码。"""
-    manifest = load_manifest(Path(manifest_path).resolve())
+    """只读：复用一次解析的 manifest、问题清单、工具链与文件哈希探针。"""
+    manifest_path = Path(manifest_path).resolve()
+    root = cli_common.repository_root(manifest_path.parent)
+    _require_canonical(root, manifest_path, MANIFEST_TARGET, "--manifest")
+    issues_path = _require_canonical(root, Path(issues_path), ISSUES_TARGET, "--issues")
+    manifest = load_manifest(manifest_path)
+    records = issues_module.load_issues(issues_path)
+    batch_ids = [batch["batch_id"] for batch in manifest["batches"]]
+    try:
+        chain = toolchain or build_projects.resolve_toolchain(search_path=search_path)
+    except build_projects.BuildError as error:
+        return {
+            "code": "INVALID_OR_STALE",
+            "batches": dict.fromkeys(batch_ids, "INVALID_OR_STALE"),
+            "problems": [f"工具链不可用：{error}"],
+        }
+    visual = visual_fingerprint(chain)
+    digest = build_projects.verification_digester()
     problems: List[str] = []
     codes: List[str] = []
     batches: Dict[str, str] = {}
     for batch in manifest.get("batches", []):
-        report = check_batch(
-            manifest_path, issues_path, batch["batch_id"],
-            toolchain=toolchain, search_path=search_path,
-            require_current_build=require_current_build,
+        report = _check_batch(
+            root, manifest, issues_path, batch, chain, visual,
+            require_current_build, None, digest=digest, records=records,
         )
         batches[batch["batch_id"]] = report["code"]
         codes.append(report["code"])
         problems.extend(
             "%s %s" % (batch["batch_id"], item) for item in report["problems"]
         )
-    if all(item == "FINALIZED" for item in codes):
+    if codes and all(item == "FINALIZED" for item in codes):
         code = "FINALIZED"
     elif "VISUAL_FAILED" in codes and "INVALID_OR_STALE" not in codes:
         code = "VISUAL_FAILED"
@@ -1941,9 +1985,9 @@ def finalize_batch_checked(
         return report
 
     manifest = load_manifest(manifest_path)
-    scope = list(batch_review_paths(
+    scope = [cli_common.git_worktree_path(root, item) for item in batch_review_paths(
         manifest, batch_id, include_state=True, report=True
-    ))
+    )]
     _git(root, ["add", "--"] + scope)
     committed = False
     try:
@@ -2038,7 +2082,8 @@ def _output_paths_command(arguments: argparse.Namespace) -> int:
         include_state=arguments.include_state,
         report=arguments.report is not None,
     )
-    sys.stdout.buffer.write(b"".join(item.encode("utf-8") + b"\0" for item in paths))
+    git_paths = (cli_common.git_worktree_path(root, item) for item in paths)
+    sys.stdout.buffer.write(b"".join(item.encode("utf-8") + b"\0" for item in git_paths))
     sys.stdout.buffer.flush()
     return EXIT_FINALIZED
 

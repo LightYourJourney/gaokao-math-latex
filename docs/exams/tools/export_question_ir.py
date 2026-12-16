@@ -10,7 +10,9 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from provenance import question_text_digests
+from issues import blocks_completion, load_issues
+from manifest import effective_source_commit, effective_source_oid
+from provenance import ProvenanceError, validate_provenance
 from solution_sources import SolutionSourceError, parse_question_blocks
 
 
@@ -47,7 +49,9 @@ def _inside(root: Path, relative: str) -> Path:
     return candidate
 
 
-def build_question_ir(repo_root: Path, paper_id: str) -> Dict[str, Any]:
+def build_question_ir(
+    repo_root: Path, paper_id: str, *, require_complete: bool = False
+) -> Dict[str, Any]:
     """Build IR from existing canonical Markdown and per-question provenance.
 
     The exporter intentionally does not infer stem/options/equations or official
@@ -71,51 +75,49 @@ def build_question_ir(repo_root: Path, paper_id: str) -> Dict[str, Any]:
     if not isinstance(pdf_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", pdf_sha256):
         raise QuestionIRExportError(f"来源记录缺少有效 PDF SHA-256：{paper_id}")
 
+    production_state = paper.get("production_state")
+    if require_complete and production_state != "complete":
+        raise QuestionIRExportError(f"卷状态为 {production_state}，不能导出 complete 视图：{paper_id}")
+
     source_files = paper.get("source_files", {})
-    if not isinstance(source_files.get("questions"), str) or not isinstance(paper.get("project_dir"), str):
-        raise QuestionIRExportError(f"试卷缺少规范题面路径或项目目录：{paper_id}")
+    if (
+        not isinstance(source_files.get("questions"), str)
+        or not isinstance(source_files.get("answer_key"), str)
+        or not isinstance(paper.get("project_dir"), str)
+    ):
+        raise QuestionIRExportError(f"试卷缺少规范题面、答案要点路径或项目目录：{paper_id}")
     question_path = _inside(repo_root, source_files.get("questions", ""))
+    _inside(repo_root, source_files["answer_key"])
     provenance_path = _inside(project_root, f"{paper.get('project_dir', '')}/provenance.json")
     questions_text = question_path.read_text(encoding="utf-8")
     provenance = _read_json(provenance_path)
-    if provenance.get("paper_id") != paper_id:
-        raise QuestionIRExportError(f"provenance paper_id 与清单不一致：{paper_id}")
-    if len(provenance.get("questions", [])) != paper.get("question_count"):
-        raise QuestionIRExportError(f"provenance 题数与 manifest 不一致：{paper_id}")
-
     try:
+        ledger = load_issues(project_root / "missing-issues.md")
+        validate_provenance(
+            provenance, manifest, repo_root, expected_paper_id=paper_id,
+            issue_records={item["issue_id"]: item for item in ledger},
+        )
         blocks = parse_question_blocks(questions_text)
-        digests = question_text_digests(questions_text)
-    except SolutionSourceError as error:
-        raise QuestionIRExportError(f"规范题面无法解析：{error}") from error
+    except (ProvenanceError, SolutionSourceError, ValueError) as error:
+        raise QuestionIRExportError(f"无法核对规范题面与逐题证据：{error}") from error
     if len(blocks) != paper.get("question_count"):
         raise QuestionIRExportError(f"题面题数与 manifest 不一致：{paper_id}")
-
-    evidence_by_number: Dict[int, Dict[str, Any]] = {}
-    for row in provenance["questions"]:
-        number = row.get("printed_number")
-        if not isinstance(number, int) or number in evidence_by_number:
-            raise QuestionIRExportError(f"provenance 题号缺失或重复：{number!r}")
-        evidence_by_number[number] = row
-    if set(evidence_by_number) != {block.number for block in blocks}:
-        raise QuestionIRExportError(f"题面题号与 provenance 不一致：{paper_id}")
+    blockers = sorted(item["issue_id"] for item in ledger if blocks_completion(item, paper_id))
+    if require_complete and (
+        blockers or any(
+            row["answer_evidence"]["grade"] == "U"
+            or row["conflict_status"] == "unresolved"
+            or row["transcription_review"]["result"] != "passed"
+            for row in provenance["questions"]
+        )
+    ):
+        raise QuestionIRExportError(
+            f"题目证据未达到 complete：{paper_id}（阻塞问题：{', '.join(blockers) or '见逐题证据'}）"
+        )
 
     questions = []
-    question_ids = set()
-    for block in blocks:
-        row = evidence_by_number[block.number]
-        expected_digest = row.get("question_text_sha256")
-        if digests.get(block.number) != expected_digest:
-            raise QuestionIRExportError(f"第 {block.number} 题题面哈希与 provenance 不一致")
-        if row.get("source_sha256") != pdf_sha256:
-            raise QuestionIRExportError(f"第 {block.number} 题来源 PDF 哈希与 manifest 不一致")
-        if row.get("source_ref", {}).get("source_id") != source["source_id"]:
-            raise QuestionIRExportError(f"第 {block.number} 题 source_id 与 manifest 不一致")
-        if not row.get("question_id"):
-            raise QuestionIRExportError(f"第 {block.number} 题缺少稳定 question_id")
-        if row["question_id"] in question_ids:
-            raise QuestionIRExportError(f"question_id 重复：{row['question_id']}")
-        question_ids.add(row["question_id"])
+    for block, row in zip(blocks, provenance["questions"]):
+        expected_digest = row["question_text_sha256"]
 
         content_markdown = f"{block.title}\n\n{block.body}".strip()
         answer_evidence = row.get("answer_evidence")
@@ -145,6 +147,8 @@ def build_question_ir(repo_root: Path, paper_id: str) -> Dict[str, Any]:
             "review_status": (
                 row.get("transcription_review", {}).get("result", "not-reviewed")
             ),
+            "conflict_status": row["conflict_status"],
+            "issue_ids": row["issue_ids"],
             "extraction_status": "canonical-markdown-transcription",
             "ocr_engine": None,
             "ocr_model_version": None,
@@ -154,6 +158,8 @@ def build_question_ir(repo_root: Path, paper_id: str) -> Dict[str, Any]:
         "schema_version": 1,
         "ir_kind": "gaokao-question-set",
         "paper_id": paper_id,
+        "production_state": production_state,
+        "blocking_issue_ids": blockers,
         "exam": {
             "title": paper.get("title"),
             "year": paper.get("year"),
@@ -163,6 +169,10 @@ def build_question_ir(repo_root: Path, paper_id: str) -> Dict[str, Any]:
         "source": {
             "source_id": source["source_id"],
             "upstream_path": source.get("upstream_path"),
+            "upstream_url": manifest.get("upstream", {}).get("url"),
+            "effective_commit": effective_source_commit(source, manifest.get("upstream", {}).get("commit")),
+            "effective_git_blob_oid": effective_source_oid(source),
+            "override_issue_id": (source.get("upstream_override") or {}).get("issue_id"),
             "sha256": pdf_sha256,
             "page_count": artifact.get("page_count"),
             "source_state": source["source_state"],
@@ -180,9 +190,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("paper_id", help="source-manifest.json 中的稳定 paper_id")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[3], help="仓库根目录")
     parser.add_argument("--output", type=Path, help="输出 JSON 路径；省略时写 stdout")
+    parser.add_argument("--require-complete", action="store_true", help="内容过滤：仅导出 complete 且内容无阻塞的卷，不验证 PDF")
     args = parser.parse_args(argv)
     try:
-        result = build_question_ir(args.root, args.paper_id)
+        result = build_question_ir(args.root, args.paper_id, require_complete=args.require_complete)
     except (QuestionIRExportError, OSError) as error:
         print(f"export_question_ir: {error}", file=sys.stderr)
         return 2

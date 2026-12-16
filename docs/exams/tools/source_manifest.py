@@ -20,8 +20,8 @@ import urllib.request
 import uuid
 import zipfile
 from collections import namedtuple
-from contextlib import contextmanager
-from dataclasses import dataclass, field
+from contextlib import ExitStack, contextmanager
+from dataclasses import dataclass, field, replace
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, Iterator, List, Mapping, MutableMapping, Optional, Sequence
 
@@ -30,6 +30,8 @@ from issues import issue_fingerprint, load_issues, question_issue, upsert_issue
 from manifest import (
     canonical_json,
     durable_fsync,
+    effective_source_commit,
+    effective_source_oid,
     file_sha256,
     project_index,
     validate_index_metadata,
@@ -225,6 +227,7 @@ class FetchContext:
     zip_path: Optional[Path] = None
     zip_infos: Optional[Dict[str, zipfile.ZipInfo]] = None
     sleeps: List[float] = field(default_factory=list)
+    version_contexts: Dict[str, "FetchContext"] = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
         if _COMMIT_RE.fullmatch(self.commit) is None:
@@ -232,6 +235,18 @@ class FetchContext:
         self.pdfinfo = _resolve_pdfinfo(self.pdfinfo)
         if self.deadline is not None and self.deadline <= 0:
             raise ValueError("deadline 必须是正数")
+
+    def for_commit(self, commit: Optional[str]) -> "FetchContext":
+        if commit is None or commit == self.commit:
+            return self
+        if commit not in self.version_contexts:
+            # A ZIP is pinned to one commit. Keep separate cached indexes/download
+            # budgets, while sharing deadline, tool and backoff configuration.
+            self.version_contexts[commit] = replace(
+                self, commit=commit, zip_downloaded=False, zip_download_count=0,
+                zip_path=None, zip_infos=None, version_contexts={},
+            )
+        return self.version_contexts[commit]
 
     def remaining(self, cap: Optional[float] = None) -> Optional[float]:
         if self.deadline is None:
@@ -461,6 +476,29 @@ def merge_inventory(
     return merged
 
 
+def _verify_override_trees(repo: Path, manifest: Mapping[str, Any]) -> None:
+    """The original inventory check and each corrected object are independent."""
+    trees: Dict[str, Dict[str, str]] = {}
+    for source in manifest["sources"]:
+        override = source.get("upstream_override")
+        if override is None:
+            continue
+        commit = override["commit"]
+        if commit not in trees:
+            try:
+                entries = git_tree(repo, commit)
+            except subprocess.CalledProcessError as error:
+                raise ValueError(f"缺少上游勘误 Git 树：{commit}；请先取得该提交") from error
+            trees[commit] = {
+                entry["path"]: entry["oid"] for entry in entries
+                if entry["mode"] in {"100644", "100755"}
+            }
+        if trees[commit].get(source["upstream_path"]) != override["git_blob_oid"]:
+            raise ValueError(
+                f"勘误 Git 树 blob 不匹配：{source['upstream_path']} @ {commit}"
+            )
+
+
 def _remote_url(repo: Path) -> str:
     environment = os.environ.copy()
     environment["GIT_NO_LAZY_FETCH"] = "1"
@@ -609,7 +647,7 @@ def _git_blob_oid(value: bytes, length: int) -> str:
 def verify_fetched_bytes(source: Mapping[str, Any], value: bytes) -> Dict[str, Any]:
     if not isinstance(value, bytes):
         raise TypeError("来源内容必须是 bytes")
-    expected = source.get("git_blob_oid")
+    expected = effective_source_oid(source)
     if not isinstance(expected, str) or _OID_RE.fullmatch(expected) is None:
         raise ValueError("来源缺少合法 git_blob_oid")
     actual = _git_blob_oid(value, len(expected))
@@ -1084,7 +1122,7 @@ def _zip_member_to_cache(
     value = safe_zip_member_bytes(
         zip_path, member, context.raw_limit, context=context
     )
-    temporary = cache_dir / (str(source["git_blob_oid"]) + ".pdf.zip.tmp")
+    temporary = cache_dir / (str(effective_source_oid(source)) + ".pdf.zip.tmp")
     temporary.unlink(missing_ok=True)
     temporary.write_bytes(value)
     return temporary
@@ -1125,7 +1163,8 @@ def fetch_blob(
         )
         context = FetchContext(commit=completed.stdout.strip())
     context.check_deadline()
-    oid = source.get("git_blob_oid")
+    context = context.for_commit(effective_source_commit(source, context.commit))
+    oid = effective_source_oid(source)
     upstream_path = source.get("upstream_path")
     if not isinstance(oid, str) or _OID_RE.fullmatch(oid) is None:
         raise ValueError("source 缺少合法 git_blob_oid")
@@ -1185,6 +1224,7 @@ def _copy_verified_target(
     *,
     pdfinfo_version: Optional[str] = None,
     context: Optional[FetchContext] = None,
+    rollback_guard: Optional[ExitStack] = None,
 ) -> Dict[str, Any]:
     candidate = Path(candidate)
     target = Path(target)
@@ -1195,7 +1235,7 @@ def _copy_verified_target(
     target.parent.mkdir(parents=True, exist_ok=True)
     with _directory_lock(target.parent):
         _clean_target_orphans(target)
-        current = inspect_existing(target, str(source["git_blob_oid"]))
+        current = inspect_existing(target, str(effective_source_oid(source)))
         if current == "mismatched":
             raise RuntimeError(
                 f"已有文件与固定 blob 不一致，拒绝覆盖：{target}"
@@ -1212,33 +1252,38 @@ def _copy_verified_target(
             str(temporary), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
         )
         try:
-            with candidate.open("rb") as source_handle, os.fdopen(
-                descriptor, "wb"
-            ) as target_handle:
-                shutil.copyfileobj(source_handle, target_handle, length=1024 * 1024)
+            with os.fdopen(descriptor, "wb") as target_handle:
+                with candidate.open("rb") as source_handle:
+                    shutil.copyfileobj(source_handle, target_handle, length=1024 * 1024)
                 target_handle.flush()
                 durable_fsync(target_handle.fileno())
-            artifact = _artifact_from_path(
-                temporary, source, pdfinfo,
-                pdfinfo_version=pdfinfo_version, context=context,
-            )
-            try:
-                os.link(str(temporary), str(target))
-            except FileExistsError:
-                state = inspect_existing(target, str(source["git_blob_oid"]))
-                if state != "matching":
-                    raise RuntimeError(
-                        f"已有文件与固定 blob 不一致，拒绝覆盖：{target}"
-                    )
-                return _artifact_from_path(
-                    target, source, pdfinfo,
+                artifact = _artifact_from_path(
+                    temporary, source, pdfinfo,
                     pdfinfo_version=pdfinfo_version, context=context,
                 )
+                installed_identity = None
+                if rollback_guard is not None:
+                    # Pin the staging inode before publishing its other name.
+                    # A deleted/recreated target must not reuse our inode during
+                    # state commit/recovery, even if its bytes are identical.
+                    pinned = os.dup(target_handle.fileno())
+                    rollback_guard.callback(os.close, pinned)
+                    status = os.fstat(pinned)
+                    installed_identity = (status.st_dev, status.st_ino)
+                try:
+                    os.link(str(temporary), str(target))
+                except FileExistsError:
+                    state = inspect_existing(target, str(effective_source_oid(source)))
+                    if state != "matching":
+                        raise RuntimeError(
+                            f"已有文件与固定 blob 不一致，拒绝覆盖：{target}"
+                        )
+                    return _artifact_from_path(
+                        target, source, pdfinfo,
+                        pdfinfo_version=pdfinfo_version, context=context,
+                    )
             _fsync_directory(target.parent)
-            installed = target.stat()
-            return MaterializedArtifact(
-                artifact, (installed.st_dev, installed.st_ino)
-            )
+            return MaterializedArtifact(artifact, installed_identity)
         finally:
             temporary.unlink(missing_ok=True)
 
@@ -1250,13 +1295,15 @@ def materialize_source(
     fetcher: Callable[[Mapping[str, Any]], Any],
     pdfinfo: Optional[Path] = None,
     context: Optional[FetchContext] = None,
+    rollback_guard: Optional[ExitStack] = None,
 ) -> Dict[str, Any]:
+    """Materialize the effective PDF; only a caller with a guard may roll back a new install."""
     target = Path(target)
     tool = _resolve_pdfinfo(pdfinfo)
     target.parent.mkdir(parents=True, exist_ok=True)
     with _directory_lock(target.parent):
         _clean_target_orphans(target)
-    state = inspect_existing(target, str(source.get("git_blob_oid", "")))
+    state = inspect_existing(target, str(effective_source_oid(source) or ""))
     if state == "mismatched":
         raise RuntimeError(f"已有文件与固定 blob 不一致，拒绝覆盖：{target}")
     if state == "matching":
@@ -1277,13 +1324,13 @@ def materialize_source(
             return _copy_verified_target(
                 candidate, source, target, tool,
                 pdfinfo_version=context.pdfinfo_version if context else None,
-                context=context,
+                context=context, rollback_guard=rollback_guard,
             )
     candidate = Path(fetched)
     return _copy_verified_target(
         candidate, source, target, tool,
         pdfinfo_version=context.pdfinfo_version if context else None,
-        context=context,
+        context=context, rollback_guard=rollback_guard,
     )
 
 
@@ -1301,7 +1348,7 @@ def materialization_status(repo: Path, manifest_path: Path) -> Dict[str, int]:
             raise ValueError("manifest source 必须是对象")
         state = inspect_existing(
             Path(repo) / str(source["upstream_path"]),
-            str(source["git_blob_oid"]),
+            str(effective_source_oid(source)),
         )
         result[state] += 1
         if (
@@ -1778,14 +1825,19 @@ def _restore_new_target(
         return
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with _directory_lock(target.parent):
+    def is_our_inode() -> bool:
         try:
             status = target.lstat()
         except FileNotFoundError:
-            return
-        if (status.st_dev, status.st_ino) != installed_identity:
-            return
-        if inspect_existing(target, expected_oid) == "matching":
+            return False
+        return (status.st_dev, status.st_ino) == installed_identity
+
+    with _directory_lock(target.parent):
+        if (
+            is_our_inode()
+            and inspect_existing(target, expected_oid) == "matching"
+            and is_our_inode()
+        ):
             target.unlink()
             _fsync_directory(target.parent)
 
@@ -2872,44 +2924,45 @@ def _materialize_command(arguments: argparse.Namespace) -> int:
             break
         target = Path(arguments.repo) / str(source["upstream_path"])
         existed = target.exists() or target.is_symlink()
-        try:
-            artifact = materialize_source(
-                source,
-                target=target,
-                fetcher=lambda item: fetch_blob(
-                    arguments.repo, item, upstream_cache, context
-                ),
-                pdfinfo=arguments.pdfinfo,
-                context=context,
-            )
-        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
-            failed = True
-            issue_type = "source-unavailable"
-            message = str(error)
-            if "已有文件与固定 blob 不一致" in message:
-                issue_type = "source-mismatch"
-            elif "pdfinfo" in message or "%PDF-" in message:
-                issue_type = "source-unreadable"
-            _state_result_with_recovery(
-                project_repo, manifest_path, issues_path,
-                str(source["source_id"]), artifact=None,
-                issue_type=issue_type, evidence=message,
-            )
-            continue
-
-        try:
-            _state_result_with_recovery(
-                project_repo, manifest_path, issues_path,
-                str(source["source_id"]), artifact=artifact,
-            )
-        except BaseException:
-            if not existed:
-                _restore_new_target(
-                    target,
-                    str(source["git_blob_oid"]),
-                    getattr(artifact, "installed_identity", None),
+        with ExitStack() as rollback_guard:
+            try:
+                artifact = materialize_source(
+                    source,
+                    target=target,
+                    fetcher=lambda item: fetch_blob(
+                        arguments.repo, item, upstream_cache, context
+                    ),
+                    pdfinfo=arguments.pdfinfo,
+                    context=context, rollback_guard=rollback_guard,
                 )
-            raise
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                failed = True
+                issue_type = "source-unavailable"
+                message = str(error)
+                if "已有文件与固定 blob 不一致" in message:
+                    issue_type = "source-mismatch"
+                elif "pdfinfo" in message or "%PDF-" in message:
+                    issue_type = "source-unreadable"
+                _state_result_with_recovery(
+                    project_repo, manifest_path, issues_path,
+                    str(source["source_id"]), artifact=None,
+                    issue_type=issue_type, evidence=message,
+                )
+                continue
+
+            try:
+                _state_result_with_recovery(
+                    project_repo, manifest_path, issues_path,
+                    str(source["source_id"]), artifact=artifact,
+                )
+            except BaseException:
+                if not existed:
+                    _restore_new_target(
+                        target,
+                        str(effective_source_oid(source)),
+                        getattr(artifact, "installed_identity", None),
+                    )
+                raise
     return 1 if failed else 0
 
 
@@ -2997,6 +3050,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             _validate_expectations(
                 result, arguments.expect_total, arguments.expect_root
             )
+            validate_manifest_semantics(result)
+            _verify_override_trees(repo, result)
             from manifest import atomic_write_json
             atomic_write_json(destination, result)
             return 0
@@ -3007,6 +3062,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             expected, arguments.expect_total, arguments.expect_root
         )
         validate_manifest_semantics(expected)
+        _verify_override_trees(repo, expected)
         raw = destination.read_bytes()
         expected_bytes = canonical_json(expected).encode("utf-8")
         if raw != expected_bytes:

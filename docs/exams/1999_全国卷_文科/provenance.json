@@ -265,17 +265,19 @@
     },
     {
       "answer_evidence": {
-        "evidence": "答案与解析由题面独立复算；集合、函数、解析几何、立体几何、对数方程、数列极限和应用题均逐题核对，未采用二手转录的答案字段。",
-        "grade": "A"
+        "evidence": "2026-12-15 整改复算（非官方）：三角不等式的原解串为人员分配；两步由负角、正切平方小于 1 得 B。修订已落盘，当前版本尚无按三角色流程签署的独立答案复核。",
+        "grade": "U"
       },
       "answer_sha256": "464df56527cf5303d1f4fe9c26ba46d997a872b585906171c6eec3beda262522",
       "conflict_status": "none",
-      "issue_ids": [],
+      "issue_ids": [
+        "ISSUE-1572"
+      ],
       "printed_number": 11,
       "question_id": "gk-1999-regular-national-arts-q11",
       "question_text_sha256": "d4431a25a6ac8ca8e6560be5cd1b04268c3c744e5456fb87a4e1bbf5751108fc",
-      "reviewer_role": "phase2-b73-answer-review-blind",
-      "solver_role": "phase2-b73-answer-solve-independent",
+      "reviewer_role": "pending-independent-answer-review",
+      "solver_role": "2026-12-15-content-audit-correction",
       "source_pages": [
         1
       ],

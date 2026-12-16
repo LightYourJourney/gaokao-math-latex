@@ -1,3 +1,10 @@
+### 四路审查修订与重验边界（2026-12-16）
+
+- 修订范围见[内容核查记录](reports/2026-12-15-content-fidelity.md)。有固定源和可复算依据的题面、答案与图已改；仍无官方勘误的 2007 山东理 Q9 保留原题，标 U/PENDING，见 ISSUE-1570。
+- 过去显示 `complete` 的 11 卷重开：10 卷等待对修订题的独立复核，另 1 卷等待解开 Q9 源文矛盾。存档回执和已签审查结果不作改写；未正式重验的 PDF 不进入发布流程。
+- 试题正文与[校勘旁注](docs/STUDENT_EDITION_EDITORIAL_NOTES.md)分离。共有符号字体与构建输入已变化；仓库内一致性检查与原环境的逐页/字节复验分开，详见[构建与校验](LAYOUT.md#构建与校验)。
+- 2010 天津文登记单条生效版本。另四卷的[新版对照](reports/2026-12-16-upstream-candidate-check.md)未提供官方裁决，未解封。
+
 ### 批次报告 report-only 刷新与 120 卷 blocked 台账补齐（2026-12-04）
 
 - **澄清一处输出误读**：`review_receipts.py check-all` 的 `INVALID_OR_STALE：619 批次` 中 **619 是批次总数**，不是陈旧数；实际只有 **2 个**批次陈旧（`phase5-b16`、`phase6-b07`），其余 617 个早已 `FINALIZED`。

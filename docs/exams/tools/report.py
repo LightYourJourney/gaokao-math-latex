@@ -12,9 +12,7 @@ from typing import Any, Dict, Mapping, Optional, Sequence
 
 import build_projects
 import cli_common
-import issues as issues_module
-import review_receipts
-from status import StatusError, derive_git_state
+from checkout_evidence import check_checkout
 from transaction import Transaction
 
 BASE = Path("docs/exams")
@@ -31,12 +29,19 @@ OUTPUT_TARGETS = (
 REPORT_SOURCE = "docs/exams/tools/report.py"
 REPORT_DEPENDENCIES = (
     "build_projects.py",
+    "checkout_evidence.py",
     "cli_common.py",
+    "generate_projects.py",
     "issues.py",
+    "make_editions.py",
+    "make_short_answers.py",
     "manifest.py",
+    "manifest_csv.py",
     "provenance.py",
     "review_receipts.py",
     "schema_validate.py",
+    "solution_sources.py",
+    "source_manifest.py",
     "status.py",
     "transaction.py",
 )
@@ -75,13 +80,9 @@ def _warning_counts(builds: Sequence[Mapping[str, Any]], reviews: Sequence[Mappi
 
 
 def collect_report_facts(manifest_path: Path, issues_path: Path) -> Dict[str, Any]:
-    """读取全量结构化账本；未完成/失败状态作为事实返回，不阻止报告生成。"""
-    manifest_path = Path(manifest_path).resolve()
-    issues_path = Path(issues_path).resolve()
-    root = cli_common.repository_root(manifest_path.parent)
-    _canonical(root, manifest_path, MANIFEST_TARGET, "--manifest")
-    _canonical(root, issues_path, ISSUES_TARGET, "--issues")
-    manifest = _load_json(manifest_path)
+    """可移植快照：本次核验仓库内证据，不把登记状态冒充当前机器构建结果。"""
+    evidence = check_checkout(manifest_path, issues_path)
+    manifest, root = evidence.manifest, evidence.root
     inventory = manifest.get("inventory", {})
     roots = inventory.get("root_counts", {})
     total = inventory.get("total_sources")
@@ -93,16 +94,6 @@ def collect_report_facts(manifest_path: Path, issues_path: Path) -> Dict[str, An
         raise ReportError("manifest 的 sources/papers/batches 必须是数组")
     if total != len(sources) or regular is None or spring is None or total != regular + spring:
         raise ReportError("来源守恒失败：inventory 与 sources 数量不一致")
-
-    try:
-        chain = build_projects.resolve_toolchain()
-        validation = review_receipts.check_all(
-            manifest_path, issues_path, require_current_build=True, toolchain=chain
-        )
-        validation_codes = validation["batches"]
-    except build_projects.BuildError as error:
-        validation_codes = {batch["batch_id"]: "TOOLCHAIN_UNAVAILABLE" for batch in manifest_batches}
-        validation = {"problems": [str(error)]}
 
     paper_states = Counter(str(paper.get("production_state") or "unknown") for paper in papers)
     source_states = Counter(str(source.get("source_state") or "unknown") for source in sources)
@@ -118,39 +109,32 @@ def collect_report_facts(manifest_path: Path, issues_path: Path) -> Dict[str, An
         if not build_path.is_file():
             missing_builds += 1
         else:
-            try:
-                build = build_projects.load_receipt(build_path)
+            build = evidence.builds.get(paper["paper_id"])
+            if build is not None:
                 builds.append(build)
                 build_states[str(build.get("status") or "unknown")] += 1
                 for edition in build.get("editions", []):
                     edition_results[str(edition.get("result") or "unknown")] += 1
-            except build_projects.BuildError:
+            else:
                 invalid_builds += 1
         if not review_path.is_file():
             missing_reviews += 1
         else:
-            try:
-                review = review_receipts.load_review(review_path)
+            review = evidence.reviews.get(paper["paper_id"])
+            if review is not None:
                 reviews.append(review)
                 review_states[str(review.get("status") or "unknown")] += 1
-            except review_receipts.ReviewError:
+            else:
                 invalid_reviews += 1
 
-    issue_records = issues_module.load_issues(issues_path)
-    issue_summary = _issue_summary(issue_records)
+    issue_summary = _issue_summary(evidence.issue_records)
     batches = []
     for batch in manifest_batches:
         batch_id = batch["batch_id"]
-        try:
-            paths = review_receipts.batch_review_paths(manifest, batch_id, include_state=True, report=True)
-            git_state = derive_git_state(root, paths)
-        except StatusError:
-            git_state = "unavailable"
         batches.append({
             "batch_id": batch_id,
             "status": str(batch.get("status") or "unknown"),
-            "validation": validation_codes.get(batch_id, "MISSING"),
-            "git_state": git_state,
+            "validation": evidence.batches.get(batch_id, "MISSING"),
             "paper_count": len(batch.get("paper_ids", [])),
         })
     warnings = _warning_counts(builds, reviews)
@@ -175,7 +159,8 @@ def collect_report_facts(manifest_path: Path, issues_path: Path) -> Dict[str, An
             "warning_exemptions": warnings["warning_exemptions"],
         },
         "batches": batches,
-        "validation_problems": validation.get("problems", []),
+        "validation_problems": evidence.source_problems,
+        "pending_revalidation": evidence.pending,
     }
 
 
@@ -195,19 +180,31 @@ def _issue_summary(records: Sequence[Mapping[str, Any]]) -> Dict[str, int]:
 def _summary(facts: Mapping[str, Any]) -> str:
     current, paper_states = facts["current"], facts["papers"]["states"]
     validation_counts = Counter(batch["validation"] for batch in facts["batches"])
-    failed_batches = [batch["batch_id"] for batch in facts["batches"] if batch["validation"] != "FINALIZED"]
+    failed_batches = [
+        batch["batch_id"] for batch in facts["batches"]
+        if batch["validation"] not in {"FINALIZED", "RECORDED_FINALIZED"}
+    ]
     return (
         f"- 来源总数：**{facts['sources']['total']}**（普通高考 {facts['sources']['regular']}，春季高考 {facts['sources']['spring']}）。\n"
         f"- 来源状态：{_counter_text(facts.get('source_states', {}))}\n"
-        f"- 试卷总数：**{facts['papers']['total']}**；生产状态：{_counter_text(paper_states)}\n"
+        f"- 试卷总数：**{facts['papers']['total']}**；manifest 登记生产状态：{_counter_text(paper_states)}\n"
         f"- 批次总数：**{len(facts['batches'])}**；manifest 状态：{_counter_text(Counter(batch['status'] for batch in facts['batches']))}\n"
-        f"- 正式复核门禁：{_counter_text(validation_counts)}\n"
-        f"- 已编译版本：{current['editions_compiled']}/{current['edition_total']}；构建回执状态：{_counter_text(current['build_states'])}\n"
+        f"- 仓库内证据核验（未验本机 PDF 或工具链）：{_counter_text(validation_counts)}\n"
+        f"- 回执登记为已编译的版本：{current['editions_compiled']}/{current['edition_total']}；构建回执状态：{_counter_text(current['build_states'])}\n"
         f"- review 回执状态：{_counter_text(current['review_states'])}\n"
         f"- 问题总账：{facts['issues']['total']} 条，未解决问题：{facts['issues']['open']}，阻塞完成 {facts['issues']['blocks_completion']}。\n"
         f"- 回执日志警告汇总（包含待复核回执）：Overfull {current['overfull']}，Underfull {current['underfull']}，豁免记录 {current['warning_exemptions']}。\n"
         f"- 回执完整性：build 缺失 {current['missing_builds']} / 无效 {current['invalid_builds']}；review 缺失 {current['missing_reviews']} / 无效 {current['invalid_reviews']}。\n"
-        + ("- 门禁未通过批次：" + "、".join(failed_batches) + "。\n" if failed_batches else "- 所有批次复核门禁通过。\n")
+        + (
+            f"- 待复核或证据不通过：{len(failed_batches)} 批；"
+            + "、".join(failed_batches[:12])
+            + (" 等（全量见 report.md）。\n" if len(failed_batches) > 12 else "。\n")
+            if failed_batches else ""
+        )
+        + (
+            f"- 仓库内证据问题：{len(facts['validation_problems'])} 项（详情见 check-sources）。\n"
+            if facts.get("validation_problems") else ""
+        )
     )
 
 
@@ -216,8 +213,8 @@ def _counter_text(values: Mapping[str, int]) -> str:
 
 
 def _batch_table(facts: Mapping[str, Any]) -> str:
-    lines = ["| 批次 | 试卷数 | manifest 状态 | 回执门禁 | ownership |", "|---|---:|---|---|---|"]
-    lines += [f"| {b['batch_id']} | {b['paper_count']} | {b['status']} | {b['validation']} | {b['git_state']} |" for b in facts["batches"]]
+    lines = ["| 批次 | 试卷数 | manifest 登记状态 | 仓库内证据 |", "|---|---:|---|---|"]
+    lines += [f"| {b['batch_id']} | {b['paper_count']} | {b['status']} | {b['validation']} |" for b in facts["batches"]]
     return "\n".join(lines) + "\n"
 
 
@@ -270,12 +267,30 @@ def _transaction_inputs(root: Path, manifest: Mapping[str, Any]) -> Dict[str, st
         (BASE / "schemas/provenance.schema.json").as_posix(),
         (BASE / "schemas/review-receipt.schema.json").as_posix(),
         (BASE / "schemas/source-manifest.schema.json").as_posix(),
+        (BASE / "index.json").as_posix(),
+        "math-gaokao-2017-2026/tools/md2tex.py",
     })
+    paths.update((BASE / "templates" / f"{name}.tex.tpl").as_posix() for name in build_projects.EDITIONS)
+    paths.update((BASE / "common" / f"{name}.tex").as_posix() for name in ("macros", "preamble", "questions_env"))
+    paths.update(cli_common.git_worktree_path(root, name) for name in build_projects.COMMON_SYMBOL_FONTS)
     for batch in manifest["batches"]:
         paths.add((BASE / "reports" / f"{batch['batch_id']}.md").as_posix())
     for paper in manifest["papers"]:
         base = BASE / paper["project_dir"]
         paths.update({(base / "provenance.json").as_posix(), (base / "receipts/build.json").as_posix(), (base / "receipts/review.json").as_posix()})
+        paths.update(paper.get("source_files", {}).values())
+        paths.update((base / (name + ".tex")).as_posix() for name in (
+            *build_projects.EDITIONS, "questions", "answers", "answers_short"
+        ))
+        paths.update((BASE / item["path"]).as_posix() for item in paper.get("figure_files", []))
+        try:
+            receipt = build_projects.load_receipt(root / base / "receipts/build.json")
+        except build_projects.BuildError:
+            pass
+        else:
+            if receipt["dependency_tree"]:
+                paths.update(cli_common.git_worktree_path(root, item["path"])
+                             for item in receipt["dependency_tree"]["files"])
     # 在途批次可能尚无 receipts/review.json 或 reports/<batch>.md（build 完成、review 未
     # 完成的中间态）：每条路径仍逐一经 _sha256 记录（输入追踪完整性），缺失文件记 null
     # （事务约定的「不存在」态），不得让全量报告渲染因他批中间态而整体失败。
@@ -302,6 +317,14 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "render":
+            root = cli_common.repository_root(Path(args.manifest).resolve().parent)
+            _canonical(root, args.manifest, MANIFEST_TARGET, "--manifest")
+            _canonical(root, args.issues, ISSUES_TARGET, "--issues")
+            manifest = _load_json(args.manifest)
+            inputs = _transaction_inputs(root, manifest)
+            if _load_json(args.manifest) != manifest:
+                raise ReportError("读取报告输入时 manifest 变化，请重试")
         facts = collect_report_facts(args.manifest, args.issues)
         outputs = render_outputs(facts)
         root = facts["root"]
@@ -309,18 +332,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             drift = check_outputs(outputs, root)
             if drift:
                 raise ReportError("输出不一致：" + "、".join(drift))
-            print("报告输出与全量 manifest 当前一致；未完成状态已在报告中保留")
+            print("报告与仓库内证据快照一致；这不是本机 PDF 验证")
             return 0
-        manifest = _load_json(Path(args.manifest))
         targets = {path: value.encode("utf-8") for path, value in outputs.items()}
         transaction = Transaction(root)
-        transaction.prepare("content", targets, _transaction_inputs(root, manifest)).commit()
+        transaction.prepare("content", targets, inputs).commit()
         drift = check_outputs(outputs, root)
         if drift:
             raise ReportError("写入后报告输出仍不一致：" + "、".join(drift))
         print("已用一个 content 事务写入并回读校验六个全量报告目标")
         return 0
-    except (ReportError, OSError, ValueError, build_projects.BuildError, review_receipts.ReviewError) as error:
+    except (ReportError, OSError, ValueError) as error:
         print(str(error), file=sys.stderr)
         return 4
 
